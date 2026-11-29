@@ -1,5 +1,5 @@
 {
-  "draft": true,
+  "draft": false,
   "slug": "fuse-social-reasoning-user-narratives",
   "date": "2026-11-29",
   "imageAlt": {
@@ -21,5 +21,5 @@
   "tags": [
     "AI"
   ],
-  "image": "/media/cloudflare-hmac-storage-diagram-en.webp"
+  "image": "/media/fuse-social-reasoning-cover.webp"
 }
