@@ -1,0 +1,127 @@
+---
+import { products, money, detail } from './data';
+import Photo from './Photo.astro';
+interface Props {
+  hero?: boolean;
+}
+const { hero = false } = Astro.props;
+---
+
+<div class:list={['rambla', { ready: hero }]} data-rasgo-reveal>
+  <Photo
+    id="rambla"
+    alt="Los tres conjuntos de la colección en la pista de skate de la rambla"
+    sizes="100vw"
+    eager={hero}
+  />
+  {products.slice(0, 3).map((item) => (
+    <a href={detail(item)} aria-label={`${item.name}, ${money(item.price)} UYU`}>
+      <span>{item.name} </span>
+      <b>{money(item.price)}</b>
+    </a>
+  ))}
+</div>
+<style>
+  .rambla {
+    position: relative;
+    isolation: isolate;
+  }
+  .rambla :global(img) {
+    width: 100%;
+    height: auto;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .rambla.ready :global(img) {
+      animation: open-print 0.65s var(--cut);
+    }
+    .rambla.ready a {
+      animation: stamp 0.42s 0.14s cubic-bezier(0.16, 0.72, 0.29, 1.19) backwards;
+    }
+    .rambla.ready a:nth-of-type(2) {
+      animation-delay: 0.22s;
+    }
+    .rambla.ready a:nth-of-type(3) {
+      animation-delay: 0.3s;
+    }
+    .rambla:focus-within a {
+      animation: none;
+    }
+  }
+  @keyframes open-print {
+    from {
+      clip-path: inset(0 14%);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  @keyframes stamp {
+    from {
+      opacity: 0;
+      scale: 1.3;
+      translate: 0 -10px;
+    }
+    to {
+      opacity: 1;
+      scale: 1;
+      translate: none;
+    }
+  }
+  .rambla a {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--white);
+    color: var(--black);
+    font-size: clamp(15px, 1.3vw, 23px);
+    padding: 11px 18px;
+    font-weight: 700;
+    transition:
+      transform 0.25s,
+      background 0.25s;
+    clip-path: polygon(2% 0, 100% 0, 99% 95%, 95% 100%, 0 100%);
+  }
+  .rambla a:nth-of-type(1) {
+    left: 40%;
+    top: 65%;
+    rotate: -6deg;
+  }
+  .rambla a:nth-of-type(2) {
+    left: 7%;
+    top: 46%;
+    rotate: 7deg;
+  }
+  .rambla a:nth-of-type(3) {
+    right: 6%;
+    top: 37%;
+    rotate: -8deg;
+  }
+  .rambla a:hover,
+  .rambla a:focus-visible {
+    transform: scale(1.1);
+    background: var(--ink);
+    text-decoration: none;
+  }
+  @media (max-width: 800px) {
+    .rambla a span {
+      display: none;
+    }
+    .rambla a {
+      font-weight: 800;
+      font-size: 14px;
+      padding: 8px 12px;
+    }
+    .rambla :global(img) {
+      aspect-ratio: 1.4;
+      object-fit: cover;
+      object-position: center;
+    }
+    .rambla a:nth-of-type(2) {
+      left: 2%;
+    }
+    .rambla a:nth-of-type(3) {
+      right: 2%;
+    }
+  }
+</style>

@@ -1,0 +1,69 @@
+---
+import DemoLayout from '../../layouts/DemoLayout.astro';
+import { base, url } from './works';
+import '@fontsource-variable/archivo';
+import './quicio.css';
+interface Props {
+  title: string;
+  page: 'obras' | 'estudio' | 'contacto';
+}
+const { title, page } = Astro.props;
+const menu = [
+  { name: 'Obras', href: base, secondary: 'Índice', sub: base + '#indice', page: 'obras' },
+  {
+    name: 'Estudio',
+    href: url('estudio'),
+    secondary: 'Maquetas',
+    sub: url('estudio') + '#maquetas',
+    page: 'estudio',
+  },
+  {
+    name: 'Contacto',
+    href: url('contacto'),
+    secondary: 'Consulta',
+    sub: url('contacto') + '#consulta',
+    page: 'contacto',
+  },
+];
+---
+
+<DemoLayout slug="quicio" title={title}>
+  <div id="quicio">
+    <header id="inicio" class="q-header">
+      <a class="q-logo" href={base} aria-label="Quicio, inicio">
+        Quicio
+      </a>
+      <p>
+        Arquitectura
+        <br />
+        Montevideo
+      </p>
+      <nav aria-label="Principal">
+        {menu.map((item) => (
+          <div>
+            <a href={item.href} aria-current={page === item.page ? 'location' : undefined}>
+              {item.name}
+            </a>
+            <a href={item.sub}>{item.secondary}</a>
+          </div>
+        ))}
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="q-footer">
+      <a class="q-logo" href={base} aria-label="Quicio, inicio">
+        Quicio
+      </a>
+      <nav aria-label="Pie de página">
+        {menu.map((item) => (
+          <a href={item.href}>{item.name}</a>
+        ))}
+        <a href="#inicio">Volver arriba</a>
+      </nav>
+      <p>Estudio y obras ficticios de una demo de Nahuel Silva.</p>
+      <a href="/proyectos/quicio/">Ver proyecto Quicio</a>
+    </footer>
+  </div>
+</DemoLayout>

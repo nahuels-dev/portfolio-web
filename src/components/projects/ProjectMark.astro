@@ -1,0 +1,92 @@
+---
+import PulseWordmark from '../../demos/pulse/Wordmark.astro';
+import PliegoBrand from '../../demos/pliego/Brand.astro';
+
+interface Props {
+  slug: string;
+}
+const { slug } = Astro.props;
+---
+
+{slug === 'pulse' && <PulseWordmark preview />}
+{['pliego', 'relevo', 'quicio', 'rasgo', 'chispa'].includes(slug) && (
+  <span aria-hidden="true" class:list={['project-mark', slug]}>
+    <span>{slug === 'pliego' ? <PliegoBrand /> : slug}</span>
+  </span>
+)}
+
+<style>
+  .project-mark {
+    position: absolute;
+    inset: 0;
+    container-type: inline-size;
+    pointer-events: none;
+    color: #121315;
+    display: flex;
+    align-items: start;
+    padding: 5%;
+    text-transform: capitalize;
+  }
+  .project-mark > span {
+    display: flex;
+    font:
+      750 11cqw/1 Arial,
+      sans-serif;
+    letter-spacing: -0.075em;
+  }
+  .relevo > span::after {
+    content: '';
+    width: 0.23em;
+    height: 0.23em;
+    border-radius: 50%;
+    margin: 0.61em 0 0 0.05em;
+    background: #baff26;
+  }
+  .quicio > span::after {
+    content: '';
+    width: 0.46em;
+    height: 0.46em;
+    background: #ffdb00;
+    margin: 0.12em 0 0 0.16em;
+  }
+  :global(picture:has(+ .project-mark.pliego) img) {
+    margin-left: auto;
+    width: 65%;
+    object-position: 50% 40%;
+  }
+  .pliego {
+    align-items: center;
+    background: linear-gradient(90deg, #eeebff 35%, transparent 60%);
+    color: #211536;
+  }
+  .pliego > span {
+    font-size: 10cqw;
+  }
+  .rasgo {
+    justify-content: center;
+    align-items: center;
+  }
+  .rasgo > span {
+    font-size: 16cqw;
+    font-weight: 1000;
+    text-transform: uppercase;
+    padding: 0 0.25em 0 0.18em;
+    background: #ff571d;
+    transform: translateY(37%) rotate(-5deg);
+  }
+  :global(.project-cover__screen):has(> .project-mark.chispa) {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+  .chispa {
+    background: radial-gradient(ellipse 48% 43% at top left, #33060ac9, transparent);
+    padding: 3%;
+  }
+  .chispa > span {
+    color: #fff9ea;
+    font:
+      bold italic 6cqw/1 Georgia,
+      serif;
+    letter-spacing: -0.07em;
+  }
+</style>

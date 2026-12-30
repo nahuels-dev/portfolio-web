@@ -1,0 +1,231 @@
+---
+import Shell from '../../../demos/rasgo/Shell.astro';
+import Photo from '../../../demos/rasgo/Photo.astro';
+import Campaign from '../../../demos/rasgo/Campaign.astro';
+import { detail, looks, products, money, shop } from '../../../demos/rasgo/data';
+---
+
+<Shell title="Lookbook">
+  <section class="spread">
+    <div class="row">
+      <h1>Lookbook</h1>
+      <a href="#conjuntos">Ver conjuntos</a>
+    </div>
+    <Campaign hero />
+    <section
+      class="viewer"
+      id="conjuntos"
+      aria-label="Conjuntos"
+      aria-roledescription="carrusel"
+      tabindex="-1"
+    >
+      <div class="portrait">
+        {looks.map((look, i) => (
+          <div data-frame aria-hidden={i !== 0 ? 'true' : 'false'}>
+            <Photo id={look.photo} alt={look.alt} sizes="(max-width:720px) 95vw, 48vw" />
+          </div>
+        ))}
+        <p role="status"></p>
+      </div>
+      <div class="edit">
+        <div class="controls">
+          <button aria-label="Conjunto anterior" id="prev">
+            ←
+          </button>
+          <output id="number">1 / {looks.length}</output>
+          <button aria-label="Conjunto siguiente" id="next">
+            →
+          </button>
+        </div>
+        <div class="outfits" aria-live="polite">
+          {looks.map((look, i) => (
+            <div class="outfit" inert={i !== 0}>
+              <h2>{look.name}</h2>
+              <p>{look.description}</p>
+              {products
+                .filter((item) => item.look === look || item.id === 'asfalto')
+                .map((item) => (
+                  <a href={detail(item)}>
+                    <Photo id={item.id} alt="" sizes="72px" />
+                    <strong>{item.name}</strong>
+                    <span>{money(item.price)}</span>
+                  </a>
+                ))}
+            </div>
+          ))}
+        </div>
+        <a href={shop}>Ver todas las prendas</a>
+      </div>
+    </section>
+  </section>
+  <script>
+    import { gallery } from '../../../demos/rasgo/gallery';
+    const viewer = document.querySelector<HTMLElement>('.viewer')!;
+    const portrait = viewer.querySelector<HTMLElement>('.portrait')!;
+    const outfits = viewer.querySelectorAll<HTMLElement>('.outfit');
+    const reduce = matchMedia('(prefers-reduced-motion:reduce)');
+    const { step } = gallery({
+      viewport: portrait,
+      frames: [...portrait.querySelectorAll<HTMLElement>('[data-frame]')],
+      select(current, direction) {
+        const focused = document.activeElement;
+        const linkIndex = [...viewer.querySelectorAll('.outfit:not([inert]) a')].findIndex(
+          (a) => a === focused,
+        );
+        outfits.forEach((node, i) => (node.inert = i !== current));
+        if (linkIndex >= 0)
+          outfits[current].querySelectorAll('a')[linkIndex]?.focus({ preventScroll: true });
+        viewer.querySelector('output')!.textContent = `${current + 1} / ${outfits.length}`;
+        if (!reduce.matches)
+          outfits[current].animate(
+            [
+              { translate: `${direction * 20}px`, opacity: 0.35 },
+              { translate: '0px', opacity: 1 },
+            ],
+            { duration: 330, easing: 'ease-out' },
+          );
+      },
+    });
+    viewer.querySelector<HTMLButtonElement>('#prev')!.onclick = () => step(-1);
+    viewer.querySelector<HTMLButtonElement>('#next')!.onclick = () => step(1);
+    viewer.onkeydown = (e) => {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        void step(e.key === 'ArrowLeft' ? -1 : 1);
+      }
+    };
+  </script>
+</Shell>
+<style>
+  .spread {
+    padding: 3vw var(--margin) 7vw;
+  }
+  .row,
+  .controls,
+  .outfit a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .row {
+    margin-bottom: 2.75vw;
+    align-items: flex-end;
+  }
+  .row h1 {
+    font-size: clamp(42px, 10.6vw, 225px);
+  }
+  .row a,
+  .edit > a {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+  .viewer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 7vw;
+    min-height: 93svh;
+    padding-top: 5vw;
+  }
+  .portrait {
+    position: relative;
+    aspect-ratio: 2/3;
+    max-height: 82svh;
+    width: 100%;
+    overflow: hidden;
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+  }
+  .portrait :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 8%;
+    pointer-events: none;
+  }
+  .outfits {
+    display: grid;
+  }
+  .outfit {
+    grid-area: 1/1;
+    min-width: 0;
+  }
+  .outfit[inert] {
+    visibility: hidden;
+  }
+  .controls {
+    justify-content: flex-start;
+    gap: 22px;
+  }
+  .controls button {
+    width: 52px;
+    font-size: 27px;
+    color: var(--black);
+    background: var(--white);
+  }
+  .controls button:enabled:hover {
+    background: var(--ink);
+    text-decoration: none;
+  }
+  .outfit h2 {
+    margin: 32px 0 20px;
+    color: var(--ink);
+  }
+  .outfit p {
+    font-size: clamp(16px, 1.46vw, 25px);
+    max-width: 36ch;
+    line-height: 1.45;
+    margin-bottom: 32px;
+  }
+  .outfit a {
+    border-top: 1px solid #858585;
+    padding-block: 12px;
+    font-size: clamp(16px, 1.35vw, 28px);
+  }
+  .outfit a :global(img) {
+    width: clamp(50px, 5vw, 92px);
+    height: auto;
+  }
+  .outfit a strong {
+    margin-right: auto;
+  }
+  .edit > a {
+    margin-top: 20px;
+  }
+  @media (max-width: 720px) {
+    .spread {
+      padding-block: 30px 50px;
+    }
+    .row {
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .row a {
+      font-size: 14px;
+    }
+    .viewer {
+      display: block;
+      padding-top: 44px;
+      min-height: 0;
+    }
+    .portrait {
+      aspect-ratio: 4/5;
+      max-height: 54svh;
+    }
+    .controls {
+      justify-content: space-between;
+      margin-top: 12px;
+    }
+    .outfit h2 {
+      margin-top: 18px;
+    }
+    .outfit p {
+      margin-bottom: 20px;
+    }
+  }
+</style>

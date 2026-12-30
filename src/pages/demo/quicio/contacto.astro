@@ -1,0 +1,70 @@
+---
+import Layout from '../../../demos/quicio/Layout.astro';
+---
+
+<Layout page="contacto" title="Contacto">
+  <section class="q-contact">
+    <div>
+      <h1>Contacto</h1>
+      <p>Contanos qué espacio tenés en mente o sobre qué obra querés conversar.</p>
+      <p>
+        Esta consulta es una simulación. Usá datos de prueba. El mensaje se queda en tu navegador.
+      </p>
+    </div>
+    <form id="consulta">
+      <fieldset>
+        <legend>Motivo</legend>
+        {['Encargo', 'Obra publicada', 'Prensa'].map((reason, i) => (
+          <label>
+            <input type="radio" name="motivo" value={reason} checked={i === 0} />
+            {reason}
+          </label>
+        ))}
+      </fieldset>
+      <label for="mensaje">Mensaje</label>
+      <textarea id="mensaje" rows="5" maxlength="1000" required></textarea>
+      <button class="q-action" type="submit">
+        Simular envío
+      </button>
+    </form>
+    <section class="q-confirm" hidden>
+      <h2 tabindex="-1">Consulta simulada</h2>
+      <p>No se envió ningún mensaje al estudio.</p>
+      <p id="copy"></p>
+      <button class="q-text" type="button">
+        Editar consulta
+      </button>
+    </section>
+  </section>
+</Layout>
+<script>
+  import { works } from '../../../demos/quicio/works';
+  const form = document.querySelector<HTMLFormElement>('#consulta')!;
+  const message = document.querySelector<HTMLTextAreaElement>('#mensaje')!;
+  const result = document.querySelector<HTMLElement>('.q-confirm')!;
+  const id = new URLSearchParams(location.search).get('obra');
+  const work = works.find((item) => item.id === id);
+  if (work) {
+    form.querySelector<HTMLInputElement>('input[value="Obra publicada"]')!.checked = true;
+    message.value = 'Me interesa conocer más sobre ' + work.name + '. ';
+  }
+  message.oninput = () => message.setCustomValidity('');
+  form.onsubmit = (event) => {
+    event.preventDefault();
+    if (!message.value.trim()) {
+      message.setCustomValidity('Escribí tu consulta.');
+      message.reportValidity();
+      return;
+    }
+    document.querySelector('#copy')!.textContent =
+      String(new FormData(form).get('motivo')) + '\n' + message.value.trim();
+    form.hidden = true;
+    result.hidden = false;
+    result.querySelector('h2')!.focus();
+  };
+  result.querySelector('button')!.onclick = () => {
+    form.hidden = false;
+    result.hidden = true;
+    message.focus();
+  };
+</script>

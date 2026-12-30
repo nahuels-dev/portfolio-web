@@ -1,0 +1,136 @@
+---
+import Layout from '../../../demos/relevo/Layout.astro';
+import { tickets, tones, caseLink, sourceLink, suggestion } from '../../../demos/relevo/data';
+const sample = tickets[0];
+const heights = [1, 4, 1, 2, 0, 3, 1, 0, 0, 6, 3, 4, 1];
+---
+
+<Layout>
+  <section class="hero">
+    <div class="relief" aria-hidden="true">
+      {[0, 1].map(() => (
+        <div>
+          {Array.from({ length: 7 }, (_, column) => (
+            <span style={`--delay:${column * 58}ms`}>
+              {Array.from({ length: 8 }, (_, row) => (
+                <i style={`--lift:${heights[(row * 7 + column) % heights.length]}`} />
+              ))}
+            </span>
+          ))}
+        </div>
+      ))}
+    </div>
+    <h1>
+      <span>Tu agente de IA</span>
+      <br />
+      <span>para dar soporte</span>
+    </h1>
+    <p>
+      Relevo prepara respuestas con las políticas de tu tienda. <br />
+      Vos elegís qué enviar y cuándo pasarle el caso a otra persona.
+    </p>
+    <a class="example" href={caseLink(sample)}>
+      <span>¿Hacen envíos a Salto?</span>
+      <strong class="action">Ver respuesta</strong>
+    </a>
+  </section>
+  <section class="showcase" aria-label="Consultas de ejemplo">
+    <div class="gesture">
+      <img
+        width="1080"
+        height="720"
+        fetchpriority="high"
+        src="/demos/relevo/relevo.webp"
+        alt="Una mujer extiende la mano hacia la cámara sobre un fondo menta"
+      />
+      <div class="contact" aria-hidden="true"></div>
+    </div>
+    <div class="live">
+      <h2>Casos de prueba</h2>
+      {tickets.slice(0, 3).map((t) => (
+        <a href={caseLink(t)}>
+          <span>
+            {t.title}
+            <small data-status={t.id}>Pendiente</small>
+          </span>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="1.8" />
+          </svg>
+        </a>
+      ))}
+    </div>
+    <a class="pass" href={caseLink(tickets[3])}>
+      <h2>Pasalo a una persona</h2>
+      <svg width="190" height="108" viewBox="0 0 190 108" fill="none" aria-hidden="true">
+        <path
+          d="M5 84h47C106 84 79 24 135 24H182m-23-22 22 22-22 22"
+          stroke="currentColor"
+          stroke-width="4"
+        />
+        <path
+          d="M5 84h47C106 84 79 24 135 24H182"
+          class="trace"
+          stroke="currentColor"
+          stroke-width="24"
+          stroke-linecap="round"
+          pathLength="100"
+        />
+      </svg>
+      <span>Revisar un cobro duplicado</span>
+    </a>
+  </section>
+  <section class="voice" aria-labelledby="tono">
+    <div>
+      <h2 id="tono">¿Cómo suena tu tienda?</h2>
+      <p>
+        Elegí el tono de los saludos y las despedidas. Lo vas a ver en cada sugerencia de la
+        bandeja.
+      </p>
+      <div class="options" role="group" aria-label="Tono de las respuestas">
+        {tones.map((tone, i) => (
+          <button data-tone={tone} aria-pressed={i === 0 ? 'true' : 'false'}>
+            {tone}
+          </button>
+        ))}
+      </div>
+    </div>
+    <div class="preview">
+      <p class="question">{sample.question}</p>
+      <div class="tone-replies">
+        {tones.map((tone) => (
+          <p class="tone-size" aria-hidden="true">
+            {suggestion(sample.policy, tone)}
+          </p>
+        ))}
+        <p class="reply" aria-live="polite" aria-atomic="true">
+          {suggestion(sample.policy, tones[0])}
+        </p>
+      </div>
+      <a class="under" href={sourceLink(sample)}>
+        Editar la política de envíos
+      </a>
+    </div>
+  </section>
+  <section class="human">
+    <img
+      width="1080"
+      height="720"
+      src="/demos/relevo/persona.webp"
+      alt="Un operador mira la pantalla de una computadora"
+      loading="lazy"
+    />
+    <div>
+      <h2>El hilo de la conversación</h2>
+      <p>
+        Cuando alguien reclama un cobro duplicado, el equipo de pagos necesita saber qué pasó. Sumá
+        una nota interna y pasales el caso con la consulta original.
+      </p>
+      <a class="action" href={caseLink(tickets[3])}>
+        Abrir el caso de pagos
+      </a>
+    </div>
+  </section>
+  <script>
+    import '../../../demos/relevo/home';
+  </script>
+</Layout>

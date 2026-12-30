@@ -1,0 +1,105 @@
+---
+const trees = [
+  [6, 414, 3.05],
+  [66, 404, 2.15],
+  [143, 421, 1.76],
+  [214, 430, 2.2],
+  [287, 442, 1.3],
+  [333, 425, 0.95],
+  [401, 422, 1.23],
+  [465, 412, 1.7],
+  [573, 431, 1.05],
+  [613, 431, 0.8],
+  [843, 422, 1.1],
+  [897, 419, 1.37],
+  [946, 410, 0.85],
+  [1055, 402, 1.4],
+  [1100, 402, 1.94],
+  [1180, 401, 2.5],
+  [1238, 413, 1.65],
+  [1311, 404, 2.87],
+  [1374, 396, 2.1],
+  [1440, 394, 3.45],
+];
+const stars = Array.from({ length: 96 }, (_, i) => ({
+  x: (i * 137 + 10) % 1440,
+  y: (i * 53 + Math.round(40 * Math.cos(i))) % 296,
+  r: 0.75 + (i % 4) * 0.42,
+}));
+---
+
+<div class="passage" aria-hidden="true">
+  <svg viewBox="0 0 1440 480" preserveAspectRatio="xMidYMax slice" width="1440" height="480">
+    <defs>
+      <path
+        id="fir"
+        d="M0-100 19-57 10-60 27-31 16-34 34-5 4-10 3 0H-3L-4-10-32-6-16-34-26-31-10-60-18-57Z"
+      />
+      <path
+        id="route"
+        d="M720 -10 C610 56 566 130 683 182 S869 200 827 138 S611 193 658 272 Q670 299 720 358"
+      />
+      <linearGradient id="twilight" x2="0%" y2="100%">
+        <stop stop-color="var(--night)" />
+        <stop offset=".48" stop-color="var(--mid)" />
+        <stop offset=".85" stop-color="var(--lamp)" />
+      </linearGradient>
+    </defs>
+    <rect width="1440" height="480" fill="url(#twilight)" />
+    <g class="starlight" fill="var(--desk)">
+      {stars.map(({ x, y, r }) => (
+        <circle cx={x} cy={y} r={r} />
+      ))}
+      <circle cx="980" cy="176" r="60" fill="var(--accent)" />
+    </g>
+    <g class="far-hills">
+      <path
+        fill="var(--ribbon)"
+        d="M-120 180Q170 202 435 333C704 468 941 147 1198 266Q1390 191 1560 194V500H-120Z"
+      />
+      <path fill="var(--mid)" d="M-120 340C504 116 562 488 1004 313Q1392 189 1560 320V500H-120Z" />
+    </g>
+    <g fill="var(--night)" class="forest">
+      {trees.map(([x, y, scale]) => (
+        <use href="#fir" transform={'translate(' + x + ' ' + y + ') scale(' + scale + ')'} />
+      ))}
+      <path d="M-140 352Q120 340 332 396C535 431 801 370 912 389Q1168 416 1580 301V500H-140Z" />
+    </g>
+    <path fill="var(--desk)" d="M-20 394C300 521 954 297 1460 443V481H-20Z" />
+    <use
+      href="#route"
+      stroke="var(--accent)"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-dasharray="6 10"
+      fill="none"
+    />
+    <g transform="translate(720 358)">
+      <g class="letter">
+        <rect x="-82" y="-55" width="164" height="110" rx="6" fill="#fed8b0" />
+        <path d="M-82 49 -10-6Q0-14 10-6L82 49Q82 55 76 55H-76Q-82 55-82 49" fill="#ffe8ca" />
+        <path d="M-82-49 -7 17Q0 23 7 17L82-49Q82-55 76-55H-76Q-82-55-82-49" fill="#fff7eb" />
+        <circle r="19" fill="#c22d19" cy="11" />
+        <circle r="15" fill="none" stroke="#ff9580" cy="11" />
+        <path fill="#ffe4cd" d="M0 6Q-8-1-9 8Q-9 12 0 19Q12 10 8 5Q5 1 0 6" />
+      </g>
+    </g>
+  </svg>
+</div>
+<style>
+  .passage {
+    position: relative;
+    height: clamp(290px, 33.3vw, 39vw);
+    margin-block: -1px;
+    overflow: hidden;
+  }
+  .passage svg {
+    width: 100%;
+    height: 100%;
+  }
+  @media (max-width: 760px) {
+    .passage {
+      height: clamp(250px, 66vw, 340px);
+    }
+  }
+</style>

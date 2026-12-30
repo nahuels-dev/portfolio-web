@@ -1,0 +1,127 @@
+---
+import DemoLayout from '../../layouts/DemoLayout.astro';
+import { home, shop, book } from './data';
+import '@fontsource/anton/400.css';
+import './base.css';
+interface Props {
+  title?: string;
+}
+const links = [
+  { url: home, name: 'Inicio' },
+  { url: shop, name: 'Tienda' },
+  { url: book, name: 'Lookbook' },
+];
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+---
+
+<DemoLayout slug="rasgo" title={Astro.props.title} pageTransitions>
+  <header class="top">
+    <a class="brand" href={home} aria-label="Rasgo, inicio">
+      RASGO
+    </a>
+    <nav aria-label="Principal">
+      {links.slice(1).map((link) => (
+        <a href={link.url} aria-current={path === link.url ? 'page' : undefined}>
+          {link.name}
+        </a>
+      ))}
+    </nav>
+    <button data-open-cart aria-haspopup="dialog">
+      Bolsa [<span data-count>0</span>]
+    </button>
+  </header>
+  <main>
+    <slot />
+  </main>
+  <footer>
+    <div class="stamp">
+      <a class="brand" href={home}>
+        RASGO
+      </a>
+      <span>
+        Montevideo
+        <br />
+        Uruguay
+      </span>
+    </div>
+    <nav aria-label="Pie de página">
+      {links.map((link) => (
+        <a href={link.url}>{link.name}</a>
+      ))}
+      <button data-open-cart aria-haspopup="dialog">
+        Bolsa [<span data-count>0</span>]
+      </button>
+    </nav>
+    <div class="credits">
+      <span>Tienda ficticia. Precios, pagos y entregas de prueba.</span>
+      <a href="/proyectos/rasgo/">Volver al proyecto RASGO</a>
+    </div>
+  </footer>
+  <dialog class="basket" aria-labelledby="bag-heading">
+    <div class="basket-head">
+      <h2 id="bag-heading">Tu bolsa</h2>
+      <button data-close>Cerrar</button>
+    </div>
+    <p class="storage" role="status" hidden>
+      No se pudo guardar la bolsa en este navegador. La selección se conserva mientras estés en esta
+      página.
+    </p>
+    <p id="receipt" role="status"></p>
+    <a class="button" href={shop} id="empty-link">
+      Ver prendas
+    </a>
+    <div id="lines"></div>
+    <template id="line-template">
+      <article class="line">
+        <img alt="" width="512" height="512" />
+        <div>
+          <strong></strong>
+          <p></p>
+          <div class="steps">
+            <button>−</button>
+            <span></span>
+            <button>+</button>
+            <button>Quitar</button>
+          </div>
+        </div>
+        <b></b>
+      </article>
+    </template>
+    <div id="purchase" hidden>
+      <fieldset>
+        <legend>Entrega</legend>
+        <label>
+          <input type="radio" name="delivery" value="0" checked />
+          Retiro en el taller <b>Sin costo</b>
+        </label>
+        <label>
+          <input type="radio" name="delivery" value="240" />
+          Envío en Uruguay <b>$ 240</b>
+        </label>
+      </fieldset>
+      <p class="total" aria-live="polite">
+        Total en UYU <strong></strong>
+      </p>
+      <button class="button" id="finish">
+        Simular compra
+      </button>
+      <small>Esta prueba no genera pedidos, cobros ni envíos.</small>
+    </div>
+  </dialog>
+  <script>
+    import './basket';
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add('ready');
+          observer.unobserve(entry.target);
+        }
+      },
+      { rootMargin: '40px 0px' },
+    );
+    document
+      .querySelectorAll('[data-rasgo-reveal]:not(.ready)')
+      .forEach((node) => observer.observe(node));
+  </script>
+</DemoLayout>

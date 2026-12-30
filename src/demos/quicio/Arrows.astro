@@ -1,0 +1,45 @@
+---
+interface Props {
+  subject: 'obra' | 'imagen';
+}
+const { subject } = Astro.props;
+---
+
+<div class="q-arrows">
+  <button
+    type="button"
+    data-prev
+    aria-controls={subject === 'obra' ? 'obras' : 'fotos'}
+    aria-label={subject === 'obra' ? 'Obra anterior' : 'Imagen anterior'}
+  >
+    <svg
+      viewBox="0 0 46 24"
+      width="46"
+      height="24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      aria-hidden="true"
+    >
+      <path d="M45 12H2M13 1 2 12l11 11" />
+    </svg>
+  </button>
+  <button
+    type="button"
+    data-next
+    aria-controls={subject === 'obra' ? 'obras' : 'fotos'}
+    aria-label={subject === 'obra' ? 'Obra siguiente' : 'Imagen siguiente'}
+  >
+    <svg
+      viewBox="0 0 46 24"
+      width="46"
+      height="24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      aria-hidden="true"
+    >
+      <path d="M1 12h43M33 1l11 11-11 11" />
+    </svg>
+  </button>
+</div>

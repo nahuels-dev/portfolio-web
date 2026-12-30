@@ -24,13 +24,7 @@ const next =
     {t.back}
   </Button>
   {next && (
-    <Button
-      class="project-next"
-      href={projectPath(next, lang)}
-      external
-      aria-describedby="project-action-new-tab"
-      variant="primary"
-    >
+    <Button class="project-next" href={projectPath(next, lang)} variant="primary" icon="right">
       {t.next}: {next.name}
     </Button>
   )}

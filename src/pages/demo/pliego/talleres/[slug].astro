@@ -1,0 +1,79 @@
+---
+import Layout from '../../../../demos/pliego/Layout.astro';
+import Icon from '../../../../demos/pliego/Icon.astro';
+import Save from '../../../../demos/pliego/Save.astro';
+import {
+  base,
+  courses,
+  photo,
+  currency,
+  studioURL,
+  courseURL,
+} from '../../../../demos/pliego/courses';
+export function getStaticPaths() {
+  return courses.map((course, i) => ({
+    params: { slug: course.slug },
+    props: { course, next: courses[(i + 1) % courses.length] },
+  }));
+}
+const { course: c, next } = Astro.props;
+---
+
+<Layout title={c.title}>
+  <article class="shell inner">
+    <div class="duo workshop">
+      <div class="work print">
+        <img src={photo(c.art)} width="900" height="1125" alt={c.alt} fetchpriority="high" />
+        <Save course={c} />
+      </div>
+      <div class="description">
+        <a href={base + '#talleres'} class="under">
+          <Icon name="back" size={14} /> Talleres
+        </a>
+        <h1 class="page-title">{c.title}</h1>
+        <p class="lead">{c.description}</p>
+        <div class="teacher">
+          <img src={photo(c.portrait)} width="72" height="72" alt="" />
+          <p>
+            {c.author}
+            <span>{c.city}, Uruguay</span>
+          </p>
+        </div>
+        <dl>
+          <div>
+            <dt>Duración</dt>
+            <dd>{c.duration}</dd>
+          </div>
+          <div>
+            <dt>Cupos por taller</dt>
+            <dd>{c.seats}</dd>
+          </div>
+          <div>
+            <dt>Precio por persona</dt>
+            <dd>{currency(c.price)}</dd>
+          </div>
+        </dl>
+        <a href={studioURL(c)} class="btn large">
+          Simular este taller <Icon name="open" size={17} />
+        </a>
+      </div>
+    </div>
+    <section class="program">
+      <h2>Programa</h2>
+      <ol>
+        {c.steps.map(([title, text]) => (
+          <li class="print">
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+    <a class="next-work" href={courseURL(next)}>
+      <span>Siguiente taller</span>
+      <strong>{next.title}</strong>
+      <img src={photo(next.art)} loading="lazy" width="94" height="94" alt="" />
+      <Icon name="arrow" size={26} />
+    </a>
+  </article>
+</Layout>

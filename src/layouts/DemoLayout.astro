@@ -4,6 +4,8 @@ import '@fontsource-variable/dm-sans';
 interface Props {
   slug: string;
   title?: string;
+  standalone?: boolean;
+  pageTransitions?: boolean;
 }
 const project = projects.find((p) => p.slug === Astro.props.slug && p.demo);
 if (!project) throw new Error('Missing project: ' + Astro.props.slug);
@@ -15,8 +17,31 @@ if (!project) throw new Error('Missing project: ' + Astro.props.slug);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <title>{Astro.props.title ? Astro.props.title + ' · ' : ''}{project.name} — Demo | Nahuel Silva</title>
+    <title>{Astro.props.title ? Astro.props.title + ' · ' : ''}{project.name}{Astro.props.standalone ? '' : ' · Demo | Nahuel Silva'}</title>
     <meta name="description" content={project.description.es} />
+    {Astro.props.pageTransitions && <style is:inline>
+      @view-transition {
+        navigation: auto;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        @view-transition {
+          navigation: none;
+        }
+      }
+    </style>}
+    <script is:inline>
+      // Enter an anchored page at its destination, before scroll effects measure it.
+      if (location.hash) {
+        document.documentElement.dataset.landing = '';
+        window.addEventListener(
+          'pageshow',
+          () => {
+            requestAnimationFrame(() => delete document.documentElement.dataset.landing);
+          },
+          { once: true },
+        );
+      }
+    </script>
   </head>
   <body>
     <slot />
@@ -112,7 +137,7 @@ if (!project) throw new Error('Missing project: ' + Astro.props.slug);
     font-size: 1.7rem;
   }
   @media (prefers-reduced-motion: no-preference) {
-    html {
+    html:not([data-landing]) {
       scroll-behavior: smooth;
     }
   }

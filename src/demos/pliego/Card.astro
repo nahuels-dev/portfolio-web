@@ -1,0 +1,26 @@
+---
+import { type Course, courseURL, photo, currency } from './courses';
+import Save from './Save.astro';
+import Icon from './Icon.astro';
+interface Props {
+  course: Course;
+  hidden?: boolean;
+}
+const { course: c, hidden } = Astro.props;
+---
+
+<article class="course print" data-course={c.slug} {hidden}>
+  <a href={courseURL(c)}>
+    <div class="course-photos">
+      <img width="800" height="900" loading="lazy" src={photo(c.art)} alt={c.alt} />
+      <img width="800" height="900" loading="lazy" src={photo(c.portrait)} alt="" />
+    </div>
+    <h3>
+      {c.title} <Icon name="open" />
+    </h3>
+    <p>
+      Con {c.author} <span>{currency(c.price)}</span>
+    </p>
+  </a>
+  <Save course={c} />
+</article>

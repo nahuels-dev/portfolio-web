@@ -1,0 +1,51 @@
+---
+import Layout from '../../../demos/quicio/Layout.astro';
+import { url, photo } from '../../../demos/quicio/works';
+---
+
+<Layout page="estudio" title="Estudio">
+  <article class="q-work">
+    <div class="q-intro">
+      <div>
+        <h1>Estudio</h1>
+        <p>
+          Quicio trabaja en Montevideo. Proyectamos edificios de uso público a ambos lados del Río
+          de la Plata.
+        </p>
+        <p>
+          Empezamos por la vereda. Nos interesa dónde se puede esperar a alguien, qué parte del
+          edificio da sombra y qué se alcanza a ver desde la calle.
+        </p>
+        <a class="q-text" href={url('contacto')}>
+          Plantear un encargo
+        </a>
+      </div>
+      <img
+        src={photo('estudio')}
+        width="620"
+        height="620"
+        fetchpriority="high"
+        alt="Mesas de trabajo, planos y modelos de arquitectura bajo las vigas de un estudio"
+      />
+    </div>
+    <section id="maquetas" class="q-second">
+      <div>
+        <h2>Maquetas</h2>
+        <p>
+          Movemos la maqueta bajo la luz de la ventana. En la Biblioteca Barranca esa prueba nos
+          llevó a prolongar el voladizo sobre la entrada y a acercar las mesas de lectura al río.
+        </p>
+        <a class="q-text" href={url('barranca')}>
+          Ver Biblioteca Barranca
+        </a>
+      </div>
+      <img
+        src={photo('maqueta')}
+        width="620"
+        height="620"
+        loading="lazy"
+        alt="Maqueta del acceso a la biblioteca con su escalinata en primer plano"
+      />
+    </section>
+  </article>
+</Layout>

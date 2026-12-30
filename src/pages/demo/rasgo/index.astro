@@ -1,0 +1,291 @@
+---
+import Shell from '../../../demos/rasgo/Shell.astro';
+import Rail from '../../../demos/rasgo/Rail.astro';
+import Photo from '../../../demos/rasgo/Photo.astro';
+import Campaign from '../../../demos/rasgo/Campaign.astro';
+import { book, shop, looks } from '../../../demos/rasgo/data';
+---
+
+<Shell>
+  <section class="poster">
+    <div class="portraits">
+      {looks.map((look) => (
+        <div>
+          <Photo id={look.photo} alt={look.alt} sizes="(max-width:720px) 54vw, 34vw" eager />
+        </div>
+      ))}
+    </div>
+    <h1 aria-label="RASGO">
+      <svg aria-hidden="true" viewBox="0 0 1000 202" preserveAspectRatio="none">
+        <text x="8" y="190" font-size="213" textLength="984" lengthAdjust="spacingAndGlyphs">
+          RASGO
+        </text>
+      </svg>
+    </h1>
+  </section>
+  <div class="tapes" aria-hidden="true">
+    {['Montevideo // Rasgo //', 'Colección de calle // Rasgo //'].map((line) => (
+      <div class="tape">
+        <div>
+          {Array.from({ length: 11 }, () => (
+            <span>{line}</span>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+  <section class="release">
+    <div class="intro">
+      <h2>Recién salido</h2>
+      <a class="button" href={shop}>
+        Ir a la tienda
+      </a>
+    </div>
+    <Rail />
+  </section>
+  <section class="story">
+    <div class="lead">
+      <h2>
+        Sobre
+        <br />
+        cemento
+      </h2>
+      <div>
+        <p>
+          Dos remeras de hombro caído, un buzo de frisa y el mismo jean ancho. Nos llevamos la
+          colección a la pista de la rambla.
+        </p>
+        <a class="button" href={book}>
+          Ver el lookbook
+        </a>
+      </div>
+    </div>
+    <Campaign />
+  </section>
+  <script>
+    import { gsap } from 'gsap';
+    import { ScrollTrigger } from 'gsap/ScrollTrigger';
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.matchMedia().add('(prefers-reduced-motion:no-preference)', () => {
+      const drift = gsap.timeline({
+        scrollTrigger: { trigger: '.poster', start: 'top top', end: 'bottom top', scrub: true },
+      });
+      drift
+        .to(
+          '.portraits img',
+          {
+            scale: (i) => (i === 1 ? 1.18 : 1.075),
+            ease: 'none',
+          },
+          0,
+        )
+        .to('.poster h1', { yPercent: -20, ease: 'none' }, 0);
+      gsap.utils.toArray<HTMLElement>('.tape div').forEach((strip, i) => {
+        gsap.to(strip, {
+          x: i === 0 ? '-32vw' : '32vw',
+          ease: 'none',
+          scrollTrigger: { trigger: '.tapes', start: 'top bottom', end: 'bottom top', scrub: true },
+        });
+      });
+    });
+  </script>
+</Shell>
+<style>
+  .poster {
+    position: relative;
+    isolation: isolate;
+    background: var(--black);
+  }
+  .portraits {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    height: clamp(41vw, 81svh, 58vw);
+  }
+  .portraits div {
+    overflow: hidden;
+  }
+  .portraits :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 0;
+    transform-origin: 50% 0;
+  }
+  .poster::after {
+    content: '';
+    position: absolute;
+    inset: 26% 0 0;
+    background: linear-gradient(transparent, #0009 48%, #000c);
+    pointer-events: none;
+  }
+  h1 {
+    position: absolute;
+    z-index: 1;
+    left: 1vw;
+    right: 1vw;
+    bottom: 5.3vw;
+    height: min(27vw, 54%);
+    overflow: hidden;
+  }
+  h1 svg {
+    width: 100%;
+    height: 100%;
+    fill: var(--ink);
+    font-family: var(--display);
+    display: block;
+    letter-spacing: -4px;
+  }
+  .tapes {
+    height: max(17vw, 110px);
+    overflow: clip;
+    margin-top: max(-8.5vw, -220px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    position: relative;
+    isolation: isolate;
+  }
+  .tape {
+    grid-area: 1/1;
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+    width: 108%;
+    margin-left: -4%;
+    overflow: clip;
+    background: var(--white);
+    color: var(--black);
+    transform: rotate(4deg);
+    transform-origin: center;
+  }
+  .tape + .tape {
+    background: var(--ink);
+    transform: rotate(-4.75deg);
+  }
+  .tape div {
+    display: flex;
+    flex: none;
+    gap: 0.42em;
+    font: 400 clamp(22px, 2.6vw, 80px)/1.36 var(--display);
+    text-transform: uppercase;
+    letter-spacing: -0.015em;
+    white-space: nowrap;
+  }
+  .tape span {
+    display: block;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .portraits div {
+      animation: print 0.76s var(--cut) backwards;
+    }
+    .portraits div:nth-child(2) {
+      animation-delay: 0.07s;
+    }
+    .portraits div:nth-child(3) {
+      animation-delay: 0.14s;
+    }
+    h1 svg {
+      animation: word 0.69s 0.17s cubic-bezier(0.18, 0.74, 0.18, 1) backwards;
+    }
+    .tapes {
+      animation: strip 0.6s 0.29s var(--cut) backwards;
+    }
+  }
+  @keyframes print {
+    from {
+      clip-path: inset(0 0 100%);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  @keyframes word {
+    from {
+      transform: translateY(124%) rotate(-5deg);
+    }
+    to {
+      transform: none;
+    }
+  }
+  @keyframes strip {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  .release,
+  .story {
+    padding: 4vw var(--margin) 7vw;
+  }
+  .intro,
+  .lead {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 22px;
+    flex-wrap: wrap;
+    margin: 0 0 3vw;
+  }
+  .lead h2 {
+    font-size: clamp(82px, 12.3vw, 300px);
+    line-height: 0.97;
+  }
+  .lead p {
+    font-size: clamp(18px, 1.75vw, 32px);
+    line-height: 1.26;
+    max-width: 29ch;
+    margin-bottom: 26px;
+    letter-spacing: -0.02em;
+  }
+  @media (max-width: 760px) {
+    .portraits {
+      height: clamp(375px, 65svh, 105vw);
+      gap: 3px;
+    }
+    .portraits :global(img) {
+      object-position: 50% 0;
+    }
+    h1 {
+      height: 39%;
+      bottom: 10vw;
+    }
+    .tapes {
+      margin-top: -13vw;
+    }
+    .tape {
+      transform: rotate(6deg);
+    }
+    .tape + .tape {
+      transform: rotate(-6deg);
+    }
+    .release,
+    .story {
+      padding-block: 36px;
+    }
+    .intro,
+    .lead {
+      margin-bottom: 24px;
+    }
+    .intro h2 {
+      font-size: clamp(33px, 9vw, 58px);
+    }
+    .intro {
+      gap: 8px;
+      align-items: center;
+    }
+    .intro .button {
+      padding: 10px 13px;
+      min-height: 44px;
+      font-size: 14px;
+    }
+    .lead h2 {
+      font-size: 17vw;
+    }
+    .lead p {
+      margin-bottom: 18px;
+    }
+  }
+</style>

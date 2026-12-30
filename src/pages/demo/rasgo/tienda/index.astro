@@ -1,0 +1,167 @@
+---
+import Shell from '../../../../demos/rasgo/Shell.astro';
+import Rail from '../../../../demos/rasgo/Rail.astro';
+import { products, book } from '../../../../demos/rasgo/data';
+const categories = ['Todo', ...new Set(products.map((item) => item.group))];
+---
+
+<Shell title="Tienda">
+  <section class="shop">
+    <h1>Tienda</h1>
+    <div class="tools">
+      <div role="group" class="filters" aria-label="Tipo de prenda">
+        {categories.map((label, i) => (
+          <button aria-pressed={i === 0 ? 'true' : 'false'}>{label}</button>
+        ))}
+      </div>
+      <button class="toggle" aria-pressed="false">
+        <span aria-hidden="true"></span>Ver con modelo
+      </button>
+    </div>
+    <Rail catalog />
+    <a class="more" href={book}>
+      Ver conjuntos en el lookbook
+    </a>
+  </section>
+  <script>
+    const filters = document.querySelectorAll<HTMLButtonElement>('.filters button');
+    const toggle = document.querySelector<HTMLButtonElement>('.toggle')!;
+    const tiles = Array.from(document.querySelectorAll<HTMLElement>('.rack > a'));
+    const rack = document.querySelector<HTMLElement>('.rack')!;
+    const reduce = matchMedia('(prefers-reduced-motion:reduce)');
+    const motions = new Set<Animation>();
+    function settle() {
+      motions.forEach((motion) => motion.cancel());
+      motions.clear();
+    }
+    reduce.addEventListener('change', settle);
+    function move(node: HTMLElement, frames: Keyframe[], delay = 0) {
+      const motion = node.animate(frames, {
+        duration: 360,
+        easing: 'cubic-bezier(.19,.75,.25,1)',
+        delay,
+        fill: 'backwards',
+      });
+      motions.add(motion);
+      motion.onfinish = () => motions.delete(motion);
+    }
+    filters.forEach(
+      (button, i) =>
+        (button.onclick = () => {
+          if (button.getAttribute('aria-pressed') === 'true') return;
+          // Sample the current visual positions, including any unfinished move.
+          const previous = tiles.map((tile) => (tile.hidden ? null : tile.getBoundingClientRect()));
+          const oldHeight = rack.getBoundingClientRect().height;
+          settle();
+          rack.classList.add('filtered');
+          filters.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+          tiles.forEach(
+            (tile) => (tile.hidden = i !== 0 && tile.dataset.group !== button.textContent?.trim()),
+          );
+          if (reduce.matches) return;
+          const next = tiles.map((tile) => (tile.hidden ? null : tile.getBoundingClientRect()));
+          const newHeight = rack.getBoundingClientRect().height;
+          if (oldHeight !== newHeight)
+            move(rack, [{ height: oldHeight + 'px' }, { height: newHeight + 'px' }]);
+          tiles.forEach((tile, j) => {
+            const to = next[j],
+              from = previous[j];
+            if (!to) return;
+            if (!from) {
+              move(
+                tile,
+                [
+                  { opacity: 0, translate: '0 18px' },
+                  { opacity: 1, translate: '0 0' },
+                ],
+                j * 30,
+              );
+            } else if (from.x !== to.x || from.y !== to.y) {
+              move(tile, [
+                { translate: `${from.x - to.x}px ${from.y - to.y}px` },
+                { translate: '0 0' },
+              ]);
+            }
+          });
+        }),
+    );
+    toggle.onclick = () =>
+      toggle.setAttribute(
+        'aria-pressed',
+        String(document.querySelector('.shop')!.classList.toggle('on-body')),
+      );
+  </script>
+</Shell>
+<style>
+  .shop {
+    padding: 4vw var(--margin) 6vw;
+    min-height: 80svh;
+  }
+  .shop :global(.rack) {
+    align-content: start;
+    overflow: clip;
+    overflow-clip-margin: 8px;
+  }
+  .tools,
+  .filters,
+  .toggle {
+    display: flex;
+    gap: clamp(10px, 2vw, 40px);
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .tools {
+    margin: 2.6vw 0 24px;
+    justify-content: space-between;
+    border-bottom: 1px solid #878787;
+    padding-bottom: 10px;
+  }
+  .tools button {
+    font-size: clamp(14px, 1.2vw, 22px);
+  }
+  .filters [aria-pressed='true'] {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+  .toggle {
+    gap: 10px;
+  }
+  .toggle span {
+    width: 38px;
+    display: block;
+    border: 1.5px solid;
+    padding: 3px;
+  }
+  .toggle span::before {
+    content: '';
+    display: block;
+    width: 13px;
+    height: 13px;
+    background: white;
+    transition: transform 0.3s;
+  }
+  .toggle[aria-pressed='true'] span::before {
+    transform: translateX(16px);
+    background: var(--ink);
+  }
+  .more {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 30px;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+  @media (max-width: 640px) {
+    .shop {
+      padding-block: 34px;
+    }
+    .tools {
+      row-gap: 0;
+    }
+    .filters {
+      justify-content: space-between;
+      width: 100%;
+    }
+  }
+</style>

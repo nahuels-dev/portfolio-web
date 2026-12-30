@@ -1,0 +1,145 @@
+---
+import Layout from '../../../demos/quicio/Layout.astro';
+import Arrows from '../../../demos/quicio/Arrows.astro';
+import { works, url, photo, number, base } from '../../../demos/quicio/works';
+export function getStaticPaths() {
+  return works.map((work, i) => ({ params: { obra: work.id }, props: { work, i } }));
+}
+const { work, i } = Astro.props;
+const next = works[(i + 1) % works.length];
+const photos = [
+  { src: photo(work.id), alt: work.exterior },
+  { src: photo(work.id + '-int'), alt: work.interior },
+];
+---
+
+<Layout page="obras" title={work.name}>
+  <article class="q-work">
+    <div class="q-intro">
+      <div>
+        <p class="q-meta">
+          {number(i + 1)} / {number(works.length)}
+          <span>{work.place}</span>
+        </p>
+        <h1>{work.name}</h1>
+        <p>{work.brief}</p>
+      </div>
+      <button class="q-open" type="button" aria-label="Ampliar primera foto" aria-haspopup="dialog">
+        <img
+          src={photos[0].src}
+          alt={work.exterior}
+          width="620"
+          height="620"
+          fetchpriority="high"
+        />
+        <span>Ampliar</span>
+      </button>
+    </div>
+    <section class="q-second">
+      <div>
+        <h2>{work.title}</h2>
+        <p>{work.study}</p>
+        <a class="q-text" href={url('contacto') + '?obra=' + work.id}>
+          Consultar sobre esta obra
+        </a>
+      </div>
+      <button class="q-open" type="button" aria-label="Ampliar segunda foto" aria-haspopup="dialog">
+        <img src={photos[1].src} alt={work.interior} width="620" height="620" loading="lazy" />
+        <span>Ampliar</span>
+      </button>
+    </section>
+    <nav aria-label="Otras obras" class="q-other">
+      <a href={base + '#indice'} class="q-text">
+        Todas las obras
+      </a>
+      <a href={url(next.id)}>
+        <img src={photo(next.id)} width="620" height="620" loading="lazy" alt="" />
+        <span>
+          Siguiente obra<strong>{next.name}</strong>
+        </span>
+      </a>
+    </nav>
+  </article>
+  <dialog id="viewer" aria-label={work.name}>
+    <div class="q-view">
+      <button type="button" data-zoom aria-controls="fotos">
+        Ampliar al doble
+      </button>
+      <button type="button" data-close>
+        Cerrar
+      </button>
+      <figure>
+        <div id="fotos" class="q-window" aria-label="Fotos de la obra" role="group">
+          <div class="q-photos">
+            {photos.map((image, index) => (
+              <img
+                src={image.src}
+                alt={image.alt}
+                width="620"
+                height="620"
+                loading="lazy"
+                draggable="false"
+                aria-hidden={index !== 0 ? 'true' : 'false'}
+              />
+            ))}
+          </div>
+        </div>
+        <figcaption aria-live="polite" aria-atomic="true"></figcaption>
+      </figure>
+      <Arrows subject="imagen" />
+    </div>
+  </dialog>
+</Layout>
+<script>
+  const viewer = document.querySelector<HTMLDialogElement>('#viewer')!;
+  const images = viewer.querySelectorAll('img');
+  const caption = viewer.querySelector('figcaption')!;
+  const viewport = viewer.querySelector<HTMLElement>('.q-window')!;
+  const zoom = viewer.querySelector<HTMLButtonElement>('[data-zoom]')!;
+  let swipe: PointerEvent | undefined;
+  function setZoom(enabled: boolean) {
+    swipe = undefined;
+    viewport.classList.toggle('zoomed', enabled);
+    zoom.textContent = enabled ? 'Ver completa' : 'Ampliar al doble';
+    viewport.tabIndex = enabled ? 0 : -1;
+    viewport.scrollLeft = (viewport.scrollWidth - viewport.clientWidth) / 2;
+    viewport.scrollTop = (viewport.scrollHeight - viewport.clientHeight) / 2;
+  }
+  zoom.onclick = () => setZoom(!viewport.classList.contains('zoomed'));
+  let current = 0;
+  function show(i: number) {
+    current = (i + images.length) % images.length;
+    images.forEach((image, j) => image.setAttribute('aria-hidden', String(j !== current)));
+    caption.textContent = images[current].alt;
+    setZoom(false);
+  }
+  document.querySelectorAll<HTMLButtonElement>('.q-open').forEach(
+    (button, i) =>
+      (button.onclick = () => {
+        show(i);
+        viewer.showModal();
+      }),
+  );
+  viewer.querySelector<HTMLButtonElement>('[data-prev]')!.onclick = () => show(current - 1);
+  viewer.querySelector<HTMLButtonElement>('[data-next]')!.onclick = () => show(current + 1);
+  viewer.onkeydown = (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.target === viewport && viewport.classList.contains('zoomed')) return;
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      if (!event.repeat) show(current + (event.key === 'ArrowLeft' ? -1 : 1));
+    }
+  };
+  viewport.onpointerdown = (event) => {
+    if (event.pointerType === 'mouse' || viewport.classList.contains('zoomed')) return;
+    swipe = event.isPrimary ? event : undefined;
+  };
+  viewport.onpointercancel = () => (swipe = undefined);
+  viewport.onpointerup = (event) => {
+    if (swipe?.pointerId !== event.pointerId) return;
+    const dx = event.clientX - swipe.clientX;
+    const dy = event.clientY - swipe.clientY;
+    swipe = undefined;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(current - Math.sign(dx));
+  };
+</script>

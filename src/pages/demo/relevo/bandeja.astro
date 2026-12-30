@@ -1,0 +1,105 @@
+---
+import Layout from '../../../demos/relevo/Layout.astro';
+import { tickets, caseLink, sourceLink } from '../../../demos/relevo/data';
+---
+
+<Layout title="Bandeja">
+  <section class="desk">
+    <div class="desk-intro">
+      <h1>Bandeja</h1>
+      <p>Simulá una respuesta o derivá el caso. Los mensajes quedan en esta pestaña.</p>
+    </div>
+    <div class="workspace">
+      <div class="directory">
+        <button class="pending" aria-pressed="false">
+          Solo pendientes <span id="count"></span>
+        </button>
+        <nav aria-label="Consultas de prueba">
+          {tickets.map((t) => (
+            <a href={caseLink(t)} data-ticket={t.id}>
+              {t.title}
+              <small>
+                {t.channel} · <span>Pendiente</span>
+              </small>
+            </a>
+          ))}
+        </nav>
+        <p id="empty" hidden>
+          Ya atendiste todos los casos. Desactivá el filtro para revisarlos.
+        </p>
+      </div>
+      <div class="thread" aria-live="polite">
+        <p id="loading" role="status">
+          Abriendo consulta…
+        </p>
+        <div id="case" hidden>
+          <h2 id="subject" tabindex="-1"></h2>
+          <p class="question"></p>
+          <div class="evidence">
+            <a id="source" class="under" href={sourceLink(tickets[0])}>
+              Consultar fuente
+            </a>
+            <p id="policy"></p>
+          </div>
+          <form id="respond">
+            <label for="draft">
+              Respuesta sugerida <span id="tone"></span>
+            </label>
+            <textarea id="draft" rows="5" maxlength="720" required autocomplete="off"></textarea>
+            <button id="restore-draft" class="under" type="button" hidden>
+              Volver a la sugerencia
+            </button>
+            <p class="error" id="invalid" role="alert" hidden>
+              Escribí una respuesta antes de continuar.
+            </p>
+            <div class="actions">
+              <button type="submit" class="action">
+                Simular envío
+              </button>
+              <button type="button" class="secondary" id="pass">
+                Derivar a una persona
+              </button>
+            </div>
+          </form>
+          <div id="result" hidden>
+            <h3 id="state"></h3>
+            <p class="reply"></p>
+            <p id="notice"></p>
+            <button class="secondary" id="reset">
+              Reabrir consulta
+            </button>
+          </div>
+        </div>
+        <div hidden id="choose">
+          Seleccioná una consulta para ver sus mensajes.
+        </div>
+      </div>
+    </div>
+  </section>
+  <dialog id="handoff" aria-labelledby="transfer-title">
+    <button class="close" data-close aria-label="Cerrar">
+      ×
+    </button>
+    <form>
+      <h2 id="transfer-title">
+        Derivar a <span id="team"></span>
+      </h2>
+      <label for="note">Nota interna para el equipo</label>
+      <textarea id="note" rows="4" maxlength="400" required autocomplete="off" autofocus></textarea>
+      <p class="error" role="alert" id="invalid-note" hidden>
+        Indicá el motivo de la derivación.
+      </p>
+      <div class="actions">
+        <button type="submit" class="action">
+          Confirmar derivación
+        </button>
+        <button type="button" class="secondary" data-close>
+          Cancelar
+        </button>
+      </div>
+    </form>
+  </dialog>
+  <script>
+    import '../../../demos/relevo/inbox';
+  </script>
+</Layout>

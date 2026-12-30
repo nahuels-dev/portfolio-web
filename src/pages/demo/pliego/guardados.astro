@@ -1,0 +1,128 @@
+---
+import Layout from '../../../demos/pliego/Layout.astro';
+import Icon from '../../../demos/pliego/Icon.astro';
+import Card from '../../../demos/pliego/Card.astro';
+import { courses, base } from '../../../demos/pliego/courses';
+---
+
+<Layout title="Mis guardados">
+  <div class="shell inner library">
+    <h1 class="page-title">Mis guardados</h1>
+    <section>
+      <div class="heading">
+        <h2>Propuestas</h2>
+        <a class="btn" href={base + 'estudio/'}>
+          Crear taller <Icon name="plus" size={16} />
+        </a>
+      </div>
+      <p id="no-plans" class="empty" tabindex="-1" hidden>
+        Acá vas a encontrar los cálculos que guardes en este navegador.
+      </p>
+      <div id="plans"></div>
+      <template id="proposal">
+        <article class="sheet proposal">
+          <a>
+            <img width="110" height="110" alt="" />
+            <div>
+              <h3></h3>
+              <p></p>
+            </div>
+            <strong></strong>
+            <Icon name="open" size={18} />
+          </a>
+          <button type="button" class="round">
+            <Icon name="close" size={16} />
+          </button>
+        </article>
+      </template>
+    </section>
+    <section>
+      <div class="heading">
+        <h2>Talleres de referencia</h2>
+      </div>
+      <div id="no-stars" class="empty" hidden>
+        <p>Guardá un taller desde el ícono de marcador sobre la obra.</p>
+        <a class="under" href={base + '#talleres'}>
+          Elegir un taller <Icon name="arrow" size={18} />
+        </a>
+      </div>
+      <div class="card-grid">
+        {courses.map((c) => (
+          <Card course={c} hidden />
+        ))}
+      </div>
+    </section>
+  </div>
+  <dialog id="delete">
+    <h2>¿Quitar propuesta?</h2>
+    <p></p>
+    <div class="actions">
+      <button data-close class="btn light">
+        Cancelar
+      </button>
+      <button class="btn" id="remove">
+        Quitar
+      </button>
+    </div>
+  </dialog>
+</Layout>
+<script>
+  import { base, photo, courses, currency, calculate } from '../../../demos/pliego/courses';
+  import { read, write, notify } from '../../../demos/pliego/library';
+  const list = document.getElementById('plans')!;
+  const template = document.querySelector<HTMLTemplateElement>('#proposal')!;
+  const dialog = document.querySelector<HTMLDialogElement>('#delete')!;
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-course]'));
+  let currentPlans = '';
+  function render() {
+    const { plans, bookmarks } = read();
+    document.getElementById('no-plans')!.hidden = plans.length > 0;
+    document.getElementById('no-stars')!.hidden = bookmarks.length > 0;
+    const active = cards.find((card) => card.contains(document.activeElement));
+    cards.forEach((card) => (card.hidden = !bookmarks.includes(card.dataset.course!)));
+    if (active?.hidden) {
+      const target =
+        cards.find((card) => !card.hidden)?.querySelector('button') ??
+        document.querySelector<HTMLAnchorElement>('#no-stars a')!;
+      target.focus({ preventScroll: true });
+    }
+    const nextPlans = JSON.stringify(plans);
+    if (currentPlans === nextPlans) return;
+    currentPlans = nextPlans;
+    list.replaceChildren();
+    for (const [index, draft] of plans.entries()) {
+      const card = template.content.cloneNode(true) as DocumentFragment;
+      card.querySelector('img')!.src = photo(courses.find((c) => c.slug === draft.slug)!.art);
+      card.querySelector('h3')!.textContent = draft.title;
+      card.querySelector('p')!.textContent =
+        draft.seats + ' cupos por taller · ' + currency(draft.price) + ' por persona';
+      card.querySelector('strong')!.textContent = currency(calculate(draft).net) + ' al mes';
+      card.querySelector('a')!.href = base + 'estudio/?editar=' + encodeURIComponent(draft.id);
+      const b = card.querySelector('button')!;
+      b.setAttribute('aria-label', 'Quitar propuesta ' + draft.title);
+      b.onclick = () => {
+        dialog.querySelector('p')!.textContent =
+          'Se eliminará «' + draft.title + '» de este navegador.';
+        dialog.showModal();
+        document.getElementById('remove')!.onclick = () => {
+          const data = read();
+          data.plans = data.plans.filter((d) => d.id !== draft.id);
+          dialog.close();
+          if (write(data)) {
+            const buttons = list.querySelectorAll('button');
+            const target =
+              buttons[index] ?? buttons[index - 1] ?? document.getElementById('no-plans')!;
+            target.focus({ preventScroll: true });
+            notify('Propuesta eliminada');
+          }
+        };
+      };
+      list.append(card);
+    }
+  }
+  render();
+  document.addEventListener('pliego:change', render);
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) render();
+  });
+</script>

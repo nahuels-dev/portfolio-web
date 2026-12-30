@@ -1,0 +1,180 @@
+---
+import Shell from '../../../demos/chispa/Shell.astro';
+import DayWheel from '../../../demos/chispa/DayWheel.astro';
+import Crossing from '../../../demos/chispa/Crossing.astro';
+import PostOffice from '../../../demos/chispa/PostOffice.astro';
+import { dayId, giftPath, home, illustration } from '../../../demos/chispa/gifts';
+import '../../../demos/chispa/campaign.css';
+
+const reels = [
+  [4, 19],
+  [1, 15],
+];
+---
+
+<Shell title="Correo de Adviento">
+  <section class="overture" aria-labelledby="advent">
+    <h1 id="advent" aria-label="Correo de Adviento">
+      <span>
+        Correo <i>de</i>
+      </span>
+      <span>Adviento</span>
+    </h1>
+    <div class="perforation">
+      <span>24 regalos de diseño</span>
+      <span>Abrí uno por día</span>
+    </div>
+    <div class="stage">
+      <div class="reels">
+        {reels.map((days) => (
+          <div class="film">
+            {days.map((day) => (
+              <a href={giftPath(day)} aria-label={'Abrir el día ' + day}>
+                <img
+                  alt=""
+                  data-illustration={day}
+                  src={illustration(day)}
+                  width="512"
+                  height="512"
+                  draggable="false"
+                />
+                <span>{dayId(day)}</span>
+              </a>
+            ))}
+          </div>
+        ))}
+      </div>
+      <div class="hero-fox">
+        <div
+          class="fox"
+          role="img"
+          aria-label="Zorro de pelaje cobrizo con bufanda roja y un regalo"
+        >
+          <img
+            src="/demos/chispa/fuego/zorro.webp"
+            width="1200"
+            height="1200"
+            alt=""
+            fetchpriority="high"
+          />
+          <img
+            src="/demos/chispa/nieve/zorro.webp"
+            width="1200"
+            height="1200"
+            alt=""
+            fetchpriority="high"
+          />
+        </div>
+      </div>
+      <div class="first-actions">
+        <a class="choose" href="#regalos">
+          Elegí tu regalo
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            aria-hidden="true"
+          >
+            <path d="M10 2v16m-7-7 7 7 7-7" />
+          </svg>
+        </a>
+        <a class="random" href={giftPath(1)} data-random>
+          <svg
+            width="26"
+            height="26"
+            viewBox="0 0 28 28"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            aria-hidden="true"
+          >
+            <rect x="3" y="3" width="22" height="22" rx="5" transform="rotate(12 14 14)" />
+            {[
+              [10, 8],
+              [20, 10],
+              [14, 14],
+              [8, 18],
+              [18, 20],
+            ].map(([cx, cy]) => (
+              <circle cx={cx} cy={cy} r="1" fill="currentColor" />
+            ))}
+          </svg>
+          Día al azar
+        </a>
+      </div>
+    </div>
+  </section>
+  <Crossing />
+  <section class="workbench" aria-labelledby="welcome">
+    <div class="invitation">
+      <div class="tools" aria-hidden="true">
+        {Array.from({ length: 6 }, (_, i) => (
+          <img
+            src={'/demos/chispa/teclas/' + (i + 1) + '.webp'}
+            alt=""
+            width="350"
+            height="350"
+            loading="lazy"
+          />
+        ))}
+      </div>
+      <h2 id="welcome">
+        Tenés correo
+        <br />
+        <em>del bosque.</em>
+      </h2>
+      <p>
+        Girá las postales y abrí un regalo. Podés editar sus colores o escribirle a alguien en la
+        postal que elijas.
+      </p>
+    </div>
+    <DayWheel />
+  </section>
+  <PostOffice />
+  <section class="signature-stage" aria-labelledby="share-title">
+    <div class="send-off">
+      <div class="mail" aria-hidden="true">
+        {[8, 18, 24].map((day) => (
+          <img
+            width="512"
+            height="512"
+            alt=""
+            data-illustration={day}
+            src={illustration(day)}
+            loading="lazy"
+          />
+        ))}
+      </div>
+      <h2 id="share-title">
+        ¿En quién pensaste
+        <br />
+        <em>al abrir tu regalo?</em>
+      </h2>
+      <button type="button" class="share-calendar" data-share={home}>
+        Compartir calendario
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          width="23"
+          height="23"
+          aria-hidden="true"
+        >
+          <path d="M6 9H3v12h18V9h-3M12 15V2m-5 5 5-5 5 5" />
+        </svg>
+      </button>
+      <p role="status" class="copied"></p>
+      <label hidden class="share-field">
+        Enlace al calendario
+        <input readonly type="text" />
+      </label>
+    </div>
+  </section>
+  <script>
+    import '../../../demos/chispa/campaign';
+  </script>
+</Shell>

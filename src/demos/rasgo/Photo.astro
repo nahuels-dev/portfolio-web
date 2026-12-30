@@ -1,0 +1,25 @@
+---
+import { image } from './data';
+interface Props {
+  id: string;
+  alt: string;
+  sizes: string;
+  eager?: boolean;
+  class?: string;
+}
+const { id, alt, sizes, eager = false, class: className } = Astro.props;
+const wide = id === 'rambla';
+const portrait = ['dia', 'noche', 'deriva'].includes(id);
+---
+
+<img
+  class={className}
+  src={image(id)}
+  srcset={`${image(id, true)} ${wide ? 900 : 512}w, ${image(id)} ${wide ? 1672 : 1024}w`}
+  sizes={sizes}
+  width={wide ? 1672 : 1024}
+  height={wide ? 941 : portrait ? 1536 : 1024}
+  alt={alt}
+  loading={eager ? 'eager' : 'lazy'}
+  fetchpriority={eager ? 'high' : 'auto'}
+/>

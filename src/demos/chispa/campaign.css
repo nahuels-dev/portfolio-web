@@ -1,0 +1,784 @@
+/* Los dos pelajes del zorro comparten escala y punto de giro. */
+.chispa.campaign {
+  --face: clamp(37vw, 66svh, 46vw);
+  --card: clamp(252px, 23.5vw, 455px);
+  --ease: cubic-bezier(0.2, 0.8, 0.16, 1);
+}
+.chispa.campaign::before,
+.chispa.campaign::after {
+  height: min(90svh, 65vw);
+  background: radial-gradient(
+    ellipse 46% 89% at 50% -14%,
+    var(--lamp),
+    var(--glow) 38%,
+    var(--mid) 64%,
+    transparent 100%
+  );
+}
+.campaign .overture {
+  position: relative;
+  isolation: isolate;
+  padding-top: 1vw;
+}
+.overture #advent {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.14em;
+  font-size: 15.6vw;
+  line-height: 0.92;
+  letter-spacing: -0.052em;
+  padding: 0 2.7vw 1.65vw 1.3vw;
+  color: #fff9f5;
+}
+#advent i {
+  font-size: 0.58em;
+  letter-spacing: -0.04em;
+  color: color-mix(in srgb, var(--accent) 55%, white);
+}
+.perforation {
+  display: flex;
+  justify-content: space-between;
+  border-block: 1px solid #fff3;
+  font-size: clamp(13px, 1.05vw, 21px);
+  font-weight: 600;
+  padding: 0 2.35vw;
+}
+.perforation span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 23%;
+  height: clamp(46px, 4.4vw, 86px);
+}
+.perforation span::after,
+.perforation span::before {
+  content: '+';
+  font-size: 1.4em;
+  font-weight: 350;
+  color: var(--accent);
+}
+.stage {
+  position: relative;
+  height: calc(var(--face) - 6vw);
+}
+.hero-fox {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: var(--face);
+  translate: -50% 0;
+  pointer-events: none;
+  z-index: 2;
+  transform-origin: 50% 98%;
+  mask-image: linear-gradient(#000 95%, transparent);
+}
+.fox {
+  display: grid;
+  isolation: isolate;
+  transform-origin: 50% 90%;
+}
+.fox img {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: plus-lighter;
+  transition: opacity 0.44s ease-in-out;
+}
+.frost .fox img:first-child,
+.chispa:not(.frost) .fox img:last-child {
+  opacity: 0;
+}
+.reels {
+  position: absolute;
+  width: 100%;
+  top: 8%;
+  display: flex;
+  justify-content: space-between;
+}
+.film {
+  display: flex;
+  gap: 0.85vw;
+}
+.film:first-child {
+  margin-left: -1.65vw;
+}
+.film:last-child {
+  margin-right: -1.65vw;
+}
+.film a {
+  width: 16.7vw;
+  aspect-ratio: 1;
+  position: relative;
+  --edge: clamp(4px, 0.5vw, 10px);
+  border: calc(var(--edge) * 1.8) solid var(--paper);
+  mask:
+    radial-gradient(circle at left, transparent 33%, black 38%) left / var(--edge)
+      calc(var(--edge) * 2) repeat-y,
+    radial-gradient(circle at right, transparent 33%, black 38%) right / var(--edge)
+      calc(var(--edge) * 2) repeat-y,
+    linear-gradient(black, black) center / calc(100% - 2 * var(--edge)) 100% no-repeat;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--mid);
+  transition: translate 0.5s var(--ease);
+}
+.film:first-child a:first-child {
+  rotate: -11deg;
+}
+.film:first-child a:last-child {
+  rotate: 5deg;
+}
+.film:last-child a:first-child {
+  rotate: -4deg;
+}
+.film:last-child a:last-child {
+  rotate: 12deg;
+}
+.film img {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  object-fit: cover;
+  z-index: -1;
+  filter: brightness(0.78) saturate(0.88);
+  transition:
+    transform 0.58s var(--ease),
+    filter 0.4s;
+}
+.film a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#100d1300 46%, #100d13b5 105%);
+  border: 1px solid #fff2;
+  border-radius: inherit;
+  z-index: -1;
+}
+.film a span {
+  position: absolute;
+  bottom: 4%;
+  left: 16%;
+  line-height: 1;
+  font: italic 400 3.4vw/0.95 var(--display);
+  letter-spacing: -0.04em;
+}
+.film:last-child a span {
+  left: auto;
+  right: 16%;
+}
+.film a:is(:hover, :focus-visible) {
+  translate: 0 -8px;
+  z-index: 3;
+}
+.film a:focus-visible {
+  outline: 4px solid var(--night);
+  outline-offset: -0.95vw;
+}
+.film a:is(:hover, :focus-visible) img {
+  filter: none;
+  transform: scale(1.1);
+}
+.film a:active {
+  translate: 0 0;
+}
+.first-actions {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  bottom: 14%;
+  inset-inline: var(--side);
+  z-index: 3;
+  pointer-events: none;
+}
+.first-actions a {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 650;
+  gap: 12px;
+  font-size: clamp(15px, 1.26vw, 22px);
+  pointer-events: auto;
+}
+.choose {
+  border-radius: 50px;
+  color: var(--night);
+  background: var(--paper);
+  padding: 0.85em 1.3em;
+  transition: background 0.3s;
+}
+.first-actions svg {
+  transition: transform 0.45s var(--ease);
+}
+.choose:is(:hover, :focus-visible) {
+  background: var(--accent);
+}
+.choose:hover svg {
+  transform: translateY(4px);
+}
+.random:hover svg {
+  transform: rotate(-65deg);
+}
+.random:hover {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.first-actions a:active {
+  scale: 0.96;
+}
+
+.workbench {
+  isolation: isolate;
+  position: relative;
+  color: var(--night);
+  background: var(--desk);
+  text-align: center;
+  margin-top: -1px;
+  padding-bottom: clamp(126px, 13vw, 275px);
+}
+.workbench :focus-visible {
+  outline-color: var(--ribbon);
+}
+.invitation {
+  position: relative;
+  padding: 4vw 0 5vw;
+}
+.campaign .invitation h2,
+.campaign .signature-stage h2 {
+  font:
+    620 clamp(60px, 7.45vw, 176px)/0.96 'DM Sans Variable',
+    sans-serif;
+  letter-spacing: -0.077em;
+}
+.campaign h2 em {
+  font: italic 400 1.25em/0.98 var(--display);
+  color: var(--ribbon);
+  letter-spacing: -0.043em;
+}
+.invitation p {
+  font-size: clamp(16px, 1.32vw, 25px);
+  width: min(32ch, 82%);
+  margin: 1.7em auto 0;
+  text-wrap: balance;
+  line-height: 1.45;
+}
+.tools {
+  pointer-events: none;
+}
+.tools img {
+  position: absolute;
+  width: 9vw;
+  height: auto;
+}
+.tools img:nth-child(1) {
+  left: 5.6%;
+  top: 7%;
+  rotate: 12deg;
+}
+.tools img:nth-child(2) {
+  left: 18%;
+  top: 30%;
+  width: 7vw;
+  rotate: -24deg;
+}
+.tools img:nth-child(3) {
+  left: 8.8%;
+  top: 62%;
+  rotate: 22deg;
+  width: 10vw;
+}
+.tools img:nth-child(4) {
+  right: 7%;
+  top: 8%;
+  rotate: 9deg;
+  width: 10vw;
+}
+.tools img:nth-child(5) {
+  right: 18%;
+  top: 39%;
+  rotate: -22deg;
+  width: 6.5vw;
+}
+.tools img:nth-child(6) {
+  right: 8%;
+  top: 67%;
+  rotate: -26deg;
+  width: 8vw;
+}
+
+/* Las tarjetas describen una circunferencia cuyo radio depende del ancho de la ventana. */
+.wheel {
+  position: relative;
+  scroll-margin-top: clamp(12px, 5svh, 65px);
+  padding-top: 1.6vw;
+}
+.turntable {
+  position: relative;
+  height: calc(var(--card) * 0.86);
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  cursor: grab;
+}
+.turntable.dragging,
+.turntable.dragging a {
+  cursor: grabbing;
+}
+.postcard {
+  display: block;
+  position: absolute;
+  top: 3%;
+  left: 50%;
+  margin-left: calc(var(--card) * -0.5);
+  width: var(--card);
+  aspect-ratio: 1.32;
+  border-radius: 11% / 14%;
+  background: var(--mid);
+  color: var(--night);
+  box-shadow: 0 3px 0 #33162719;
+  isolation: isolate;
+  backface-visibility: hidden;
+  transition: box-shadow 0.25s;
+  overflow: hidden;
+}
+.postcard:not([aria-current]):not([data-visible]) {
+  visibility: hidden;
+}
+.postcard img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  transition:
+    scale 0.66s var(--ease),
+    filter 0.4s;
+}
+.postcard span {
+  position: absolute;
+  bottom: 6%;
+  left: 50%;
+  translate: -50% 0;
+  background: var(--desk);
+  font: italic 400 clamp(18px, 1.6vw, 30px)/1.2 var(--display);
+  letter-spacing: -0.035em;
+  border-radius: 50px;
+  padding: 0.08em 0.76em;
+  white-space: nowrap;
+}
+.postcard[data-opened] span::after {
+  content: ' ✓';
+  font: 600 0.6em sans-serif;
+}
+.postcard[aria-current] {
+  box-shadow: 0 0.82vw 1.5vw -0.5vw #672c2045;
+}
+@media (hover: hover) and (pointer: fine) {
+  .turntable:not(.dragging) .postcard:hover img {
+    scale: 1.045;
+  }
+}
+.wheel-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 2vw, 60px);
+  position: relative;
+  pointer-events: none;
+}
+.wheel-actions div {
+  width: clamp(216px, 21vw, 510px);
+}
+.wheel-actions p {
+  font-size: clamp(14px, 1.14vw, 24px);
+}
+.wheel h3 {
+  font: italic 400 clamp(42px, 4.15vw, 100px)/1.13 var(--display);
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+.wheel-actions button {
+  flex-shrink: 0;
+  width: clamp(50px, 4.5vw, 86px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #140b1450;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  transition:
+    background 0.26s,
+    color 0.26s;
+}
+.wheel-actions button:hover {
+  background: var(--night);
+  color: var(--desk);
+}
+.wheel-actions button:active {
+  scale: 0.92;
+}
+.unwrap,
+.share-calendar {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--night);
+  color: var(--desk);
+  padding: 0.95em 1.7em;
+  font-size: clamp(16px, 1.2vw, 22px);
+  font-weight: 650;
+  border-radius: 50px;
+  margin-top: 1.4em;
+  transition:
+    background 0.3s,
+    color 0.3s,
+    transform 0.3s;
+}
+.unwrap:hover {
+  background: var(--ribbon);
+  transform: translateY(-3px);
+}
+.unwrap {
+  min-width: 9.8em;
+}
+.dedicate {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.95em 1.7em;
+  border-radius: 50px;
+  font-size: clamp(16px, 1.2vw, 22px);
+  font-weight: 650;
+  margin-left: 8px;
+  box-shadow: inset 0 0 0 1px currentColor;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+.dedicate:hover {
+  background: var(--night);
+  color: var(--desk);
+}
+.dedicate:active {
+  scale: 0.97;
+}
+.progress-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 12px auto 0;
+  width: fit-content;
+  font-weight: 600;
+  font-size: clamp(15px, 1.1vw, 21px);
+}
+.progress-link:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+}
+.progress-link span {
+  color: var(--ribbon);
+}
+.signature-stage {
+  position: relative;
+  isolation: isolate;
+  background: var(--night);
+  text-align: center;
+  margin-top: 1vw;
+}
+.campaign .signature-stage h2 {
+  font-size: clamp(52px, 6.1vw, 136px);
+}
+.signature-stage h2 em {
+  color: var(--accent);
+}
+.send-off {
+  position: relative;
+  isolation: isolate;
+  padding: 6vw 0 5vw;
+  background: radial-gradient(ellipse 49% 80% at 50% 56%, var(--mid), transparent);
+}
+.send-off::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, transparent 0%, var(--glow) 50%, transparent 100%);
+  clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%);
+  mask-image: linear-gradient(transparent, #0006 35%, #0005 80%, transparent);
+}
+.mail {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 4.6vw;
+}
+.mail img {
+  height: auto;
+  width: clamp(120px, 14vw, 330px);
+  border-radius: 10%;
+  box-shadow:
+    0 0 0 4px var(--desk),
+    0 18px 40px #15091466;
+}
+.mail img:first-child {
+  rotate: -17deg;
+  translate: 21% 0;
+}
+.mail img:last-child {
+  rotate: 17deg;
+  translate: -21% 0;
+}
+.mail img:nth-child(2) {
+  z-index: 1;
+  translate: 0 -13%;
+}
+.share-calendar {
+  margin-top: 2em;
+  color: var(--night);
+  background: var(--paper);
+  gap: 14px;
+}
+.share-calendar:hover {
+  background: var(--accent);
+  transform: translateY(-3px);
+}
+.share-calendar:active,
+.unwrap:active {
+  transform: translateY(1px);
+}
+.copied {
+  min-height: 3em;
+  padding-top: 1em;
+}
+.share-field {
+  display: block;
+}
+.share-field input {
+  display: block;
+  margin: 1em auto;
+  width: min(410px, 80%);
+  font: inherit;
+  padding: 1em;
+  color: var(--night);
+}
+@media (max-width: 1023px) {
+  .chispa.campaign {
+    --face: 46vw;
+  }
+  .perforation span {
+    width: 25%;
+  }
+  .first-actions a {
+    font-size: 14px;
+    gap: 8px;
+  }
+  .choose {
+    padding: 10px 15px;
+  }
+}
+@media (max-width: 760px) {
+  .chispa.campaign {
+    --face: clamp(min(65vw, 440px), 100svh - 50vw - 248px, min(80vw, 440px));
+    --card: clamp(166px, 55vw, 278px);
+  }
+  .chispa.campaign::before,
+  .chispa.campaign::after {
+    height: 650px;
+    background: radial-gradient(
+      ellipse 90% 62% at 50% 3%,
+      var(--glow),
+      var(--mid) 51%,
+      transparent
+    );
+  }
+  .overture #advent {
+    position: relative;
+    flex-direction: column;
+    font-size: min(26vw, 145px);
+    gap: 0;
+    line-height: 0.82;
+    padding: 1vw 0 6vw;
+  }
+  .perforation {
+    padding: 0 var(--side);
+  }
+  .perforation span {
+    font-size: 12px;
+    letter-spacing: -0.045em;
+    width: auto;
+    justify-content: flex-start;
+    height: 42px;
+    line-height: 1.15;
+    text-align: center;
+  }
+  .perforation span::before,
+  .perforation span::after {
+    display: none;
+  }
+  .perforation span:last-child {
+    justify-content: flex-end;
+  }
+  .stage {
+    height: calc(var(--face) + 66px);
+  }
+  .hero-fox {
+    bottom: 62px;
+  }
+  .first-actions {
+    bottom: 6px;
+    inset-inline: 5vw;
+  }
+  .reels {
+    top: 22%;
+  }
+  .film a {
+    width: 27vw;
+  }
+  .film a span {
+    font-size: 7.5vw;
+  }
+  .film:first-child a:last-child,
+  .film:last-child a:first-child {
+    display: none;
+  }
+  .film:first-child {
+    margin-left: -4.5vw;
+  }
+  .film:last-child {
+    margin-right: -4.5vw;
+  }
+  .film:first-child a span {
+    left: 24%;
+  }
+  .film:last-child a span {
+    right: 24%;
+  }
+  .invitation {
+    padding: 12vw 0 17vw;
+  }
+  .campaign .invitation h2 {
+    font-size: clamp(38px, 10.1vw, 67px);
+  }
+  .invitation p {
+    font-size: 15px;
+    max-width: 65%;
+    margin-top: 20px;
+  }
+  .tools img:nth-child(1) {
+    left: 1%;
+    top: 6%;
+    width: 14vw;
+  }
+  .tools img:nth-child(2) {
+    left: 1%;
+    top: 52%;
+    width: 12vw;
+  }
+  .tools img:nth-child(3) {
+    left: 12%;
+    top: 81%;
+    width: 13vw;
+  }
+  .tools img:nth-child(4) {
+    right: 2%;
+    top: 3%;
+    width: 13vw;
+  }
+  .tools img:nth-child(5) {
+    right: 2%;
+    top: 52%;
+    width: 12vw;
+  }
+  .tools img:nth-child(6) {
+    right: 13%;
+    top: 80%;
+    width: 12vw;
+  }
+  .wheel {
+    padding-top: 24px;
+  }
+  .turntable {
+    height: calc(var(--card) * 0.95);
+  }
+  .wheel h3 {
+    font-size: clamp(32px, 8vw, 46px);
+  }
+  .wheel-actions button {
+    width: 46px;
+  }
+  .wheel-actions button svg {
+    width: 22px;
+  }
+  .wheel-actions div {
+    width: clamp(162px, 46vw, 264px);
+  }
+  .postcard span {
+    font-size: 20px;
+  }
+  .dedicate {
+    display: flex;
+    width: fit-content;
+    margin: 10px auto 0;
+  }
+  .campaign .signature-stage h2 {
+    font-size: clamp(34px, 9.25vw, 62px);
+  }
+  .mail {
+    margin: 3vw 0 12vw;
+  }
+  .mail img {
+    width: 29vw;
+  }
+  .send-off {
+    padding-bottom: 45px;
+    background: radial-gradient(ellipse 82% 65% at 50% 55%, var(--mid), transparent);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* CSS starts with the first paint. The scroll transforms are on the parents. */
+  .arrive #advent span {
+    animation: print-title 0.62s var(--ease) backwards;
+  }
+  .arrive #advent span + span {
+    animation-delay: 70ms;
+  }
+  .arrive .film a {
+    animation: pin-stamp 0.58s 0.1s var(--ease) backwards;
+  }
+  .arrive .film:first-child a:first-child,
+  .arrive .film:last-child a:last-child {
+    animation-delay: 0.18s;
+  }
+  .arrive .fox img {
+    animation: fox-arrival 0.78s 0.04s cubic-bezier(0.2, 0.83, 0.3, 1.07) backwards;
+  }
+  @keyframes print-title {
+    from {
+      opacity: 0;
+      transform: translateY(0.13em);
+      clip-path: inset(0 -10% 90%);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+      clip-path: inset(-15% -10%);
+    }
+  }
+  @keyframes pin-stamp {
+    from {
+      opacity: 0;
+      transform: translateY(18%) rotate(-5deg) scale(0.92);
+    }
+  }
+  @keyframes fox-arrival {
+    from {
+      transform: translateY(25%) scale(0.96);
+    }
+  }
+}
+@media (max-width: 370px) {
+  .first-actions a {
+    font-size: 13px;
+  }
+  .perforation span {
+    font-size: 11.5px;
+  }
+}

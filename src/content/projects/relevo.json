@@ -1,0 +1,73 @@
+{
+  "id": "10",
+  "slug": "relevo",
+  "name": "Relevo",
+  "demo": true,
+  "category": { "es": "Plataforma de atención al cliente", "en": "Customer support platform" },
+  "description": {
+    "es": "Una bandeja para revisar respuestas sugeridas, consultar las políticas de la tienda y derivar casos.",
+    "en": "An inbox for reviewing suggested replies, looking up store policies and handing off cases."
+  },
+  "tech": ["Astro", "TypeScript", "CSS"],
+  "image": "/media/project-relevo.webp",
+  "label": "/demo/relevo/",
+  "role": {
+    "es": "Diseño de producto y desarrollo frontend",
+    "en": "Product design and frontend development"
+  },
+  "copy": {
+    "es": {
+      "intro": "Una propuesta de asistente de soporte para tiendas que quieren revisar lo que la IA les diría a sus clientes.",
+      "overview": "Relevo presenta el producto a través de una tienda ficticia. Cada consulta de ejemplo se puede abrir en la bandeja y seguir hasta que alguien la responda o la derive.",
+      "challenge": "El equipo necesita comprobar de dónde sale una sugerencia y decidir si la política de la tienda alcanza para resolver la consulta.",
+      "solution": "La bandeja pone la consulta, la fuente y el borrador en la misma vista. Una simulación local combina textos editables y reglas de tono para ensayar el flujo sin conectar un modelo ni enviar mensajes.",
+      "features": [
+        {
+          "title": "La fuente a la vista",
+          "text": "Cada borrador lleva a la política que usó. Se puede editar esa fuente y comprobar cómo cambia la respuesta."
+        },
+        {
+          "title": "Entrega a otra persona",
+          "text": "El operador puede dejar una nota para el área que recibe el caso. La bandeja conserva la consulta y el motivo del pase."
+        },
+        {
+          "title": "Estado de la sesión",
+          "text": "Las respuestas, los casos derivados y los ajustes de tono persisten al cambiar de página en la misma pestaña."
+        }
+      ]
+    },
+    "en": {
+      "intro": "A support assistant concept for stores that want to review what AI would say to customers.",
+      "overview": "Relevo introduces the product through a fictional shop. Visitors can open each sample question in the inbox and follow it through to a reply or a handoff.",
+      "challenge": "The support team needs to know where a suggestion came from and whether the store policy covers this particular question.",
+      "solution": "The inbox brings the request, source and draft together. A local simulation combines editable policies with tone rules so visitors can try the workflow without connecting a model or sending messages.",
+      "features": [
+        {
+          "title": "Visible sources",
+          "text": "Every draft links to the policy behind it. Editing a policy changes the suggested reply."
+        },
+        {
+          "title": "Human handoff",
+          "text": "An operator can leave a note for the team receiving the case. The inbox retains the question and the reason for the handoff."
+        },
+        {
+          "title": "Session continuity",
+          "text": "Replies, handoffs and tone preferences survive navigation in the same browser tab."
+        }
+      ]
+    }
+  },
+  "gallery": [
+    {
+      "src": "/media/project-relevo-persona.webp",
+      "alt": {
+        "es": "Retrato de un hombre frente a la pantalla de su computadora",
+        "en": "Portrait of a man looking at a laptop screen"
+      },
+      "caption": {
+        "es": "Dirección de arte para la sección de revisión humana",
+        "en": "Art direction for the human review section"
+      }
+    }
+  ]
+}

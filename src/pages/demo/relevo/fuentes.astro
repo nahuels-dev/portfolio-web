@@ -1,0 +1,52 @@
+---
+import Layout from '../../../demos/relevo/Layout.astro';
+import { tickets, sourceLink, caseLink } from '../../../demos/relevo/data';
+---
+
+<Layout title="Fuentes">
+  <section class="desk">
+    <div class="desk-intro">
+      <h1>Fuentes</h1>
+      <p>Probá una política de la tienda y mirá cómo cambia la sugerencia del agente.</p>
+    </div>
+    <nav aria-label="Políticas de la tienda" class="policies">
+      {tickets.map((t) => (
+        <a href={sourceLink(t)}>{t.source}</a>
+      ))}
+    </nav>
+    <p id="loading" role="status">
+      Abriendo fuente…
+    </p>
+    <div class="sandbox" hidden>
+      <form>
+        <label for="editor">Texto de la política</label>
+        <textarea id="editor" maxlength="380" rows="7" required autocomplete="off"></textarea>
+        <p class="error" id="invalid" role="alert" hidden>
+          La política necesita texto para crear una respuesta.
+        </p>
+        <div class="actions">
+          <button class="action" type="submit">
+            Guardar fuente
+          </button>
+          <button class="secondary" type="button" id="undo">
+            Usar original
+          </button>
+        </div>
+        <p id="saved" role="status">
+          Los cambios se guardan en esta pestaña.
+        </p>
+      </form>
+      <div class="preview">
+        <h2>Respuesta de prueba</h2>
+        <p class="question"></p>
+        <p class="reply"></p>
+        <a class="under" href={caseLink(tickets[0])}>
+          Ver consulta en la bandeja
+        </a>
+      </div>
+    </div>
+  </section>
+  <script>
+    import '../../../demos/relevo/sources';
+  </script>
+</Layout>

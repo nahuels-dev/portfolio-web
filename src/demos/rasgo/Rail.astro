@@ -1,0 +1,154 @@
+---
+import { products, detail, money } from './data';
+import Photo from './Photo.astro';
+interface Props {
+  catalog?: boolean;
+  omit?: string;
+}
+const { catalog = false, omit } = Astro.props;
+const visible = products.filter((item) => item.id !== omit);
+---
+
+<div class:list={['rack', { related: omit, ready: catalog }]} data-rasgo-reveal>
+  {visible.map((item) => (
+    <a href={detail(item)} data-group={item.group}>
+      <div class="reel">
+        <Photo id={item.id} alt={item.alt} eager={catalog} sizes="(max-width:800px) 46vw, 27vw" />
+        <Photo id={item.look.photo} alt="" sizes="(max-width:800px) 46vw, 27vw" />
+      </div>
+      <div class="caption">
+        <strong>{item.name}</strong>
+        <span>{money(item.price)}</span>
+      </div>
+      <span class="tone">{item.color}</span>
+    </a>
+  ))}
+</div>
+<script>
+  // A garment should never disappear while the model photo is still in flight.
+  document.querySelectorAll<HTMLImageElement>('.reel img:last-child').forEach((image) => {
+    const ready = () => {
+      if (image.naturalWidth) image.classList.add('loaded');
+    };
+    if (image.complete) ready();
+    else image.addEventListener('load', ready, { once: true });
+  });
+</script>
+<style>
+  .rack {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 30px 1.2vw;
+  }
+  .related {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .rack a {
+    display: block;
+    min-width: 0;
+  }
+  .rack a:hover {
+    text-decoration: none;
+  }
+  .reel {
+    position: relative;
+    background: var(--paper);
+    aspect-ratio: 1;
+    overflow: hidden;
+  }
+  .reel :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 12%;
+    transition:
+      clip-path 0.52s cubic-bezier(0.67, 0, 0.18, 1),
+      transform 0.65s cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+  .reel :global(img:last-child) {
+    clip-path: inset(100% 0 0 0);
+    transform: scale(1.14);
+  }
+  :global(.on-body) .reel :global(img.loaded),
+  .rack a:focus-visible .reel :global(img.loaded) {
+    clip-path: inset(0% 0 0 0);
+    transform: none;
+  }
+  .rack [data-group='Jeans'] :global(img:last-child) {
+    object-position: 50% 92%;
+  }
+  .caption {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 5px;
+    margin: 16px 0 5px;
+    font-size: clamp(15px, 1.3vw, 24px);
+    line-height: 1.1;
+  }
+  .caption span {
+    white-space: nowrap;
+    font-size: 0.9em;
+  }
+  .tone {
+    font-size: clamp(13px, 1vw, 18px);
+    color: #bebebb;
+  }
+  @media (hover: hover) {
+    .rack a:hover .reel :global(img.loaded) {
+      clip-path: inset(0% 0 0 0);
+      transform: none;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .rack.ready:not(.filtered) .reel {
+      animation: reel 0.56s var(--delay, 0s) var(--cut) backwards;
+    }
+    .rack a:nth-child(2) {
+      --delay: 0.05s;
+    }
+    .rack a:nth-child(3) {
+      --delay: 0.1s;
+    }
+    .rack a:nth-child(4) {
+      --delay: 0.15s;
+    }
+    .rack.ready a:focus-visible .reel {
+      animation: none;
+    }
+  }
+  @keyframes reel {
+    from {
+      clip-path: inset(0 0 92% 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  @media (max-width: 980px) {
+    .caption {
+      flex-direction: column;
+      gap: 6px;
+    }
+  }
+  @media (max-width: 800px) {
+    .rack {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 12px;
+    }
+    .related a:last-child {
+      grid-column: 1/-1;
+    }
+    .related a:last-child .reel {
+      aspect-ratio: 1.35;
+    }
+    .related a:last-child .reel :global(img:first-child) {
+      object-fit: contain;
+    }
+    .caption {
+      margin-top: 12px;
+    }
+  }
+</style>

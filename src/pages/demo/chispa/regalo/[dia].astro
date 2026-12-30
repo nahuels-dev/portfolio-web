@@ -1,0 +1,147 @@
+---
+import Shell from '../../../../demos/chispa/Shell.astro';
+import { dayId, giftPath, gifts, home, illustration } from '../../../../demos/chispa/gifts';
+import { artwork } from '../../../../demos/chispa/artwork';
+import '../../../../demos/chispa/detail.css';
+
+export function getStaticPaths() {
+  return gifts.map((gift) => ({ params: { dia: dayId(gift.day) }, props: { gift } }));
+}
+
+const { gift } = Astro.props;
+const day = dayId(gift.day);
+const src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(artwork(gift));
+const picture = illustration(gift.day);
+const scenes = [
+  'El zorro mira girar un molinete entre las luces del árbol.',
+  'Desde la ventana de la cabaña, el zorro mira la nieve caer sobre el pueblo.',
+  'El zorro cierra los ojos y abraza una taza de chocolate junto al fuego.',
+  'Una hilera de huellas acompaña al zorro por las dunas bajo la luna llena.',
+  'El zorro asoma entre los lazos de una caja de regalo.',
+  'A la luz de una vela, el zorro huele una almendra junto a las hojas de acebo.',
+  'El zorro saca del horno una bandeja de galletitas de jengibre.',
+  'Sentado en la costa, el zorro sigue el reflejo del sol sobre el agua.',
+  'El zorro pela una mandarina en una sola espiral.',
+  'Con dos agujas y un ovillo de lana, el zorro teje una bufanda junto a la ventana.',
+  'El zorro se desliza sobre una pista de hielo bajo las estrellas.',
+  'Entre las luces del árbol, el zorro baja la escalera por la baranda.',
+  'El zorro sostiene un trébol bajo una lluvia de luces.',
+  'Un trineo de madera lleva al zorro cuesta abajo entre pinos nevados.',
+  'El zorro coloca la última guinda sobre la torta.',
+  'El zorro lleva al hombro una rama de pino recién cortada.',
+  'El zorro abraza un bastón de caramelo a rayas.',
+  'El zorro contempla una estrella de colores en un vitral.',
+  'Con anteojos y auriculares, el zorro pasa música bajo una bola de espejos.',
+  'El zorro apoya la púa sobre un disco en el tocadiscos.',
+  'En puntas de pie, el zorro cuelga una roseta de papel en el árbol.',
+  'El zorro mira las gotas que resbalan por la ventana.',
+  'El zorro escribe una carta a la luz de una vela.',
+  'Desde lo alto de los regalos, el zorro ve los fuegos artificiales.',
+];
+---
+
+<Shell title={'Día ' + gift.day + ' · ' + gift.name}>
+  <article class="present" data-day={gift.day} data-opening>
+    <div class="wrapper">
+      <figure class="gift-frame">
+        <img class="vector" width="700" height="700" src={src} alt={gift.kind + ' ' + gift.name} />
+        <div class="paper-split" aria-hidden="true">
+          <img
+            class="half left"
+            data-illustration={gift.day}
+            src={picture}
+            width="512"
+            height="512"
+            fetchpriority="high"
+            alt=""
+          />
+          <img
+            class="half right"
+            data-illustration={gift.day}
+            src={picture}
+            width="512"
+            height="512"
+            alt=""
+          />
+        </div>
+      </figure>
+    </div>
+
+    <div class="inspector">
+      <p class="date-stamp">Día {day} de diciembre</p>
+      <h1>{gift.name}</h1>
+      <div class="gift-mode" role="group" aria-label="Elegí una versión del regalo">
+        <label>
+          <input type="radio" checked name="version" aria-controls="gift-editor" value="svg" />
+          <img width="38" height="38" alt="" src={src} />
+          SVG editable
+        </label>
+        <label>
+          <input
+            type="radio"
+            id="illustrated"
+            name="version"
+            aria-controls="gift-print"
+            value="webp"
+          />
+          <img width="38" height="38" alt="" data-illustration={gift.day} src={picture} />
+          Ilustración
+        </label>
+      </div>
+
+      <div class="gift-content">
+        <div id="gift-editor">
+          <p>
+            <strong>{gift.kind}.</strong> {gift.description}
+          </p>
+          <div class="pigments" role="group" aria-label="Copiar código hexadecimal">
+            {gift.inks.map((ink) => (
+              <button
+                style={{ '--pigment': ink }}
+                aria-label={'Copiar ' + ink}
+                title={'Copiar ' + ink}
+              ></button>
+            ))}
+          </div>
+          <div class="ink-actions">
+            <p id="ink-status" role="status">
+              Tocá un color para copiarlo.
+            </p>
+            <button id="rotate">
+              <svg
+                viewBox="0 0 24 24"
+                width="19"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path d="M22 12a10 10 0 1 1-4-8l2 2M20 1v6h-6" />
+              </svg>
+              Rotar colores
+            </button>
+          </div>
+        </div>
+        <div id="gift-print">
+          <p>{scenes[gift.day - 1]}</p>
+          <p class="dimensions">Imagen WebP de 512 × 512 píxeles.</p>
+        </div>
+      </div>
+      <div class="buttons">
+        <a class="primary download" download={'chispa-' + day + '.svg'} href={src}>
+          Descargar SVG
+        </a>
+        <a class="primary print-file" download={'chispa-' + day + '.webp'} href={picture}>
+          Descargar WebP
+        </a>
+        <button id="save" class="secondary" aria-pressed="false">
+          Guardar
+        </button>
+      </div>
+      <nav aria-label="Otros regalos">
+        <a href={home + '?dia=' + day + '#regalos'}>← Calendario</a>
+        <a href={giftPath((gift.day % gifts.length) + 1)}>Siguiente día →</a>
+      </nav>
+    </div>
+  </article>
+</Shell>

@@ -1,0 +1,264 @@
+---
+import Layout from '../../../demos/pliego/Layout.astro';
+import Icon from '../../../demos/pliego/Icon.astro';
+import Select from '../../../components/demos/DemoSelect.astro';
+import { courses, photo, base } from '../../../demos/pliego/courses';
+const fields = [
+  ['price', 'Precio por persona', 1, 50000, 'USD'],
+  ['seats', 'Cupos por taller', 1, 100, ''],
+  ['material', 'Materiales por persona', 0, 999, 'USD'],
+  ['rent', 'Gastos fijos por taller', 0, 9999, 'USD'],
+  ['sessions', 'Talleres al mes', 1, 31, ''],
+  ['goal', 'Meta mensual', 1, 99999, 'USD'],
+] as const;
+---
+
+<Layout title="Simulador">
+  <section class="shell inner">
+    <div class="section-top">
+      <h1>Simulador</h1>
+      <p>
+        Ajustá el precio y los costos de tu taller. Cambiá de disciplina para cargar otro ejemplo.
+      </p>
+    </div>
+    <form id="studio" class="duo">
+      <div class="sheet fields">
+        <label class="wide">
+          Nombre del taller
+          <input
+            type="text"
+            name="title"
+            required
+            maxlength="56"
+            pattern=".*\S.*"
+            value={courses[0].title}
+          />
+        </label>
+        <div class="wide">
+          <Select
+            label="Disciplina"
+            id="craft"
+            brand="pliego"
+            options={courses.map((c) => ({ value: c.slug, label: c.craft }))}
+          />
+        </div>
+        {fields.map(([name, label, min, max, unit]) => (
+          <label>
+            {label}
+            <span class="field">
+              <input type="number" required {min} {max} step="1" {name} value={courses[0][name]} />
+              {unit && <small>{unit}</small>}
+            </span>
+          </label>
+        ))}
+        <p class="fine wide">
+          Usá valores enteros en dólares. Los gastos fijos pueden incluir alquiler, traslados y
+          preparación.
+        </p>
+        <div class="wide actions">
+          <button class="btn" type="submit" id="save-plan">
+            Guardar propuesta
+          </button>
+          <button type="button" class="undo" id="reset">
+            <Icon name="reset" size={16} /> Reiniciar
+          </button>
+        </div>
+      </div>
+      <aside class="sheet balance">
+        <div class="balance-hero">
+          {courses.map((course) => (
+            <img
+              data-plan-art={course.slug}
+              width="900"
+              height="600"
+              decoding="async"
+              src={photo(course.art)}
+              alt=""
+            />
+          ))}
+          <h2>Ingreso mensual estimado</h2>
+          <output id="net" aria-live="polite"></output>
+        </div>
+        <div class="totals">
+          <dl>
+            <div>
+              <dt>Facturación</dt>
+              <dd id="revenue"></dd>
+            </div>
+            <div>
+              <dt>Gastos</dt>
+              <dd id="costs"></dd>
+            </div>
+          </dl>
+          <div class="goal-meter" aria-hidden="true">
+            <div></div>
+          </div>
+          <p id="comparison"></p>
+          <div class="advice">
+            <h3>Asistente de precios</h3>
+            <p id="suggestion"></p>
+            <button type="button" class="under" id="apply-price">
+              Usar precio sugerido
+            </button>
+          </div>
+          <p class="fine">
+            Simulación a cupo completo, antes de impuestos. La sugerencia suma tu meta y los gastos,
+            divide el total entre los lugares disponibles y redondea hacia arriba.
+          </p>
+          <button id="download" type="button" class="under">
+            Descargar desglose <Icon name="down" size={17} />
+          </button>
+        </div>
+      </aside>
+    </form>
+    <a class="under to-library" href={base + 'guardados/'}>
+      Ver mis guardados <Icon name="arrow" size={16} />
+    </a>
+  </section>
+</Layout>
+<script>
+  import { calculate, courses, currency, type Plan } from '../../../demos/pliego/courses';
+  import { read, write, notify } from '../../../demos/pliego/library';
+  const form = document.querySelector<HTMLFormElement>('#studio')!;
+  const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
+  const craft = document.querySelector<HTMLSelectElement>('#craft')!;
+  const submit = document.querySelector<HTMLButtonElement>('#save-plan')!;
+  const apply = document.querySelector<HTMLButtonElement>('#apply-price')!;
+  const download = document.querySelector<HTMLButtonElement>('#download')!;
+  const images = Array.from(document.querySelectorAll<HTMLImageElement>('[data-plan-art]'));
+  const ready = images.map((image) => image.decode().catch(() => {}));
+  const progress = document.querySelector<HTMLElement>('.goal-meter div')!;
+  const params = new URLSearchParams(location.search);
+  const saved = read().plans.find((p) => p.id === params.get('editar'));
+  let id = saved?.id;
+  const initial = courses.find((c) => c.slug === params.get('taller')) ?? courses[0];
+  const seats = Number(params.get('cupos'));
+  function current(): Plan {
+    return {
+      title: field('title').value.trim(),
+      slug: craft.value,
+      price: field('price').valueAsNumber,
+      seats: field('seats').valueAsNumber,
+      material: field('material').valueAsNumber,
+      rent: field('rent').valueAsNumber,
+      sessions: field('sessions').valueAsNumber,
+      goal: field('goal').valueAsNumber,
+    };
+  }
+  function display(key: string, text: string) {
+    document.getElementById(key)!.textContent = text;
+  }
+  function update() {
+    const p = current();
+    const valid = Array.from(form.querySelectorAll('input[type=number]')).every(
+      (el) => (el as HTMLInputElement).validity.valid,
+    );
+    const { net, revenue, costs, suggested } = calculate(p);
+    display('net', valid ? currency(net) : '…');
+    display('revenue', valid ? currency(revenue) : '…');
+    display('costs', valid ? currency(costs) : '…');
+    const fraction = valid ? Math.max(0, Math.min(1, net / p.goal)) : 0;
+    progress.style.transform = 'scaleX(' + fraction + ')';
+    display(
+      'comparison',
+      !valid
+        ? 'Completá todos los importes dentro del rango indicado.'
+        : net === p.goal
+          ? 'Llegás justo a tu meta.'
+          : net > p.goal
+            ? 'Superás tu meta por ' + currency(net - p.goal) + '.'
+            : 'Faltan ' + currency(p.goal - net) + ' para llegar a tu meta.',
+    );
+    display(
+      'suggestion',
+      !valid
+        ? 'Revisá las cifras para calcular el precio.'
+        : 'Para llegar a ' +
+            currency(p.goal) +
+            ' con ' +
+            p.seats * p.sessions +
+            ' lugares al mes, cobrá al menos ' +
+            currency(suggested) +
+            ' por persona.',
+    );
+    const applied = valid && suggested === p.price;
+    apply.disabled = !valid || applied || suggested > Number(field('price').max);
+    apply.textContent = applied ? 'Precio aplicado' : 'Usar precio sugerido';
+    download.disabled = !valid;
+  }
+  function fill(p: Plan) {
+    for (const name of ['price', 'title', 'seats', 'sessions', 'rent', 'material', 'goal'] as const)
+      field(name).value = String(p[name]);
+    const next = images.findIndex((image) => image.dataset.planArt === p.slug);
+    void ready[next].then(() => {
+      if (craft.value !== p.slug) return;
+      images.forEach((image, i) => image.classList.toggle('current', i === next));
+    });
+    submit.textContent = id ? 'Actualizar propuesta' : 'Guardar propuesta';
+    update();
+  }
+  craft.value = saved?.slug ?? initial.slug;
+  craft.dispatchEvent(new Event('change'));
+  fill(
+    saved ?? {
+      ...initial,
+      seats: Number.isInteger(seats) && seats > 0 && seats <= 100 ? seats : initial.seats,
+    },
+  );
+  craft.onchange = () => fill(courses.find((c) => c.slug === craft.value)!);
+  form.oninput = (event) => {
+    if (event.target !== craft) update();
+  };
+  apply.onclick = (event) => {
+    field('price').value = String(calculate(current()).suggested);
+    update();
+    if (event.detail === 0) field('price').focus();
+  };
+  document.getElementById('reset')!.onclick = () => {
+    id = undefined;
+    history.replaceState(null, '', location.pathname);
+    craft.dispatchEvent(new Event('change'));
+    notify('Se cargó el ejemplo de la disciplina seleccionada');
+  };
+  form.onsubmit = (e) => {
+    e.preventDefault();
+    const data = read();
+    const draft = { ...current(), id: id ?? crypto.randomUUID?.() ?? Date.now().toString(36) };
+    data.plans = [draft, ...data.plans.filter((p) => p.id !== draft.id)];
+    if (write(data)) {
+      notify(id ? 'Propuesta actualizada' : 'Propuesta guardada en este dispositivo');
+      id = draft.id;
+      history.replaceState(null, '', '?editar=' + encodeURIComponent(id));
+      submit.textContent = 'Actualizar propuesta';
+    }
+  };
+  download.onclick = () => {
+    if (!form.reportValidity()) return;
+    const p = current(),
+      calc = calculate(p);
+    const lines = [
+      p.title,
+      'Propuesta de taller en Pliego',
+      '',
+      p.sessions + ' talleres al mes de ' + p.seats + ' lugares',
+      'Precio por persona ' + currency(p.price),
+      'Materiales por persona ' + currency(p.material),
+      'Gastos fijos por taller ' + currency(p.rent),
+      '',
+      'Facturación mensual ' + currency(calc.revenue),
+      'Gastos mensuales ' + currency(calc.costs),
+      'Ingreso mensual estimado ' + currency(calc.net),
+      'Meta ' + currency(p.goal),
+      'Precio sugerido ' + currency(calc.suggested),
+      '',
+      'Simulación a cupo completo antes de impuestos.',
+    ];
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(
+      new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' }),
+    );
+    link.download = 'pliego-' + p.slug + '.txt';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 2000);
+  };
+</script>

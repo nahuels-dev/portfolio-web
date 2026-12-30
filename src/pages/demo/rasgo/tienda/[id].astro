@@ -1,0 +1,393 @@
+---
+import Shell from '../../../../demos/rasgo/Shell.astro';
+import Photo from '../../../../demos/rasgo/Photo.astro';
+import Rail from '../../../../demos/rasgo/Rail.astro';
+import { products, money, shop, book } from '../../../../demos/rasgo/data';
+export function getStaticPaths() {
+  return products.map((item) => ({ params: { id: item.id }, props: { item } }));
+}
+const { item } = Astro.props;
+const jeans = item.id === 'asfalto';
+const views = [
+  { id: item.id, alt: item.alt, label: 'Prenda' },
+  { id: item.look.photo, alt: item.look.alt, label: 'Con modelo' },
+  { id: item.id, alt: 'Detalle de ' + item.name, label: 'Detalle' },
+];
+---
+
+<Shell title={item.name}>
+  <section class="garment" data-item={item.id}>
+    <div class="gallery">
+      <div class:list={['shots', { jeans }]}>
+        {views.map((view, i) => (
+          <div class="shot" data-frame aria-hidden={i !== 0 ? 'true' : 'false'}>
+            <Photo
+              id={view.id}
+              alt={view.alt}
+              eager={i === 0}
+              sizes={i === 2 ? '100vw' : '(max-width:740px) 100vw, 50vw'}
+            />
+          </div>
+        ))}
+        <p role="status"></p>
+      </div>
+      <div class="picker" role="group" aria-label="Fotos">
+        {views.map((view, i) => (
+          <button aria-pressed={i === 0 ? 'true' : 'false'}>{view.label}</button>
+        ))}
+      </div>
+    </div>
+    <div class="order">
+      <a class="back" href={shop}>
+        Volver a la tienda
+      </a>
+      <h1>{item.name}</h1>
+      <div class="price">
+        <span>{item.color}</span>
+        <strong>{money(item.price)} UYU</strong>
+      </div>
+      <p>{item.details}</p>
+      <div class="size-head">
+        <h2>Talle</h2>
+        <button id="guide" aria-haspopup="dialog">
+          Guía de talles
+        </button>
+      </div>
+      <div class="sizes" role="group" aria-label="Talle">
+        {item.sizes.map((size) => (
+          <button aria-pressed="false">{size}</button>
+        ))}
+      </div>
+      <p id="measure" aria-live="polite">
+        Elegí un talle para ver las medidas.
+      </p>
+      <button id="add" class="button" aria-haspopup="dialog">
+        Agregar a la bolsa
+      </button>
+      <p class="care">
+        <strong>Cuidado</strong>
+        <br />
+        {item.care}
+      </p>
+      <a class="back" href={book}>
+        Ver lookbook
+      </a>
+    </div>
+  </section>
+  <section class="also">
+    <h2>Otras prendas</h2>
+    <Rail omit={item.id} />
+  </section>
+  <dialog class="guide" aria-labelledby="guide-title">
+    <div class="basket-head">
+      <h2 id="guide-title">Medidas</h2>
+      <button data-close>Cerrar</button>
+    </div>
+    <p>
+      Extendé {jeans ? 'un jean' : 'una prenda'} que te quede bien. Medí en centímetros{' '}
+      {jeans
+        ? 'la cintura de lado a lado y el largo desde la cintura hasta el ruedo.'
+        : 'el ancho entre las axilas y el largo desde el hombro hasta el ruedo.'}
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Talle</th>
+          <th>{jeans ? 'Cintura' : 'Ancho'}</th>
+          <th>Largo</th>
+        </tr>
+      </thead>
+      <tbody>
+        {item.sizes.map((size, i) => (
+          <tr>
+            <th scope="row">
+              <button aria-label={`Elegir talle ${size}`}>{size}</button>
+            </th>
+            <td>{item.widths[i]} cm</td>
+            <td>{item.lengths[i]} cm</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <small>Tocá un talle de la tabla para elegirlo.</small>
+  </dialog>
+  <script>
+    import { gallery } from '../../../../demos/rasgo/gallery';
+    import { products } from '../../../../demos/rasgo/data';
+    import { add } from '../../../../demos/rasgo/basket';
+    const garment = document.querySelector<HTMLElement>('.garment')!;
+    const item = products.find((p) => p.id === garment.dataset.item)!;
+    const shots = garment.querySelector<HTMLElement>('.shots')!;
+    const photos = [...shots.querySelectorAll<HTMLElement>('.shot')];
+    const views = garment.querySelectorAll<HTMLButtonElement>('.picker button');
+    const sizes = garment.querySelectorAll<HTMLButtonElement>('.sizes button');
+    const guide = document.querySelector<HTMLDialogElement>('.guide')!;
+    const guideSizes = guide.querySelectorAll<HTMLButtonElement>('tbody button');
+    const measure = garment.querySelector<HTMLElement>('#measure')!;
+    const reduced = matchMedia('(prefers-reduced-motion:reduce)');
+    let chosen = -1;
+    const detail = photos[2].querySelector('img')!;
+    let x = 50,
+      y = item.id === 'asfalto' ? 22 : 50;
+    let frame = 0;
+    function pan(px: number, py: number) {
+      x = Math.min(91, Math.max(9, px));
+      y = Math.min(91, Math.max(9, py));
+      if (!frame)
+        frame = requestAnimationFrame(() => {
+          frame = 0;
+          detail.style.transformOrigin = `${x}% ${y}%`;
+        });
+    }
+    const { show } = gallery({
+      viewport: shots,
+      frames: photos,
+      axis: 'y',
+      tap(e, index) {
+        if (index === 2) locate(e);
+      },
+      select(index) {
+        views.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+        if (index === 2) pan(50, item.id === 'asfalto' ? 22 : 50);
+      },
+    });
+    views.forEach((button, i) => {
+      button.onclick = () => show(i);
+      button.onkeydown = (e) => {
+        if (
+          i === 2 &&
+          e.shiftKey &&
+          e.key.startsWith('Arrow') &&
+          button.getAttribute('aria-pressed') === 'true'
+        ) {
+          e.preventDefault();
+          pan(
+            x + (e.key === 'ArrowRight' ? 12 : e.key === 'ArrowLeft' ? -12 : 0),
+            y + (e.key === 'ArrowDown' ? 12 : e.key === 'ArrowUp' ? -12 : 0),
+          );
+          return;
+        }
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          const next = (i + (e.key === 'ArrowLeft' ? -1 : 1) + views.length) % views.length;
+          views[next].focus({ preventScroll: true });
+          void show(next, e.key === 'ArrowLeft' ? -1 : 1);
+        }
+      };
+    });
+    function locate(e: MouseEvent) {
+      const bounds = shots.getBoundingClientRect();
+      pan(
+        (100 * (e.clientX - bounds.left)) / bounds.width,
+        (100 * (e.clientY - bounds.top)) / bounds.height,
+      );
+    }
+    shots.addEventListener('pointermove', (e) => {
+      if (
+        e.pointerType === 'mouse' &&
+        !e.buttons &&
+        !reduced.matches &&
+        views[2].getAttribute('aria-pressed') === 'true'
+      )
+        locate(e);
+    });
+    views[2].setAttribute(
+      'aria-description',
+      'En la vista de detalle, usá las flechas con Mayús para mover la lupa.',
+    );
+    garment.querySelector<HTMLButtonElement>('#guide')!.onclick = () => guide.showModal();
+    function choose(index: number) {
+      chosen = index;
+      sizes.forEach((s, i) => s.setAttribute('aria-pressed', String(i === index)));
+      measure.classList.remove('issue');
+      measure.textContent = `${item.id === 'asfalto' ? 'Cintura' : 'Ancho'} ${item.widths[index]} cm / Largo ${item.lengths[index]} cm`;
+    }
+    sizes.forEach((button, i) => (button.onclick = () => choose(i)));
+    guideSizes.forEach(
+      (button, i) =>
+        (button.onclick = () => {
+          choose(i);
+          guide.close();
+          sizes[i].focus();
+        }),
+    );
+    garment.querySelector<HTMLButtonElement>('#add')!.onclick = () => {
+      if (chosen < 0) {
+        measure.classList.add('issue');
+        measure.textContent = 'Elegí un talle para agregar esta prenda.';
+        sizes[0].focus();
+        return;
+      }
+      add(item, item.sizes[chosen]);
+    };
+  </script>
+</Shell>
+<style>
+  .garment {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 6vw;
+    padding: 3vw var(--margin) 7vw;
+    align-items: start;
+  }
+  .gallery {
+    position: sticky;
+    top: 16px;
+  }
+  .shots {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1;
+    width: min(100%, max(280px, calc(100svh - 116px)));
+    margin-inline: auto;
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+    background: var(--paper);
+  }
+  .shot :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+  }
+  .shot:nth-child(2) {
+    background: #262625;
+  }
+  .shot:nth-child(3) :global(img) {
+    transform: scale(2.2);
+    transition: transform-origin 0.1s ease-out;
+  }
+  .shot:nth-child(3) {
+    cursor: crosshair;
+  }
+  .jeans .shot:nth-child(3) :global(img) {
+    transform-origin: 50% 22%;
+  }
+  .picker,
+  .sizes,
+  .price,
+  .size-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .picker {
+    margin-top: 10px;
+  }
+  .picker button,
+  .sizes button {
+    flex: 1;
+    font-size: 16px;
+    padding: 8px 4px;
+    border: 1px solid #858585;
+  }
+  button[aria-pressed='true'],
+  .guide tbody button:hover {
+    background: var(--white);
+    color: var(--black);
+    font-weight: 750;
+  }
+  .order {
+    max-width: 660px;
+  }
+  .back,
+  .size-head button {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+  .back:hover,
+  .size-head button:hover {
+    color: var(--ink);
+  }
+  h1 {
+    font-size: clamp(52px, 6.3vw, 150px);
+    margin-block: 14px;
+  }
+  .price {
+    font-size: clamp(18px, 1.45vw, 28px);
+    margin-bottom: 22px;
+  }
+  .order p,
+  .guide p {
+    line-height: 1.45;
+    font-size: clamp(16px, 1.2vw, 23px);
+  }
+  .size-head {
+    margin-top: 24px;
+    margin-bottom: 8px;
+  }
+  .size-head h2 {
+    font:
+      750 18px 'DM Sans Variable',
+      sans-serif;
+    text-transform: none;
+  }
+  #measure {
+    font-size: 15px;
+    margin: 14px 0 24px;
+  }
+  .issue {
+    color: var(--ink);
+    font-weight: 750;
+  }
+  #add {
+    width: 100%;
+    min-height: 58px;
+  }
+  .care {
+    margin: 32px 0 16px;
+  }
+  .also {
+    padding: 0 var(--margin) 7vw;
+  }
+  .also h2 {
+    font-size: clamp(40px, 5vw, 112px);
+    margin-bottom: 24px;
+  }
+  .guide p {
+    margin: 22px 0;
+    font-size: 16px;
+  }
+  .guide table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    margin-bottom: 20px;
+  }
+  .guide th,
+  .guide td {
+    border-bottom: 1px solid #aaa;
+    padding: 4px 0;
+  }
+  .guide thead th {
+    padding-bottom: 14px;
+  }
+  .guide tbody button {
+    width: 100%;
+    text-align: left;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .guide tbody button:hover {
+    background: var(--ink);
+  }
+  @media (max-width: 740px) {
+    .garment {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+      padding-bottom: 54px;
+    }
+    .gallery {
+      position: static;
+    }
+    .picker button {
+      font-size: 14px;
+    }
+    .also {
+      padding-bottom: 42px;
+    }
+  }
+</style>

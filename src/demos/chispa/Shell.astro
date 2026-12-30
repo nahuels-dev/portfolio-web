@@ -1,0 +1,80 @@
+---
+import DemoLayout from '../../layouts/DemoLayout.astro';
+import '@fontsource/instrument-serif/latin-400-italic.css';
+import { calendar, library, home } from './gifts';
+import './styles.css';
+interface Props {
+  title: string;
+}
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+---
+
+<DemoLayout slug="chispa" title={Astro.props.title} standalone>
+  <div class:list={['chispa', { campaign: path === home }]} id="inicio">
+    <script is:inline>
+      const calendarRoot = document.currentScript.parentElement;
+      if (
+        !location.hash &&
+        performance.getEntriesByType('navigation')[0]?.type !== 'back_forward'
+      ) {
+        calendarRoot.classList.add('arrive');
+      }
+      try {
+        if (JSON.parse(localStorage.getItem('chispa-v1'))?.snow === true)
+          calendarRoot.classList.add('frost');
+      } catch {}
+    </script>
+    <header>
+      <a href={home} aria-label="Chispa, inicio" class="signature">
+        Chispa
+      </a>
+      <button class="weather" aria-label="Ambiente de nieve" aria-pressed="false">
+        <span>Fuego</span>
+        <i aria-hidden="true"></i>
+        <span>Nieve</span>
+      </button>
+      <nav aria-label="Principal">
+        <a href={calendar} aria-current={path === calendar ? 'page' : undefined}>
+          Calendario
+        </a>
+        <a href={library} aria-current={path === library ? 'page' : undefined}>
+          Mi colección <span data-amount>0</span>
+        </a>
+      </nav>
+    </header>
+    <main>
+      <slot />
+      <p class="storage-warning" hidden role="status">
+        Tu navegador tiene el almacenamiento bloqueado. Descargá los regalos antes de cambiar de
+        página.
+      </p>
+    </main>
+    <footer>
+      <a class="signature" href={home}>
+        Chispa
+      </a>
+      <small>Correo de Adviento · 24 postales para diseñar y regalar.</small>
+      <nav aria-label="Pie de página">
+        <a href={calendar}>Ver los 24 días</a>
+        <a href={library}>Mi colección</a>
+        <a href="/proyectos/chispa/">Volver al proyecto</a>
+        <a href="#inicio" aria-label="Volver al inicio de la página">
+          <svg
+            aria-hidden="true"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+          >
+            <path d="M12 21V3m-8 8 8-8 8 8" />
+          </svg>
+        </a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    import './interactions';
+  </script>
+</DemoLayout>

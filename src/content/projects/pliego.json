@@ -1,0 +1,77 @@
+{
+  "id": "11",
+  "slug": "pliego",
+  "name": "Pliego",
+  "demo": true,
+  "category": { "es": "Plataforma para creadores", "en": "Creator platform" },
+  "description": {
+    "es": "Un estudio para poner precio a talleres creativos, calcular ingresos y comparar propuestas.",
+    "en": "A studio for pricing creative workshops, estimating income and comparing plans."
+  },
+  "tech": ["Astro", "TypeScript", "SVG"],
+  "image": "/media/project-pliego.webp",
+  "label": "/demo/pliego/",
+  "role": {
+    "es": "Diseño de producto y desarrollo frontend",
+    "en": "Product design and frontend development"
+  },
+  "copy": {
+    "es": {
+      "intro": "¿Cuántas personas tienen que venir a un taller para que valga la pena darlo?",
+      "overview": "Pliego es una plataforma ficticia para quienes enseñan oficios creativos. Tres talleres de ejemplo permiten probar qué pasa si cambia el precio, el tamaño del grupo o la cantidad de encuentros.",
+      "challenge": "Una clase de cerámica consume materiales por persona. Un taller de papel puede tener otros gastos fijos. Mostrar solo la facturación deja afuera la diferencia entre los dos.",
+      "solution": "La calculadora separa los costos por grupo y por alumno, y muestra cuánto queda al mes. La propuesta de precio parte de una meta concreta y permite revisar la cuenta.",
+      "features": [
+        {
+          "title": "Un oficio por vez",
+          "text": "La obra, el retrato, el precio y el gráfico de ingresos cambian juntos al elegir otro taller."
+        },
+        {
+          "title": "Probar un precio",
+          "text": "El simulador calcula qué cobrar por persona para cubrir los costos y llegar al ingreso elegido."
+        },
+        {
+          "title": "Propuestas guardadas",
+          "text": "Los borradores viven en el navegador y se pueden volver a editar o descargar con el desglose de gastos."
+        }
+      ]
+    },
+    "en": {
+      "intro": "How many people need to attend a workshop to make it worth teaching?",
+      "overview": "Pliego is a fictional platform for teachers of creative crafts. Three sample workshops show how price, class size and frequency affect monthly income.",
+      "challenge": "A pottery class uses materials per student. A paper workshop can have different fixed costs. Gross revenue alone hides the difference.",
+      "solution": "The calculator separates class expenses from per-student costs and shows what is left each month. A target income gives the pricing assistant a starting point and the math stays visible.",
+      "features": [
+        {
+          "title": "One craft at a time",
+          "text": "Artwork, portrait, price and the income chart change together when visitors switch workshops."
+        },
+        {
+          "title": "Testing a price",
+          "text": "The simulator calculates the price per seat that covers costs and meets the teacher’s income goal."
+        },
+        {
+          "title": "Saved plans",
+          "text": "Visitors can edit locally saved drafts or download the expense breakdown."
+        }
+      ]
+    }
+  },
+  "gallery": [
+    {
+      "src": "/media/project-pliego-mara.webp",
+      "alt": { "es": "Mara Gil al atardecer", "en": "Mara Gil at sunset" },
+      "caption": { "es": "Mara Gil · Origami", "en": "Mara Gil · Origami" }
+    },
+    {
+      "src": "/media/project-pliego-simon.webp",
+      "alt": { "es": "Simón Ríos en su taller", "en": "Simón Ríos at his studio" },
+      "caption": { "es": "Simón Ríos · Cerámica", "en": "Simón Ríos · Ceramics" }
+    },
+    {
+      "src": "/media/project-pliego-ines.webp",
+      "alt": { "es": "Inés Barreto entre plantas", "en": "Inés Barreto among plants" },
+      "caption": { "es": "Inés Barreto · Cianotipia", "en": "Inés Barreto · Cyanotypes" }
+    }
+  ]
+}

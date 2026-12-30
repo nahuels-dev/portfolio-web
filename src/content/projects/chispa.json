@@ -1,0 +1,70 @@
+{
+  "id": "13",
+  "slug": "chispa",
+  "name": "Chispa",
+  "demo": true,
+  "category": { "es": "Calendario de adviento", "en": "Advent calendar" },
+  "description": {
+    "es": "Un calendario para diseñadores con 24 regalos que podés editar, guardar y descargar.",
+    "en": "An advent calendar for designers with 24 gifts to customize, save and download."
+  },
+  "tech": ["Astro", "TypeScript", "SVG", "GSAP"],
+  "image": "/media/project-chispa-correo.webp",
+  "label": "/demo/chispa/",
+  "role": {
+    "es": "Dirección de arte, diseño y desarrollo frontend",
+    "en": "Art direction, design and frontend development"
+  },
+  "copy": {
+    "es": {
+      "intro": "Girá el calendario para elegir una de las 24 postales. Al abrirla aparece un regalo para usar en tus diseños.",
+      "overview": "Un zorro reparte el correo de Adviento. En Fuego tiene el pelaje cobrizo. Al elegir Nieve, se vuelve blanco y las 24 escenas cambian con él. Un sobre que cruza el bosque lleva al visitante hasta las postales.",
+      "challenge": "Al abrir un regalo, el visitante necesita distinguir lo que ya vio, probar otras combinaciones de color y volver a descargar la pieza que eligió.",
+      "solution": "La portada destaca el día de diciembre o el próximo regalo pendiente. Al volver de una ficha, la postal elegida vuelve al centro. La colección guarda los colores elegidos. La imagen de cada día se puede descargar en WebP y la pieza editable en SVG.",
+      "features": [
+        {
+          "title": "Veinticuatro postales",
+          "text": "Las tarjetas giran con el dedo, el mouse o el teclado. También se pueden ver todas juntas, filtrar los regalos pendientes o abrir uno al azar."
+        },
+        {
+          "title": "Una pieza, cinco versiones",
+          "text": "La rotación de tintas cambia los colores de una lámina, una calcomanía, un patrón o una paleta. Cada muestra permite copiar su código hexadecimal."
+        },
+        {
+          "title": "Correo del bosque",
+          "text": "Cada postal admite una dedicatoria de hasta 64 caracteres. El navegador compone la imagen con el sello de la fecha y la guarda en PNG sin enviar el mensaje a un servidor."
+        }
+      ]
+    },
+    "en": {
+      "intro": "Spin the calendar to choose one of 24 postcards. Open it to find a gift for your next design.",
+      "overview": "A fox delivers the Advent mail. Switching from Fire to Snow turns its copper coat white and changes all 24 scenes. An envelope flies through the forest to lead visitors to the postcards.",
+      "challenge": "Visitors need to tell which gifts they have opened, try different color combinations and download their chosen versions again.",
+      "solution": "The homepage highlights the current December date or the next unopened gift. Returning from a gift brings the same card back to the center. The collection remembers color choices. Each illustration is available as a WebP alongside an editable SVG design.",
+      "features": [
+        {
+          "title": "Twenty-four postcards",
+          "text": "Spin the cards by touch, mouse or keyboard. The calendar shows all dates, filters unopened gifts and offers a random pick."
+        },
+        {
+          "title": "Five versions of each piece",
+          "text": "Rotating the inks changes the colors of a print, sticker, pattern or palette. Each swatch lets visitors copy its hex code."
+        },
+        {
+          "title": "Forest mail",
+          "text": "Visitors can add a message of up to 64 characters. The browser adds a dated stamp and exports the postcard as a PNG, keeping the message on the device."
+        }
+      ]
+    }
+  },
+  "gallery": [
+    {
+      "src": "/media/project-chispa-detail.webp",
+      "alt": {
+        "es": "Ocho ilustraciones de Chispa con una luna, una rodaja de mandarina, patrones y flores",
+        "en": "Eight Chispa graphics including a moon, a tangerine slice, patterns and flowers"
+      },
+      "caption": { "es": "Selección de regalos vectoriales", "en": "A selection of vector gifts" }
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "14",
+  "slug": "quicio",
+  "name": "Quicio",
+  "demo": true,
+  "category": { "es": "Galería de arquitectura", "en": "Architecture gallery" },
+  "description": {
+    "es": "Siete edificios de hormigón en una galería curva que se recorre arrastrando las fotos.",
+    "en": "Seven concrete buildings in a curved gallery you can drag to explore."
+  },
+  "tech": ["Astro", "TypeScript", "GSAP"],
+  "image": "/media/project-quicio.webp",
+  "label": "/demo/quicio/",
+  "role": {
+    "es": "Dirección de arte y desarrollo frontend",
+    "en": "Art direction and frontend development"
+  },
+  "copy": {
+    "es": {
+      "intro": "Una galería donde las fachadas se ven en perspectiva y cada obra tiene su propio recorrido.",
+      "overview": "Quicio es un estudio ficticio de Montevideo. El archivo reúne siete propuestas de arquitectura pública a ambos lados del Río de la Plata.",
+      "challenge": "Quería que se pudieran comparar varias obras a la vez y que las líneas de los edificios se mantuvieran rectas al arrastrar las fotos.",
+      "solution": "Cada fotografía ocupa un plano con su propia perspectiva. Al mover la galería, los planos cambian de ángulo y de tamaño. Un índice de texto ofrece un camino directo a las fichas.",
+      "features": [
+        {
+          "title": "Galería curva",
+          "text": "El desplazamiento responde al arrastre, a la velocidad del gesto y a las flechas del teclado. El nombre y la ciudad acompañan al edificio central."
+        },
+        {
+          "title": "Una página por obra",
+          "text": "Cada proyecto cuenta una decisión de diseño con dos vistas ampliables y permite pasar al siguiente edificio."
+        },
+        {
+          "title": "Consulta por proyecto",
+          "text": "Desde la ficha se puede preparar una consulta con el nombre de la obra y revisar una simulación del envío."
+        }
+      ]
+    },
+    "en": {
+      "intro": "A gallery of façades in perspective, with a dedicated page for each building.",
+      "overview": "Quicio is a fictional Montevideo practice. Its archive features seven public architecture concepts on both sides of the Río de la Plata.",
+      "challenge": "I wanted visitors to compare several projects at once and keep the lines of each building straight as the photographs moved.",
+      "solution": "Each photograph sits on its own plane. As visitors move the gallery, the planes change size and angle. A text index provides direct access to each project.",
+      "features": [
+        {
+          "title": "Curved gallery",
+          "text": "The gallery responds to dragging, gesture speed and arrow keys. The caption follows the building in the middle."
+        },
+        {
+          "title": "Project pages",
+          "text": "Two expandable views illustrate a design decision on each page, with a link to the next building."
+        },
+        {
+          "title": "Project enquiries",
+          "text": "Visitors can prepare a message with the name of the selected work and review a simulated submission."
+        }
+      ]
+    }
+  },
+  "gallery": [
+    {
+      "src": "/media/project-quicio-anillo.webp",
+      "alt": {
+        "es": "Mirador circular de hormigón elevado sobre las dunas",
+        "en": "Circular concrete lookout on columns above the dunes"
+      },
+      "caption": { "es": "Mirador Anillo, La Paloma", "en": "Mirador Anillo, La Paloma" }
+    },
+    {
+      "src": "/media/project-quicio-auditorio-int.webp",
+      "alt": {
+        "es": "Filas curvas de butacas negras en una sala de hormigón",
+        "en": "Curved rows of black seats in a concrete auditorium"
+      },
+      "caption": { "es": "Sala Sur, Montevideo", "en": "Sala Sur, Montevideo" }
+    }
+  ]
+}

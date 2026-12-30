@@ -3,7 +3,6 @@ import Panel from '../ui/Panel.astro';
 import Button from '../ui/Button.astro';
 import ProjectCard from '../ui/ProjectCard.astro';
 import { projects, profile } from '../../data/site';
-import { projectUI } from '../../i18n/projects';
 import { getUI, type Locale } from '../../i18n/ui';
 
 interface Props {
@@ -16,10 +15,7 @@ const t = getUI(lang);
 ---
 
 <Panel id="proyectos" title={t.projects} note={t.projectsNote}>
-  <span id="projects-new-tab" hidden>
-    {projectUI[lang].newTab}
-  </span>
-  <div class="projects__grid">
+  <div class:list={['projects__grid', { 'projects__grid--pair': projects.length % 3 === 2 }]}>
     {projects.map((project) => (
       <ProjectCard project={project} lang={lang} />
     ))}
@@ -39,6 +35,17 @@ const t = getUI(lang);
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 0.9375rem;
+      @media (min-width: 701px) {
+        &--pair {
+          grid-template-columns: repeat(6, minmax(0, 1fr));
+          > :global(.project-card) {
+            grid-column: span 2;
+          }
+          > :global(.project-card:nth-last-child(-n + 2)) {
+            grid-column: span 3;
+          }
+        }
+      }
     }
     &__footer {
       display: flex;

@@ -1,0 +1,54 @@
+---
+import Shell from '../../../demos/chispa/Shell.astro';
+import { dayId, giftPath, gifts, illustration } from '../../../demos/chispa/gifts';
+---
+
+<Shell title="Calendario">
+  <div class="archive">
+    <div class="page-intro">
+      <h1>Calendario</h1>
+      <p>Elegí un día para abrir tu regalo. Podés volver a los que ya abriste.</p>
+    </div>
+    <div class="actions">
+      <div role="group" aria-label="Mostrar días">
+        <button aria-pressed="true" id="all-days">
+          Todos
+        </button>
+        <button aria-pressed="false" id="closed-days">
+          Sin abrir <span id="remaining">24</span>
+        </button>
+      </div>
+      <a href={giftPath(1)} class="secondary" data-random>
+        Día al azar
+      </a>
+    </div>
+    <div class="envelopes">
+      {gifts.map((gift) => (
+        <a
+          href={giftPath(gift.day)}
+          class="envelope"
+          data-day={gift.day}
+          aria-label={'Abrir el día ' + gift.day}
+        >
+          <img
+            class="painting"
+            data-illustration={gift.day}
+            src={illustration(gift.day)}
+            width="512"
+            height="512"
+            alt=""
+            loading={gift.day <= 4 ? 'eager' : 'lazy'}
+            fetchpriority={gift.day === 1 ? 'high' : 'auto'}
+          />
+          <span class="paper">Día {dayId(gift.day)}</span>
+          <img class="stamp" hidden width="80" height="80" alt="" />
+          <span class="seal">{gift.name}</span>
+        </a>
+      ))}
+    </div>
+    <p hidden class="all-open">
+      ¡Abriste los 24 regalos! Volvé a Todos para verlos otra vez.
+    </p>
+    <p role="status" id="tally"></p>
+  </div>
+</Shell>

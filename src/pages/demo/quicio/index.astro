@@ -1,0 +1,64 @@
+---
+import Layout from '../../../demos/quicio/Layout.astro';
+import Arrows from '../../../demos/quicio/Arrows.astro';
+import { works, url, photo, number } from '../../../demos/quicio/works';
+---
+
+<Layout title="Obras" page="obras">
+  <section class="q-exhibit" aria-label="Galería de obras" aria-roledescription="carrusel">
+    <div class="q-rail" id="obras">
+      {works.map((work, i) => (
+        <a
+          class="q-frame"
+          href={url(work.id)}
+          data-title={work.name}
+          data-place={work.place}
+          aria-label={`${work.name}, obra ${i + 1} de ${works.length}`}
+          tabindex={i === 0 ? 0 : -1}
+          draggable="false"
+        >
+          <img
+            src={photo(work.id)}
+            alt={work.exterior}
+            width="620"
+            height="620"
+            draggable="false"
+            fetchpriority={i === 0 ? 'high' : 'auto'}
+          />
+          <span>{work.name}</span>
+        </a>
+      ))}
+    </div>
+    <div class="q-controls">
+      <h1 aria-label={`Obras, ${works.length} proyectos`}>
+        Obras<sup>{number(works.length)}</sup>
+      </h1>
+      <div class="q-caption">
+        <a aria-live="polite" aria-atomic="true" href={url(works[0].id)}>
+          <span>{works[0].name}</span>
+          <small>{works[0].place}</small>
+        </a>
+        <Arrows subject="obra" />
+      </div>
+    </div>
+  </section>
+  <section id="indice" class="q-index">
+    <h2>Índice de obras</h2>
+    <ol>
+      {works.map((work, i) => (
+        <li>
+          <a href={url(work.id)}>
+            <span class="q-num">{number(i + 1)}</span>
+            <span>{work.name}</span>
+            <span>{work.kind}</span>
+            <span>{work.place}</span>
+            <img src={photo(work.id)} width="620" height="620" loading="lazy" alt="" />
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+</Layout>
+<script>
+  import '../../../demos/quicio/carousel';
+</script>

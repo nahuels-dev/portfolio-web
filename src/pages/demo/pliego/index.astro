@@ -1,0 +1,161 @@
+---
+import Layout from '../../../demos/pliego/Layout.astro';
+import Icon from '../../../demos/pliego/Icon.astro';
+import Card from '../../../demos/pliego/Card.astro';
+import Save from '../../../demos/pliego/Save.astro';
+import {
+  courses,
+  photo,
+  calculate,
+  currency,
+  courseURL,
+  studioURL,
+} from '../../../demos/pliego/courses';
+const first = courses[0];
+---
+
+<Layout title="Estudio para creadores">
+  <section class="shell stage">
+    <h1>
+      <span>Cobrá por enseñar</span>
+      <span>eso que sabés hacer.</span>
+    </h1>
+    <div class="start">
+      <p>Probá precios, ajustá cupos y calculá cuánto te queda por mes con tus propios talleres.</p>
+      <a id="simulate" class="btn large" href={studioURL(first)}>
+        Probar el simulador <Icon name="open" size={17} />
+      </a>
+      <div class="dial" role="group" aria-label="Elegir un taller de ejemplo">
+        <svg viewBox="0 0 270 212" fill="none" aria-hidden="true">
+          <circle cx="24" cy="185" r="151" stroke="currentColor" />
+          <circle cx="24" cy="185" r="109" stroke="currentColor" stroke-dasharray="1.6 5" />
+        </svg>
+        <div class="thumbs" aria-hidden="true">
+          {courses.map((c, i) => (
+            <img
+              width="84"
+              height="84"
+              alt=""
+              inert={i !== 0}
+              fetchpriority="low"
+              src={photo(c.portrait)}
+            />
+          ))}
+        </div>
+        {courses.map((c, i) => (
+          <button type="button" data-craft={i} aria-pressed={i === 0 ? 'true' : 'false'}>
+            <i></i>
+            {c.craft}
+          </button>
+        ))}
+      </div>
+    </div>
+    <div
+      class="artwork"
+      aria-label="Taller destacado"
+      aria-roledescription="carrusel"
+      role="region"
+    >
+      {courses.map((c, i) => (
+        <article class="slide" data-slide={i} inert={i !== 0}>
+          <img
+            class="art"
+            src={photo(c.art)}
+            alt={c.alt}
+            width="1122"
+            height="1402"
+            fetchpriority={i === 0 ? 'high' : 'low'}
+            decoding="async"
+            draggable="false"
+          />
+          <Save course={c} />
+          <button
+            type="button"
+            class="round expand"
+            data-expand={i}
+            aria-label={'Ampliar obra de ' + c.author}
+          >
+            <Icon name="expand" size={17} />
+          </button>
+          <a class="ticket" href={courseURL(c)}>
+            <span>
+              Taller de {c.craft.toLowerCase()} <Icon name="open" size={17} />
+            </span>
+            <strong>{c.title}</strong>
+            <span>{currency(c.price)} por persona</span>
+          </a>
+        </article>
+      ))}
+      <div class="slide-nav">
+        <button class="round" aria-label="Taller anterior" data-step="-1">
+          <Icon name="back" size={17} />
+        </button>
+        <span id="position" aria-live="polite">
+          1 / {courses.length}
+        </span>
+        <button class="round" aria-label="Taller siguiente" data-step="1">
+          <Icon name="next" size={17} />
+        </button>
+      </div>
+    </div>
+    <div class="faces">
+      {courses.map((c, i) => (
+        <a href={courseURL(c)} class="face" data-face={i} inert={i !== 0}>
+          <img
+            src={photo(c.portrait)}
+            alt=""
+            width="900"
+            height="900"
+            fetchpriority={i === 0 ? 'high' : 'low'}
+            decoding="async"
+            draggable="false"
+          />
+          <span>Quién enseña</span>
+          <span class="round">
+            <Icon name="open" size={17} />
+          </span>
+          <div>
+            <strong>{c.author}</strong>
+            <span>{c.city}, Uruguay</span>
+          </div>
+        </a>
+      ))}
+    </div>
+    <div class="income">
+      <h2>Ingreso mensual estimado</h2>
+      <output for="capacity" id="monthly">
+        {currency(calculate(first).net)}
+      </output>
+      <div class="dots" aria-hidden="true">
+        <div style={`transform:scaleX(${first.seats / 24})`}></div>
+      </div>
+      <div class="capacity">
+        <label for="capacity">Cupos por taller</label>
+        <output for="capacity" id="seats">
+          {first.seats}
+        </output>
+      </div>
+      <input id="capacity" type="range" min="1" max="24" value={first.seats} />
+    </div>
+  </section>
+  <section id="talleres" class="shell examples">
+    <div class="section-top">
+      <h2>Dentro del taller</h2>
+      <p>Conocé el programa de cada clase y usá sus números como punto de partida para la tuya.</p>
+    </div>
+    <div class="card-grid">
+      {courses.map((c) => (
+        <Card course={c} />
+      ))}
+    </div>
+  </section>
+  <dialog id="enlarge" aria-label="Obra ampliada">
+    <button data-close class="round" aria-label="Cerrar">
+      <Icon name="close" />
+    </button>
+    <img src={photo(first.art)} alt={first.alt} width="900" height="1125" />
+  </dialog>
+</Layout>
+<script>
+  import '../../../demos/pliego/stage';
+</script>

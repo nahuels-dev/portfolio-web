@@ -1,0 +1,78 @@
+{
+  "id": "12",
+  "name": "RASGO",
+  "slug": "rasgo",
+  "demo": true,
+  "category": { "es": "Moda urbana", "en": "Streetwear" },
+  "description": {
+    "es": "Tienda de ropa de skate con campaña fotográfica, guía de talles y compra simulada.",
+    "en": "A skatewear shop with a photographic campaign, a size guide and a simulated checkout."
+  },
+  "tech": ["Astro", "TypeScript", "GSAP"],
+  "image": "/media/project-rasgo.webp",
+  "label": "/demo/rasgo/",
+  "role": {
+    "es": "Dirección de arte, diseño y desarrollo frontend",
+    "en": "Art direction, design and frontend development"
+  },
+  "copy": {
+    "es": {
+      "intro": "Del afiche de campaña al detalle de la estampa.",
+      "overview": "RASGO es una tienda ficticia de ropa de skate en Montevideo. Diseñé la colección alrededor de dos estampas de animales, un buzo gris y un jean de pierna ancha. La campaña combina retratos de estudio con una salida a la rambla.",
+      "challenge": "Una foto sobre fondo liso deja ver la silueta completa. Una foto con modelo cuenta hasta dónde cae el hombro y cómo se apoya la tela. Quería que el visitante pudiera comparar las dos vistas antes de elegir un talle.",
+      "solution": "La tienda cambia todas las fotos de producto por las de campaña sin perder el filtro activo. Desde cada conjunto se puede entrar a la ficha de sus prendas y consultar las medidas de la pieza extendida.",
+      "features": [
+        {
+          "title": "Campaña en tres paneles",
+          "text": "Los retratos se desplazan a distinta velocidad. Dos cintas cruzadas acompañan el paso de la portada al catálogo."
+        },
+        {
+          "title": "Lookbook",
+          "text": "Las etiquetas de precio sobre la foto grupal llevan a cada ficha. La galería permite recorrer los conjuntos con controles, con el teclado o deslizando el dedo."
+        },
+        {
+          "title": "Talles y bolsa",
+          "text": "La bolsa distingue los talles de cada prenda y guarda los cambios en el navegador. La compra de prueba calcula el total en pesos uruguayos según la entrega elegida."
+        }
+      ]
+    },
+    "en": {
+      "intro": "From a street poster to a close look at the screen print.",
+      "overview": "RASGO is a fictional skatewear store in Montevideo. I built the collection around two animal prints, a gray hoodie and a pair of wide-leg jeans. The campaign moves from studio portraits to the waterfront.",
+      "challenge": "A flat lay shows the whole silhouette. An on-body shot reveals how far the shoulder drops and how the fabric drapes. I wanted shoppers to compare both views before picking a size.",
+      "solution": "The shop switches the entire catalog from product shots to campaign photos while keeping the current filter. Each outfit links to garment pages with measurements taken flat.",
+      "features": [
+        {
+          "title": "Three-panel campaign",
+          "text": "The portraits move at different speeds as two strips of packing tape guide the transition from campaign to catalog."
+        },
+        {
+          "title": "Lookbook",
+          "text": "Price tags on the group portrait open the product pages. Shoppers can move through the outfits using buttons, arrow keys or a swipe."
+        },
+        {
+          "title": "Sizing and bag",
+          "text": "The shopping bag keeps sizes separate and saves changes locally. A simulated checkout calculates the total in Uruguayan pesos for each delivery method."
+        }
+      ]
+    }
+  },
+  "gallery": [
+    {
+      "src": "/media/project-rasgo-noche.webp",
+      "alt": {
+        "es": "Modelo de espaldas con la remera negra Pinza",
+        "en": "Model showing the back of the black Pinza T-shirt"
+      },
+      "caption": { "es": "Pinza en la campaña", "en": "Pinza in the campaign" }
+    },
+    {
+      "src": "/media/project-rasgo-pinza.webp",
+      "alt": {
+        "es": "Remera negra con un escorpión naranja en la espalda",
+        "en": "Black tee with an orange scorpion on the back"
+      },
+      "caption": { "es": "Detalle del estampado", "en": "Screen print detail" }
+    }
+  ]
+}

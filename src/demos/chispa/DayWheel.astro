@@ -1,0 +1,75 @@
+---
+import { calendar, gifts, dayId, giftPath, illustration } from './gifts';
+---
+
+<section
+  class="wheel"
+  id="regalos"
+  aria-label="Regalos de diciembre"
+  aria-roledescription="carrusel"
+>
+  <div class="turntable">
+    {gifts.map((gift, i) => (
+      <a
+        class="postcard"
+        href={giftPath(gift.day)}
+        tabindex={i === 0 ? 0 : -1}
+        aria-label={'Día ' + dayId(gift.day) + ', ' + gift.name}
+        data-index={i}
+        aria-current={i === 0 ? 'true' : undefined}
+      >
+        <img
+          width="512"
+          height="512"
+          draggable="false"
+          data-illustration={gift.day}
+          src={illustration(gift.day)}
+          alt=""
+          loading="lazy"
+        />
+        <span>Día {dayId(gift.day)}</span>
+      </a>
+    ))}
+  </div>
+  <div class="wheel-actions">
+    <button aria-label="Día anterior" data-turn="-1">
+      <svg
+        width="28"
+        height="28"
+        aria-hidden="true"
+        stroke="currentColor"
+        stroke-width="1.6"
+        fill="none"
+        viewBox="0 0 28 28"
+      >
+        <path d="M25 14H3m10-10L3 14l10 10" />
+      </svg>
+    </button>
+    <div aria-live="polite" aria-atomic="true">
+      <p class="day-type">{gifts[0].kind}</p>
+      <h3>{gifts[0].name}</h3>
+    </div>
+    <button aria-label="Día siguiente" data-turn="1">
+      <svg
+        width="28"
+        height="28"
+        aria-hidden="true"
+        stroke="currentColor"
+        stroke-width="1.6"
+        fill="none"
+        viewBox="0 0 28 28"
+      >
+        <path d="M3 14h22M15 4l10 10-10 10" />
+      </svg>
+    </button>
+  </div>
+  <a class="unwrap" href={giftPath(1)}>
+    Abrir regalo
+  </a>
+  <a class="dedicate" href="#correo">
+    Escribir en esta postal
+  </a>
+  <a href={calendar} class="progress-link">
+    Ver los 24 días <span></span>
+  </a>
+</section>

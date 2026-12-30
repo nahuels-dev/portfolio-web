@@ -1,0 +1,41 @@
+---
+import Shell from '../../../demos/chispa/Shell.astro';
+import { calendar, dayId, giftPath, gifts } from '../../../demos/chispa/gifts';
+---
+
+<Shell title="Mi colección">
+  <div class="archive">
+    <div class="page-intro">
+      <h1>Mi colección</h1>
+      <p>Los regalos que guardás en este navegador, con los colores que elegiste.</p>
+    </div>
+    <section class="empty" hidden>
+      <h2>Tu primer regalo te espera.</h2>
+      <a href={calendar} class="primary">
+        Elegir un regalo
+      </a>
+    </section>
+    <div class="collection">
+      {gifts.map((gift) => (
+        <article class="kept" data-day={gift.day} hidden>
+          <a href={giftPath(gift.day)}>
+            <img width="360" height="360" alt="" />
+            <div>
+              <small>
+                Día {dayId(gift.day)} · {gift.kind}
+              </small>
+              <h2>{gift.name}</h2>
+            </div>
+          </a>
+          <button class="remove" aria-label={'Quitar ' + gift.name + ' de mi colección'}>
+            Quitar
+          </button>
+        </article>
+      ))}
+    </div>
+    <p id="loading" role="status">
+      Abriendo tu colección…
+    </p>
+    <noscript>Activá JavaScript para ver tus regalos guardados.</noscript>
+  </div>
+</Shell>
