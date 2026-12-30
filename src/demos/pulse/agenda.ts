@@ -110,7 +110,7 @@ function eventLines(show: Show, now: string) {
     'DTSTAMP:' + now,
     'DTSTART:' + icsDate(new Date(start + show.start * 60000)),
     'DTEND:' + icsDate(new Date(start + show.end * 60000)),
-    'SUMMARY:Pulse (demo) — ' + show.name,
+    'SUMMARY:Pulse (demo) · ' + show.name,
     'LOCATION:Escenario ' + show.stage + ' · Punta Brava',
     'END:VEVENT',
   ];

@@ -1,6 +1,6 @@
 ---
 import Layout from '../../../demos/pulse/Layout.astro';
-import Record from '../../../demos/pulse/Record.astro';
+import Portrait from '../../../demos/pulse/Portrait.astro';
 import Save from '../../../demos/pulse/Save.astro';
 import { base, days, shows } from '../../../demos/pulse/program';
 ---
@@ -16,7 +16,7 @@ import { base, days, shows } from '../../../demos/pulse/program';
         {[shows[0], shows[3], shows[10]].map((show) => (
           <div>
             <a href={show.href}>
-              <Record show={show} prefix="suggested-" />
+              <Portrait show={show} />
               <b>{show.name}</b>
               <span>
                 {show.day.title} · {show.period}
@@ -30,7 +30,7 @@ import { base, days, shows } from '../../../demos/pulse/program';
     <div data-itinerary hidden>
       <div class="schedule-tools">
         <p data-summary></p>
-        <button class="pill" id="calendar">
+        <button class="cta" id="calendar">
           Descargar calendario
         </button>
       </div>
@@ -40,9 +40,9 @@ import { base, days, shows } from '../../../demos/pulse/program';
           {shows
             .filter((show) => show.day === day)
             .map((show) => (
-              <article class="entry" data-entry={show.id} style={`--paper:${show.paper}`}>
+              <article class="entry" data-entry={show.id}>
                 <a href={show.href}>
-                  <Record show={show} />
+                  <Portrait show={show} />
                   <div>
                     <h3>{show.name}</h3>
                     <span>
@@ -57,8 +57,8 @@ import { base, days, shows } from '../../../demos/pulse/program';
         </section>
       ))}
     </div>
-    <a class="pill" href={base + 'horarios/'}>
-      Explorar horarios
+    <a data-day-link class="cta" href={base + 'horarios/'}>
+      Ver horarios
     </a>
   </section>
 </Layout>

@@ -1,0 +1,11 @@
+---
+import { days } from './program';
+---
+
+<div class="day-pick" role="group" aria-label="Elegí una fecha">
+  {days.map((day, i) => (
+    <button data-day={day.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+      {day.title}
+    </button>
+  ))}
+</div>

@@ -1,0 +1,30 @@
+---
+import type { Show } from './program';
+
+interface Props {
+  show: Show;
+  size?: 'feature' | 'lineup' | 'thumb';
+}
+const { show, size = 'thumb' } = Astro.props;
+const path = '/media/pulse-' + show.id;
+const full = size === 'feature';
+---
+
+<div class="portrait">
+  <img
+    alt={full ? 'Retrato de ' + show.name : ''}
+    width="1024"
+    height="1024"
+    src={path + (full ? '.webp' : '-sm.webp')}
+    srcset={size === 'thumb' ? undefined : `${path}-sm.webp 480w, ${path}.webp 1024w`}
+    sizes={
+      full
+        ? '(max-width: 720px) 100vw, 47vw'
+        : size === 'lineup'
+          ? '(max-width: 720px) 46vw, 30vw'
+          : undefined
+    }
+    loading={full ? 'eager' : 'lazy'}
+    fetchpriority={full ? 'high' : 'auto'}
+  />
+</div>

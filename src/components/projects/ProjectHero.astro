@@ -1,6 +1,7 @@
 ---
 import Breadcrumbs from '../ui/Breadcrumbs.astro';
 import MediaImage from '../ui/MediaImage.astro';
+import PulseWordmark from '../../demos/pulse/Wordmark.astro';
 import Button from '../ui/Button.astro';
 import Tag from '../ui/Tag.astro';
 import TechFrame from '../ui/TechFrame.astro';
@@ -37,13 +38,26 @@ const home = lang === 'es' ? '/' : '/en/';
       <p class="project-hero__intro">{copy.intro}</p>
     </div>
     <div class="project-hero__actions">
+      <span id="project-action-new-tab" hidden>
+        {t.newTab}
+      </span>
       {project.demo && (
-        <Button href={`/demo/${project.slug}/`} variant="primary">
+        <Button
+          href={`/demo/${project.slug}/`}
+          variant="primary"
+          external
+          aria-describedby="project-action-new-tab"
+        >
           {t.demo}
         </Button>
       )}
       {project.href && (
-        <Button href={project.href} variant="primary" external>
+        <Button
+          href={project.href}
+          variant="primary"
+          external
+          aria-describedby="project-action-new-tab"
+        >
           {t.visit}
         </Button>
       )}
@@ -52,6 +66,7 @@ const home = lang === 'es' ? '/' : '/en/';
           href={project.repository}
           variant={project.href || project.demo ? 'secondary' : 'primary'}
           external
+          aria-describedby="project-action-new-tab"
           icon="code"
         >
           {t.repository}
@@ -79,6 +94,7 @@ const home = lang === 'es' ? '/' : '/en/';
         loading="eager"
         fetchpriority="high"
       />
+      {project.slug === 'pulse' && <PulseWordmark preview />}
     </div>
     <span class="project-cover__index" aria-hidden="true">
       {project.id} / {project.category[lang]}

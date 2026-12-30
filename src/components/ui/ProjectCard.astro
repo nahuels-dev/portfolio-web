@@ -1,6 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import MediaImage from './MediaImage.astro';
+import PulseWordmark from '../../demos/pulse/Wordmark.astro';
 import Tag from './Tag.astro';
 import type { Locale } from '../../i18n/ui';
 import { projectPath, type Project } from '../../data/projects';
@@ -13,7 +14,14 @@ interface Props {
 const { project: p, lang } = Astro.props;
 ---
 
-<a data-glitch class="project-card" href={projectPath(p, lang)}>
+<a
+  data-glitch
+  class="project-card"
+  href={projectPath(p, lang)}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-describedby="projects-new-tab"
+>
   <div class="project-card__content">
     <div class="project-card__eyebrow">
       <span>
@@ -32,6 +40,7 @@ const { project: p, lang } = Astro.props;
       alt={lang === 'es' ? `Vista previa de ${p.name}` : `Preview of ${p.name}`}
       loading="lazy"
     />
+    {p.slug === 'pulse' && <PulseWordmark preview />}
     <span class="project-card__image-label">{p.label}</span>
     <span class="project-card__arrow">
       <Icon size={19} />

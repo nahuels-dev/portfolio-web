@@ -4,14 +4,6 @@ export const days = [
   { date: '2027-02-13', title: 'Sábado 13', id: 'sabado' },
 ];
 export const stages = ['Faro', 'Dársena'];
-const colors = [
-  ['#ff652f', '#470098'],
-  ['#d2f45f', '#2040ce'],
-  ['#ff9ede', '#931453'],
-  ['#9ff6ff', '#14208f'],
-  ['#ffd548', '#db225c'],
-  ['#b7a7ff', '#3113b1'],
-];
 const artists = [
   [
     'ina-rio',
@@ -109,7 +101,6 @@ export const shows = artists.map(([id, name, origin, style, story], i) => {
   const stage = stages[i % 2];
   const start = 18 * 60 + Math.floor((i % 6) / 2) * 120 + (i % 2) * 30;
   const end = start + 90;
-  const [paper, ink] = colors[(i + (i >= 6 ? 3 : 0)) % colors.length];
   return {
     id,
     name,
@@ -120,9 +111,6 @@ export const shows = artists.map(([id, name, origin, style, story], i) => {
     stage,
     start,
     end,
-    paper,
-    ink,
-    index: i,
     href: base + 'artistas/' + id + '/',
     period: time(start) + ' – ' + time(end),
   };

@@ -6,10 +6,11 @@ import '@fontsource-variable/archivo';
 import './pulse.css';
 interface Props {
   title?: string;
+  day?: string;
 }
 const home = Astro.url.pathname.replace(/\/$/, '') + '/' === base;
 const links = [
-  [base + '#artistas', 'Artistas'],
+  [(home ? '' : base) + '#artistas', 'Artistas'],
   [base + 'horarios/', 'Horarios'],
   [base + 'agenda/', 'Mi agenda'],
 ];
@@ -18,29 +19,31 @@ const links = [
 <DemoLayout slug="pulse" title={Astro.props.title}>
   <header class:list={['pulse-head', { overlay: home }]}>
     <a href={base} aria-label="Pulse, inicio" class="brand">
-      <svg viewBox="0 0 62 50" fill="currentColor" aria-hidden="true">
-        {Array.from({ length: 5 }, (_, i) => (
-          <ellipse
-            cx={9 + i * 11}
-            cy={25 + Math.sin(i * 1.55) * 7}
-            rx="8"
-            ry={14 + (i % 2) * 3}
-            transform={`skewX(-12) translate(5 0)`}
-          />
-        ))}
+      <svg
+        viewBox="0 0 56 40"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="7"
+        aria-hidden="true"
+      >
+        <path d="M4 28 9 12M12 35 21 5M20 39 32 1M31 32 39 8M42 28 47 12M51 24 54 16" />
       </svg>
       <span>{home ? 'Festival de electrónica' : 'Pulse'}</span>
     </a>
     <nav aria-label="Festival">
       {links.map(([href, name], i) => (
-        <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>
+        <a
+          data-day-link
+          href={href}
+          aria-current={Astro.url.pathname === href ? 'page' : undefined}
+        >
           {name}
           {i === 2 && <span data-count>0</span>}
         </a>
       ))}
     </nav>
   </header>
-  <main>
+  <main data-artist-day={Astro.props.day}>
     <slot />
   </main>
   <div role="status" class="feedback" aria-live="polite"></div>
@@ -53,7 +56,9 @@ const links = [
       </p>
       <nav aria-label="Al pie">
         {links.map(([href, name]) => (
-          <a href={href}>{name}</a>
+          <a data-day-link href={href}>
+            {name}
+          </a>
         ))}
       </nav>
     </div>
@@ -67,5 +72,36 @@ const links = [
   </footer>
   <script>
     import './agenda';
+    import { days } from './program';
+
+    const controls = document.querySelectorAll<HTMLButtonElement>('[data-day]');
+    const schedules = document.querySelectorAll<HTMLElement>('[data-schedule]');
+    const links = document.querySelectorAll<HTMLAnchorElement>('[data-day-link]');
+    const artistDay = document.querySelector('main')?.dataset.artistDay;
+    function syncDay() {
+      const requested = artistDay ?? new URL(location.href).searchParams.get('dia');
+      const id = days.find((day) => day.id === requested)?.id ?? days[0].id;
+      for (const control of controls)
+        control.setAttribute('aria-pressed', String(control.dataset.day === id));
+      for (const schedule of schedules) schedule.hidden = schedule.dataset.schedule !== id;
+      for (const link of links) {
+        if (link.getAttribute('href')?.startsWith('#')) continue;
+        const url = new URL(link.href);
+        if (id === days[0].id) url.searchParams.delete('dia');
+        else url.searchParams.set('dia', id);
+        link.href = url.href;
+      }
+    }
+    for (const button of controls)
+      button.onclick = () => {
+        if (button.getAttribute('aria-pressed') === 'true') return;
+        const url = new URL(location.href);
+        url.searchParams.set('dia', button.dataset.day!);
+        history.pushState(null, '', url);
+        syncDay();
+      };
+    syncDay();
+    window.addEventListener('popstate', syncDay);
+    window.addEventListener('pageshow', syncDay);
   </script>
 </DemoLayout>

@@ -1,4 +1,15 @@
-<svg class="wordmark" viewBox="0 0 926 204" fill="currentColor" aria-hidden="true">
+---
+interface Props {
+  preview?: boolean;
+}
+---
+
+<svg
+  class:list={['wordmark', { 'pulse-preview': Astro.props.preview }]}
+  viewBox="0 0 926 204"
+  fill="currentColor"
+  aria-hidden="true"
+>
   <path
     fill-rule="evenodd"
     d="M2 4H108C208 4 208 150 108 150H66V200H2ZM66 55V99H99C128 99 128 55 99 55Z"
@@ -8,3 +19,18 @@
   <path d="M675 68C673 43 615 41 615 59C615 82 743 55 743 137C743 229 550 224 550 133H616C620 160 677 161 677 143C677 120 551 147 551 65C551 -21 734 -23 739 68Z" />
   <path d="M751 4H923V54H814V78H914V123H814V150H925V200H751Z" />
 </svg>
+<style>
+  .pulse-preview {
+    position: absolute;
+    top: 44%;
+    left: 50%;
+    translate: -50% -50%;
+    width: 75%;
+    max-height: 45%;
+    color: #fffdf6;
+    pointer-events: none;
+  }
+  :global(picture:has(+ svg.wordmark.pulse-preview) img) {
+    object-position: 50% 73%;
+  }
+</style>

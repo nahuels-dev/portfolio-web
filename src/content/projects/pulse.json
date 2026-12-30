@@ -8,8 +8,8 @@
     "en": "Electronic music festival"
   },
   "description": {
-    "es": "Un festival ficticio en Montevideo con arte generativo, horarios por escenario y agenda personal.",
-    "en": "A fictional Montevideo festival with generative artwork, stage timetables and a personal schedule."
+    "es": "Festival ficticio en Montevideo con luces interactivas, horarios por escenario y agenda personal.",
+    "en": "A fictional Montevideo festival with interactive stage lighting, set times and a personal schedule."
   },
   "tech": [
     "Astro",
@@ -25,18 +25,18 @@
   },
   "copy": {
     "es": {
-      "intro": "Un afiche que reacciona al movimiento del público y una grilla para armar el recorrido entre dos escenarios.",
-      "overview": "Pulse imagina dos noches de electrónica al borde del Río de la Plata. Cada uno de los doce artistas tiene una gráfica propia que lo acompaña desde la portada hasta la agenda.",
+      "intro": "Mové las luces del escenario y elegí a quién ver en dos noches de electrónica frente al Río de la Plata.",
+      "overview": "Pulse es un festival ficticio en Punta Brava, Montevideo. El cartel reúne a doce artistas. Sus retratos con flash y luces de club vuelven a aparecer en las fichas y en la agenda para reconocerlos de un vistazo.",
       "challenge": "En dos escenarios puede haber música al mismo tiempo. Al elegir los shows, el público necesita ver las coincidencias y decidir dónde estar.",
       "solution": "La grilla usa una escala horaria común. La agenda avisa si dos sets se superponen y permite quitar cualquiera de ellos antes de descargar el calendario.",
       "features": [
         {
-          "title": "Afiche en movimiento",
-          "text": "Tres esculturas generadas en tiempo real responden al puntero. Los controles permiten cambiar de forma y pausar el movimiento."
+          "title": "Luces en vivo",
+          "text": "WebGL proyecta veinte haces de luz sobre la bruma del escenario. Podés dirigirlos con el dedo o el mouse, alternar entre tres escenas y pausar la animación."
         },
         {
-          "title": "Doce artistas",
-          "text": "Cada ficha combina una ilustración geométrica con el origen del artista, la historia del show y el horario de su presentación."
+          "title": "Retratos del cartel",
+          "text": "Cada artista tiene un retrato original generado con IA. La ficha cuenta de dónde viene y qué preparó para su set, con un enlace directo a su horario."
         },
         {
           "title": "Agenda personal",
@@ -45,18 +45,18 @@
       ]
     },
     "en": {
-      "intro": "A poster that responds to movement and a timetable to plan a route between two stages.",
-      "overview": "Pulse imagines two nights of electronic music along the Río de la Plata. Each of the twelve artists has a distinct graphic that follows them from the home page to the personal schedule.",
+      "intro": "Direct the lights and choose who to see over two nights of electronic music on the banks of the Río de la Plata.",
+      "overview": "Pulse is a fictional festival in Punta Brava, Montevideo. Flash portraits under club lights introduce the twelve acts and make them easy to spot again on artist pages and in the personal schedule.",
       "challenge": "Two stages can host performances at the same time. Visitors need to spot clashes as they choose which acts to see.",
       "solution": "Both stages share one timeline. The planner flags overlapping sets and lets visitors remove either one before downloading their calendar.",
       "features": [
         {
-          "title": "Moving poster",
-          "text": "Three sculptures rendered in real time respond to pointer movement. Visitors can switch shapes and pause the animation."
+          "title": "Live stage lighting",
+          "text": "WebGL projects twenty beams through the stage haze. Visitors can steer them by touch or mouse, switch between three lighting cues and pause the animation."
         },
         {
-          "title": "Twelve artists",
-          "text": "Each artist page pairs geometric artwork with a hometown, the story behind the set and a performance time."
+          "title": "Artist portraits",
+          "text": "Each act has an original AI-generated portrait. Its profile introduces the artists and their set, with a direct link to their slot on the timetable."
         },
         {
           "title": "Personal schedule",
@@ -67,15 +67,34 @@
   },
   "gallery": [
     {
-      "src": "/media/project-pulse-detail.webp",
-      "alt": {
-        "es": "Seis discos de colores con motivos geométricos superpuestos sobre un fondo amarillo",
-        "en": "Six overlapping colorful discs with geometric motifs on a yellow background"
-      },
-      "caption": {
-        "es": "Identidades gráficas de los artistas del viernes",
-        "en": "Visual identities for Friday’s lineup"
-      }
+      "src": "/media/pulse-ina-rio.webp",
+      "alt": { "es": "Ina Río en blanco y negro junto al puerto", "en": "Black-and-white portrait of Ina Río by the harbor" },
+      "caption": { "es": "Ina Río · Montevideo", "en": "Ina Río · Montevideo" }
+    },
+    {
+      "src": "/media/pulse-pina-lab.webp",
+      "alt": { "es": "Las dos integrantes de Piña Lab bajo la luz roja del club", "en": "The two members of Piña Lab under red club lights" },
+      "caption": { "es": "Piña Lab · Recife", "en": "Piña Lab · Recife" }
+    },
+    {
+      "src": "/media/pulse-sena-vi.webp",
+      "alt": { "es": "Retrato de Sena VI con luz azul", "en": "Portrait of Sena VI in blue light" },
+      "caption": { "es": "Sena VI · Buenos Aires", "en": "Sena VI · Buenos Aires" }
+    },
+    {
+      "src": "/media/pulse-cala-sur.webp",
+      "alt": { "es": "Las hermanas de Cala Sur en blanco y negro", "en": "Black-and-white portrait of the sisters in Cala Sur" },
+      "caption": { "es": "Cala Sur · Valparaíso", "en": "Cala Sur · Valparaíso" }
+    },
+    {
+      "src": "/media/pulse-nadir.webp",
+      "alt": { "es": "Primer plano de Nadir bajo un tubo rojo", "en": "Close-up of Nadir under a red strip light" },
+      "caption": { "es": "Nadir · Salto", "en": "Nadir · Salto" }
+    },
+    {
+      "src": "/media/pulse-zenda.webp",
+      "alt": { "es": "Zenda en la cabina bajo luces azules", "en": "Zenda in the DJ booth under blue lights" },
+      "caption": { "es": "Zenda · São Paulo", "en": "Zenda · São Paulo" }
     }
   ]
 }
