@@ -1,0 +1,117 @@
+---
+import Layout from '../../../demos/tinta/Layout.astro';
+import Flower from '../../../demos/tinta/Flower.astro';
+import Room from '../../../demos/tinta/Room.astro';
+import { prints, photo, detail, collection, wallUrl, workshop } from '../../../demos/tinta/data';
+---
+
+<Layout tone="lavender">
+  <div class="cover">
+    <section class="lead">
+      <div class="headline">
+        <h1>
+          <span>
+            <b>Arte para</b>
+          </span>
+          <span>
+            <b>tus paredes</b>
+          </span>
+        </h1>
+        <p>Láminas ilustradas, impresas en Montevideo.</p>
+        <div class="links">
+          <a class="action" href={collection}>
+            Ver colección ↗
+          </a>
+          <a href={wallUrl}>Armá tu pared ↗</a>
+        </div>
+      </div>
+      <div class="showcase">
+        <a href={detail(prints[0])} class="deck" aria-label="Ver lámina Limonero">
+          {prints.map((p, i) => (
+            <img
+              src={photo(p)}
+              alt=""
+              draggable="false"
+              style={`--order:${i};z-index:${prints.length - i}`}
+              fetchpriority={i === 0 ? 'high' : 'auto'}
+            />
+          ))}
+        </a>
+        <div class="switcher">
+          <button id="before" aria-label="Lámina anterior">
+            ←
+          </button>
+          <span aria-live="polite" id="current">
+            Limonero
+          </span>
+          <button id="after" aria-label="Lámina siguiente">
+            →
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="ticker" aria-hidden="true">
+    <div>
+      {Array.from({ length: 8 }, () => (
+        <span>
+          Hecho en Montevideo <Flower /> Papel mate de 250 g <Flower />
+        </span>
+      ))}
+    </div>
+  </div>
+  <section class="print-run">
+    <h2>Recién impresas</h2>
+    <div class="rack">
+      {prints.map((print, i) => (
+        <a
+          href={detail(print)}
+          aria-label={print.name}
+          style={`--angle:${[4, -8, 6, -4, 5, -6][i]}deg`}
+        >
+          <img src={photo(print)} alt={print.alt} width="800" height="1200" loading="lazy" />
+          <span>{print.name} ↗</span>
+        </a>
+      ))}
+    </div>
+    <a class="action" href={collection}>
+      Ver toda la colección ↗
+    </a>
+  </section>
+  <section class="hanging">
+    <div class="studio-wall">
+      <Room preview />
+      <div>
+        <h2>Tres láminas, una pared</h2>
+        <p>Probá tus combinaciones en el living del taller y elegí un color de marco.</p>
+        <a class="action" href={wallUrl}>
+          Armá tu pared ↗
+        </a>
+      </div>
+    </div>
+  </section>
+  <section id="taller">
+    <div>
+      <h2>El taller</h2>
+      <p>
+        ¿Cómo llega el color al papel? Probá nuestra mesa de impresión y mirá cómo aparece una
+        ilustración tinta por tinta.
+      </p>
+      <a class="action" href={workshop}>
+        Probar la mesa ↗
+      </a>
+    </div>
+    <div class="workshop">
+      <img
+        src="/demos/tinta/taller.webp"
+        alt="Proceso de serigrafía con tinta rosa"
+        loading="lazy"
+        width="1536"
+        height="1024"
+      />
+    </div>
+  </section>
+  <script>
+    import '../../../demos/tinta/home';
+  </script>
+</Layout>

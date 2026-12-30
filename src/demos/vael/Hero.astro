@@ -1,0 +1,154 @@
+---
+import Logo from './Logo.astro';
+import { cars } from './cars.mjs';
+import { home, modelUrl, asset } from './paths.mjs';
+import { messages, format } from './messages.mjs';
+
+interface Props {
+  car: (typeof cars)[number];
+  detail: boolean;
+}
+
+const { car, detail } = Astro.props;
+const { hero, navigation, viewer, specs } = messages;
+const primary = modelUrl(car);
+---
+
+<div id="home" tabindex="-1">
+  <section
+    class="hero"
+    aria-label={detail ? car.name : hero.label}
+    aria-roledescription={detail ? undefined : hero.role}
+  >
+    <div
+      class="scene active"
+      style={{ '--photo': "url('" + asset('assets/' + car.id + '.webp') + "')" }}
+      aria-hidden="true"
+    >
+      <div>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+    <div class="scene" aria-hidden="true">
+      <div>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+    <header>
+      <a href={home} aria-label={navigation.home}>
+        <Logo />
+      </a>
+      <nav id="navigation" aria-label={navigation.primary}>
+        <button id="models" aria-expanded="false" aria-controls="model-menu">
+          {navigation.models}{' '}
+          <svg>
+            <use href="#chev" />
+          </svg>
+        </button>
+        <div id="model-menu" hidden>
+          {cars.map((model) => (
+            <a
+              href={modelUrl(model)}
+              data-model={model.id}
+              aria-current={detail && model.id === car.id ? 'page' : undefined}
+            >
+              <img alt="" src={asset('assets/' + model.id + '.webp')} loading="lazy" />
+              {model.name}
+            </a>
+          ))}
+        </div>
+        {detail ? (
+          <a href="#details">{navigation.specs}</a>
+        ) : (
+          <a href="#compare">{navigation.compare}</a>
+        )}
+        <a href={detail ? '#interior' : primary + '#interior'} id="nav-inside">
+          {viewer.interior}
+        </a>
+        <a href="#about">{navigation.about}</a>
+        <a href="#service">{navigation.service}</a>
+      </nav>
+      <div class="top-actions">
+        <button class="pill outline drive">
+          <span>{navigation.testDrive}</span>
+          <svg>
+            <use href="#diag" />
+          </svg>
+        </button>
+        <button
+          id="mobile-menu"
+          aria-controls="navigation"
+          aria-expanded="false"
+          aria-label={navigation.menu}
+        >
+          <svg>
+            <use href="#menu" />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <div
+      class:list={['title', { 'model-title': detail }]}
+      aria-live={detail ? undefined : 'off'}
+      aria-atomic={detail ? undefined : 'true'}
+    >
+      <h1>{car.name}</h1>
+      <p>
+        {detail ? format(hero.electricModel, car) : hero.electric} <span></span>{' '}
+        {hero.startingPrice} <strong class="price">{car.price}</strong>
+      </p>
+    </div>
+    {detail ? (
+      <div class="model-bar">
+        <div class="highlights">
+          <div>
+            <b>
+              {car.range} <small>km</small>
+            </b>
+            {specs.range}
+          </div>
+          <div>
+            <b>
+              {car.power} <small>kW</small>
+            </b>
+            {specs.power}
+          </div>
+          <div>
+            <b>
+              {car.cargo} <small>L</small>
+            </b>
+            {specs.trunk}
+          </div>
+        </div>
+        <a class="pill white" href="#design">
+          {hero.design}{' '}
+          <svg class="down">
+            <use href="#arrow" />
+          </svg>
+        </a>
+      </div>
+    ) : (
+      <div class="hero-bar">
+        <div class="count">
+          <span>01</span>
+          <div id="progress" role="group" aria-label={hero.selectModel}></div>
+          {String(cars.length).padStart(2, '0')}
+          <button id="autoplay" type="button" aria-label={hero.pause}>
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M5 3h3.5v14H5zm6.5 0H15v14h-3.5z" />
+              <path d="M5 2.5 17 10 5 17.5z" />
+            </svg>
+          </button>
+        </div>
+        <a class="pill white model-link" href={primary}>
+          {hero.viewModel}{' '}
+          <svg>
+            <use href="#diag" />
+          </svg>
+        </a>
+      </div>
+    )}
+  </section>
+</div>

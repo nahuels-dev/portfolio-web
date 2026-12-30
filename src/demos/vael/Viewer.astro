@@ -1,0 +1,94 @@
+---
+import { cars } from './cars.mjs';
+import { messages, format } from './messages.mjs';
+
+interface Props {
+  car: (typeof cars)[number];
+}
+
+const { car } = Astro.props;
+const { viewer } = messages;
+---
+
+<div
+  class="studio"
+  id="studio"
+  role="region"
+  aria-label={format(viewer.title, car)}
+  data-mode="spin"
+>
+  <div class="studio-top">
+    <div id="views" role="group" aria-label={viewer.view}>
+      <button id="exterior" data-view="spin" aria-pressed="true">
+        {viewer.exterior}
+      </button>
+      <button id="interior" data-view="pano" aria-pressed="false">
+        {viewer.interior}
+      </button>
+    </div>
+  </div>
+  <div id="stage" tabindex="0" role="group" aria-label={viewer.controls}>
+    <div id="orbit" hidden>
+      <canvas id="frame" width="1088" height="592"></canvas>
+      <canvas id="panorama"></canvas>
+      <div id="markers"></div>
+    </div>
+    <div id="photo-plane" hidden>
+      <img id="photo" draggable="false" alt="" />
+      <div id="pins"></div>
+    </div>
+  </div>
+  <div class="studio-bottom">
+    <div class="tools">
+      <button class="circle" id="backward" aria-label={viewer.previous}>
+        <svg>
+          <use href="#arrow" />
+        </svg>
+      </button>
+      <button class="circle" id="forward" aria-label={viewer.next}>
+        <svg>
+          <use href="#arrow" />
+        </svg>
+      </button>
+    </div>
+    <div id="heading" hidden>
+      <span aria-hidden="true">
+        <svg>
+          <use href="#spin" />
+        </svg>
+        360°
+      </span>
+      <input type="range" aria-label={viewer.rotate} min="0" max="72" step="1" value="8" />
+    </div>
+    <span class="hint" aria-live="polite"></span>
+    <div class="tools">
+      <button class="circle" id="less" aria-label={viewer.zoomOut}>
+        <svg>
+          <use href="#minus" />
+        </svg>
+      </button>
+      <button class="circle" id="reset-view" aria-label={viewer.reset}>
+        <svg>
+          <use href="#reset" />
+        </svg>
+      </button>
+      <button class="circle" id="more" aria-label={viewer.zoomIn}>
+        <svg>
+          <use href="#plus" />
+        </svg>
+      </button>
+    </div>
+  </div>
+  <div id="thumbnails" hidden aria-label={viewer.thumbnails} role="group"></div>
+  <small id="version">{viewer.hint}</small>
+  <aside id="feature" hidden aria-labelledby="feature-title">
+    <button class="circle" aria-label={viewer.closeFeature}>
+      <svg>
+        <use href="#close" />
+      </svg>
+    </button>
+    <h3 id="feature-title"></h3>
+    <p></p>
+    <button class="link" hidden></button>
+  </aside>
+</div>

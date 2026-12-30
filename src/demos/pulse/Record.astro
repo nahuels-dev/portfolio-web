@@ -1,0 +1,46 @@
+---
+import type { Show } from './program';
+interface Props {
+  show: Show;
+  prefix?: string;
+}
+const { show } = Astro.props;
+const index = show.index;
+const design = (Astro.props.prefix ?? '') + 'disc-' + show.id;
+const petals = 3 + (index % 7);
+const rays = 16 + (index % 3) * 12;
+---
+
+<svg
+  class="record"
+  viewBox="-100 -100 200 200"
+  aria-hidden="true"
+  style={`view-transition-name:${design};background:${show.paper};color:${show.ink};`}
+>
+  <defs>
+    <g id={design}>
+      {Array.from({ length: petals }, (_, i) => (
+        <ellipse
+          cx={42}
+          cy={0}
+          rx={48}
+          ry={8 + (index % 5) * 3}
+          stroke="currentColor"
+          stroke-width={1.8}
+          fill="none"
+          transform={`rotate(${(i * 360) / petals})`}
+        />
+      ))}
+    </g>
+  </defs>
+  <g class="grooves">
+    {Array.from({ length: rays }, (_, i) => (
+      <use
+        href={'#' + design}
+        transform={`rotate(${i * (index % 2 ? 3 : -3)}) scale(${1 - (i / rays) * 0.85})`}
+      />
+    ))}
+  </g>
+  <circle r={17} fill="currentColor" />
+  <circle r={4} fill={show.paper} />
+</svg>

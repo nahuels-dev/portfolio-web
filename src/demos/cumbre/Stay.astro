@@ -1,0 +1,64 @@
+---
+import DemoSelect from '../../components/demos/DemoSelect.astro';
+import { experiences, root } from './data';
+interface Props {
+  detail?: boolean;
+}
+const { detail } = Astro.props;
+---
+
+<form id="reserva">
+  <label>
+    Llegada
+    <input id="arrival" type="date" required />
+  </label>
+  <label>
+    Salida
+    <input id="departure" type="date" required />
+  </label>
+  <DemoSelect
+    id="guests"
+    label="Huéspedes"
+    brand="cumbre"
+    initial="2"
+    options={[1, 2, 3, 4, 5, 6].map((n) => ({
+      value: String(n),
+      label: n + (n === 1 ? ' persona' : ' personas'),
+    }))}
+  />
+  <button class="solid" type="submit">
+    {detail ? 'Revisar estadía' : 'Ver disponibilidad'} <span>↘</span>
+  </button>
+  <p role="alert" hidden>
+    Elegí una llegada desde hoy y una salida posterior.
+  </p>
+</form>
+{detail && (
+  <div class="summary">
+    <p id="availability" aria-live="polite"></p>
+    <a href={root + '#cabanas'} class="link">
+      Ver otras cabañas ↗
+    </a>
+  </div>
+)}
+<dialog id="booking" aria-labelledby="booking-title">
+  <button class="close" aria-label="Cerrar" data-close>
+    ×
+  </button>
+  <h3 id="booking-title">Tu estadía</h3>
+  <p id="dates"></p>
+  <div id="extras">
+    <strong>Experiencias opcionales</strong>
+    {experiences.slice(1).map((e) => (
+      <label>
+        <input type="checkbox" value={e.image} />
+        {e.name} · USD {e.price} por persona
+      </label>
+    ))}
+  </div>
+  <strong id="total" aria-live="polite"></strong>
+  <p role="status" id="message"></p>
+  <button class="solid" id="confirm">
+    Simular reserva
+  </button>
+</dialog>

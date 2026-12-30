@@ -1,0 +1,64 @@
+---
+import Layout from '../../../demos/pulse/Layout.astro';
+import Record from '../../../demos/pulse/Record.astro';
+import Save from '../../../demos/pulse/Save.astro';
+import { base, days, shows } from '../../../demos/pulse/program';
+---
+
+<Layout title="Mi agenda">
+  <section class="planner itinerary">
+    <h1>Mi agenda</h1>
+    <div data-empty>
+      <p>
+        Tu agenda está vacía. Marcá una estrella en la grilla o empezá con uno de estos tres shows.
+      </p>
+      <div class="suggestions">
+        {[shows[0], shows[3], shows[10]].map((show) => (
+          <div>
+            <a href={show.href}>
+              <Record show={show} prefix="suggested-" />
+              <b>{show.name}</b>
+              <span>
+                {show.day.title} · {show.period}
+              </span>
+            </a>
+            <Save show={show} />
+          </div>
+        ))}
+      </div>
+    </div>
+    <div data-itinerary hidden>
+      <div class="schedule-tools">
+        <p data-summary></p>
+        <button class="pill" id="calendar">
+          Descargar calendario
+        </button>
+      </div>
+      {days.map((day) => (
+        <section data-group={day.id}>
+          <h2>{day.title} de febrero</h2>
+          {shows
+            .filter((show) => show.day === day)
+            .map((show) => (
+              <article class="entry" data-entry={show.id} style={`--paper:${show.paper}`}>
+                <a href={show.href}>
+                  <Record show={show} />
+                  <div>
+                    <h3>{show.name}</h3>
+                    <span>
+                      {show.period} · {show.stage}
+                    </span>
+                    <p data-conflict></p>
+                  </div>
+                </a>
+                <Save show={show} />
+              </article>
+            ))}
+        </section>
+      ))}
+    </div>
+    <a class="pill" href={base + 'horarios/'}>
+      Explorar horarios
+    </a>
+  </section>
+</Layout>

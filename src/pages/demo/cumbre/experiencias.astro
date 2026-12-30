@@ -1,0 +1,80 @@
+---
+import CumbreLayout from '../../../demos/cumbre/CumbreLayout.astro';
+import { experiences, root } from '../../../demos/cumbre/data';
+---
+
+<CumbreLayout title="Experiencias">
+  <section id="inicio" class="day">
+    <div class="day-cover">
+      <div class="album">
+        {experiences.map((e, i) => (
+          <img
+            src={`/demos/cumbre/${e.image}.webp`}
+            alt={e.name}
+            class:list={{ active: i === 0 }}
+            fetchpriority={i === 0 ? 'high' : 'auto'}
+          />
+        ))}
+      </div>
+      <div class="sky">
+        <h1>Un día en Cumbre</h1>
+        <svg viewBox="0 0 400 124" aria-hidden="true">
+          <path d="M24 108Q200 -76 376 108" fill="none" stroke="#fff9" stroke-dasharray="4 5" />
+          <g class="sundial" fill="#ffca78" transform="translate(24 108)">
+            <circle r="12" />
+            <circle r="17" fill="none" stroke="#ffca78" />
+          </g>
+        </svg>
+        <nav aria-label="Horas del día">
+          {experiences.map((e, i) => (
+            <a href={'#' + e.image} aria-label={e.name} aria-current={i === 0 ? 'step' : undefined}>
+              {e.time}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </div>
+    <div class="stops">
+      {experiences.map((e) => (
+        <section id={e.image} class="stop">
+          <div>
+            <p>
+              {e.time} · {e.meeting}
+            </p>
+            <h2>{e.name}</h2>
+            <p>{e.copy}</p>
+            <p>{e.note}</p>
+            <strong>{e.price ? `USD ${e.price} por persona` : 'Incluido en la estadía'}</strong>
+            {e.price > 0 ? (
+              <button class="solid" data-extra={e.image} aria-pressed="false">
+                Sumar a mi estadía
+              </button>
+            ) : (
+              <a class="link" href="#sendero">
+                Seguir al bosque ↓
+              </a>
+            )}
+          </div>
+        </section>
+      ))}
+    </div>
+  </section>
+  <section id="reserva" class="itinerary">
+    <h2>Tu recorrido</h2>
+    <div>
+      <div aria-live="polite">
+        {experiences.map((e, i) => (
+          <p hidden={i !== 0} data-activity={e.image}>
+            {e.name} <span>{e.price ? `USD ${e.price}` : 'Incluido'}</span>
+          </p>
+        ))}
+        <p>
+          Total por persona <strong id="subtotal">USD 0</strong>
+        </p>
+      </div>
+      <a class="solid" href={root + '#cabanas'}>
+        Elegir cabaña <span>↗</span>
+      </a>
+    </div>
+  </section>
+</CumbreLayout>

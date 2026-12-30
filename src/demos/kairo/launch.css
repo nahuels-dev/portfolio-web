@@ -1,0 +1,324 @@
+.home header {
+  position: absolute;
+  inset: 0 0 auto;
+  color: white;
+}
+.home #count,
+.hero .action,
+.clock .action {
+  background: var(--sun);
+  color: var(--ink);
+}
+.hero .action::before,
+.clock .action::before {
+  background: white;
+}
+.hero {
+  position: relative;
+  height: max(100svh, 590px);
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--ink);
+  color: white;
+}
+.exposure,
+.exposure::after {
+  position: absolute;
+  inset: 0;
+}
+.exposure {
+  z-index: -1;
+}
+.exposure img {
+  height: 100%;
+  object-fit: cover;
+  object-position: 78% 36%;
+}
+.exposure::after {
+  content: '';
+  background:
+    linear-gradient(90deg, #040a06aa, transparent 65%),
+    linear-gradient(#080f0b80, transparent 25%, transparent 70%, #06090480);
+}
+.intro {
+  margin: 8svh 0 0 var(--lane);
+}
+.hero h1 {
+  font-size: clamp(100px, min(14.8vw, 25svh), 430px);
+  line-height: 0.97;
+  letter-spacing: -0.03em;
+  transform: skew(-9deg);
+  margin-left: 2.2vw;
+  color: var(--sun);
+}
+.hero h1 span {
+  display: block;
+}
+.hero p {
+  font-size: clamp(16px, 1.55vw, 32px);
+  font-weight: 550;
+  margin: 3svh auto 2.8svh;
+  letter-spacing: -0.04em;
+}
+.down {
+  position: absolute;
+  bottom: 5svh;
+  right: var(--lane);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-weight: 650;
+}
+.down img {
+  width: clamp(90px, 10vw, 160px);
+  transform: rotate(-14deg);
+  transition: transform 0.4s;
+}
+.down:hover img {
+  transform: rotate(0deg) translateY(-15%);
+}
+.story {
+  background: var(--grey);
+  position: relative;
+}
+.stage {
+  display: grid;
+  place-items: center;
+  padding: 5vh var(--lane);
+  overflow: hidden;
+  gap: 2rem;
+  isolation: isolate;
+}
+.stage,
+.trainer {
+  position: relative;
+}
+.trainer {
+  width: min(90vw, 75svh);
+  filter: drop-shadow(0 32px 22px #1c100720);
+}
+.stripes,
+.labels span,
+.mark,
+.progress {
+  display: none;
+}
+.parts {
+  display: flex;
+  justify-content: center;
+  gap: 4vw;
+}
+.parts article {
+  max-width: 360px;
+}
+.parts h2 {
+  font-size: clamp(36px, 3.8vw, 84px);
+  margin-bottom: 12px;
+}
+.active-story {
+  height: 355svh;
+}
+.active-story .stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: block;
+}
+.active-story .trainer {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: min(60vw, 85svh);
+}
+.active-story .stripes {
+  display: block;
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  clip-path: polygon(0 0, 32% 0, 8% 100%, 0 100%);
+}
+.active-story .mark {
+  position: absolute;
+  display: block;
+  width: 24px;
+  height: 24px;
+  border: 6px solid white;
+  background: var(--ink);
+  box-shadow: 0 0 0 1px #1115;
+  border-radius: 50%;
+}
+.mark.p0 {
+  top: 54%;
+  left: 69%;
+}
+.mark.p1 {
+  top: 67%;
+  left: 23%;
+}
+.mark.p2 {
+  top: 77%;
+  left: 60%;
+}
+.active-story .labels span {
+  display: block;
+  position: absolute;
+  top: 5svh;
+  left: 0;
+  width: 100%;
+  font: 400 min(21vw, 34svh)/1 var(--display);
+  text-transform: uppercase;
+  text-align: center;
+  letter-spacing: -0.015em;
+  transform: skewX(-9deg);
+}
+.active-story .parts article {
+  position: absolute;
+  left: var(--lane);
+  bottom: 6svh;
+  width: 42%;
+  font-size: clamp(15px, 1.3vw, 26px);
+  max-width: 24em;
+}
+.active-story :is(.labels span, .parts article, .mark):not(.is-current) {
+  opacity: 0;
+  pointer-events: none;
+}
+.active-story :is(.labels span, .parts article).is-current {
+  animation: caption-in 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.active-story .mark.is-current {
+  animation: mark-in 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes caption-in {
+  from {
+    opacity: 0;
+    translate: 16% 0;
+  }
+}
+@keyframes mark-in {
+  from {
+    scale: 0;
+  }
+}
+.active-story .stage .action {
+  position: absolute;
+  right: var(--lane);
+  bottom: 6svh;
+}
+.active-story .progress {
+  display: block;
+  position: absolute;
+  inset: auto 0 0;
+  height: 7px;
+  background: var(--ink);
+  transform-origin: left;
+}
+.clock {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 15svh var(--lane);
+  min-height: 80svh;
+  isolation: isolate;
+  overflow: hidden;
+}
+.clock p {
+  max-width: 300px;
+  font-size: 18px;
+  margin: 24px 0;
+}
+.watch {
+  font: 400 17vw/1 var(--display);
+  color: var(--sun);
+  transform: skewX(-9deg);
+}
+.tape {
+  position: absolute;
+  z-index: -1;
+  left: 20%;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  transform: skewX(-30deg);
+  display: flex;
+  gap: 3vw;
+}
+.tape i {
+  background: #252825;
+  width: 2.5vw;
+}
+@media (max-width: 800px) {
+  .hero {
+    min-height: 695px;
+    height: 100svh;
+    align-items: end;
+    padding-bottom: 110px;
+  }
+  .exposure img {
+    object-position: 91% center;
+    height: 76%;
+  }
+  .exposure::after {
+    background: linear-gradient(#080c09cc, transparent 33%, #11141155 47%, var(--ink) 76%);
+  }
+  .intro {
+    margin-top: 0;
+  }
+  .hero h1 {
+    font-size: min(22vw, 15svh);
+    margin-left: 3.8vw;
+  }
+  .hero p {
+    font-size: 16px;
+    margin: 16px 0;
+  }
+  .down {
+    bottom: 16px;
+    font-size: 14px;
+  }
+  .down img {
+    width: 74px;
+  }
+  .clock {
+    flex-direction: column-reverse;
+    align-items: start;
+    gap: 40px;
+    padding-block: 80px;
+    min-height: 0;
+  }
+  .watch {
+    font-size: 32vw;
+  }
+  .parts {
+    flex-direction: column;
+    gap: 24px;
+  }
+  .active-story .parts article {
+    bottom: max(125px, 16svh);
+    width: 86%;
+    max-width: 340px;
+  }
+  .active-story .trainer {
+    top: 36%;
+    width: min(86vw, 70svh);
+  }
+  .active-story .labels span {
+    top: clamp(3svh, 16svh - 12vw, 10svh);
+    font-size: min(25vw, 20svh);
+  }
+  .active-story .stage .action {
+    left: var(--lane);
+    right: auto;
+    bottom: max(24px, 5svh);
+  }
+}
+@media (max-height: 650px) and (min-width: 801px) {
+  .active-story .trainer {
+    width: min(55vw, 70svh);
+  }
+}

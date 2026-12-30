@@ -1,0 +1,235 @@
+.pace header,
+.pacer {
+  background: var(--sun);
+}
+.pacer,
+.summary,
+.pair {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5vw;
+  padding: 7svh var(--lane);
+}
+.pacer {
+  min-height: 80svh;
+  padding-top: 2svh;
+}
+.settings {
+  width: min(42%, 670px);
+}
+.pacer h1,
+.summary h2,
+.pair h2 {
+  font-size: min(10vw, 180px);
+  transform: skewX(-9deg);
+  margin-left: 0.65vw;
+}
+.pacer p,
+.summary p {
+  margin: 20px 0 36px;
+  font-size: clamp(16px, 1.45vw, 26px);
+  max-width: 29em;
+}
+.settings legend,
+.target {
+  padding: 0;
+  font-weight: 700;
+}
+.settings fieldset div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.settings fieldset span {
+  display: block;
+  padding: 12px clamp(12px, 1.45vw, 26px);
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+  border-radius: 5px;
+  font-weight: 700;
+}
+.settings fieldset label {
+  cursor: pointer;
+  position: relative;
+}
+.settings fieldset input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+.settings input:checked + span {
+  background: var(--ink);
+  color: var(--sun);
+}
+.settings input:focus-visible + span {
+  outline: 3px solid #526ffc;
+  outline-offset: 3px;
+}
+.target {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 25px 0 12px;
+}
+.target output {
+  font: 400 34px var(--display);
+}
+.settings input[type='range'] {
+  accent-color: var(--ink);
+  width: 100%;
+  margin: 0 0 25px;
+  cursor: pointer;
+}
+.settings .action::before,
+.pair .action::before {
+  background: white;
+}
+.dial {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(47vw, 72svh);
+}
+.face,
+.reading {
+  grid-area: 1/1;
+  text-align: center;
+}
+.face {
+  width: 100%;
+  color: #1217144d;
+}
+.reading {
+  font-weight: 750;
+  font-size: clamp(16px, 1.65vw, 32px);
+}
+.reading strong {
+  display: block;
+  font: 400 min(13vw, 19svh)/1.13 var(--display);
+  letter-spacing: -0.025em;
+  transform: skewX(-7deg);
+  margin: 10px 0;
+}
+.summary {
+  align-items: start;
+  background: var(--paper);
+  padding-block: 12svh;
+}
+.summary > div {
+  position: sticky;
+  top: 8svh;
+}
+.summary h2 {
+  font-size: min(8vw, 150px);
+}
+table {
+  border-collapse: collapse;
+  width: 50%;
+  font-size: clamp(16px, 1.5vw, 28px);
+}
+th,
+td {
+  text-align: left;
+  border-bottom: 1px solid #cdcdc5;
+  padding: 14px;
+  font-variant-numeric: tabular-nums;
+}
+tr > *:last-child {
+  text-align: right;
+}
+thead th {
+  font-size: 0.85em;
+}
+tbody tr:last-child {
+  background: var(--sun);
+  font-weight: 750;
+}
+.pair {
+  background: var(--ink);
+  color: white;
+  overflow: hidden;
+}
+.pair h2 {
+  font-size: min(7vw, 130px);
+}
+.pair img {
+  width: 34%;
+  transform: rotate(-14deg);
+}
+.pair .action {
+  background: var(--sun);
+  color: var(--ink);
+}
+@media (max-width: 800px) {
+  .pacer,
+  .summary,
+  .pair {
+    flex-direction: column;
+    gap: 30px;
+    padding-block: 48px;
+  }
+  .pacer {
+    padding-top: 18px;
+  }
+  .settings,
+  table {
+    width: 100%;
+  }
+  .settings h1,
+  .summary h2,
+  .pair h2 {
+    font-size: 16vw;
+  }
+  .dial {
+    width: min(84vw, 450px);
+  }
+  .reading strong {
+    font-size: min(23vw, 130px);
+  }
+  .settings fieldset span {
+    padding: 11px;
+    font-size: 14px;
+  }
+  .settings p,
+  .summary p {
+    margin: 14px 0 22px;
+  }
+  .settings .target {
+    margin-top: 16px;
+  }
+  .summary > div {
+    position: static;
+  }
+  .pair img {
+    width: 85%;
+  }
+}
+@media print {
+  .pace header,
+  .pace footer,
+  .pace .pacer,
+  .pace .pair,
+  .summary button {
+    display: none;
+  }
+  .summary {
+    display: block;
+    padding: 0;
+    background: white;
+  }
+  .summary > div {
+    position: static;
+  }
+  .summary h2 {
+    font-size: 38pt;
+  }
+  .summary table {
+    width: 100%;
+    font-size: 12pt;
+  }
+}

@@ -1,0 +1,86 @@
+---
+import Layout from '../../../demos/tinta/Layout.astro';
+import { prints, photo, detail } from '../../../demos/tinta/data';
+const inks = [
+  { name: 'Amarillo', matrix: '0 0 0 0 1  0 0 0 0 1  0 0 1 0 0  0 0 0 1 0' },
+  { name: 'Magenta', matrix: '0 0 0 0 1  0 1 0 0 0  0 0 0 0 1  0 0 0 1 0' },
+  { name: 'Cian', matrix: '1 0 0 0 0  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0' },
+];
+---
+
+<Layout title="El taller" tone="rose">
+  <section class="workbench">
+    <svg width="0" height="0" aria-hidden="true">
+      {inks.map((ink, i) => (
+        <filter id={'ink-' + i} color-interpolation-filters="sRGB">
+          <feColorMatrix type="matrix" values={ink.matrix} />
+        </filter>
+      ))}
+    </svg>
+    <div class="table">
+      <div class="screen" role="img" aria-label="Separación de tintas de Limonero">
+        {inks.map((_, i) => (
+          <div class="layer" style={`filter:url(#ink-${i}); --plate:${i}`}>
+            <img src={photo(prints[0])} alt="" width="800" height="1200" />
+          </div>
+        ))}
+        <span class="squeegee"></span>
+      </div>
+    </div>
+    <div class="ink-controls">
+      <h1>El taller</h1>
+      <p>
+        Elegí una lámina y mové el control para pasar las tres tintas por el papel. Donde se
+        superponen, aparecen nuevos colores.
+      </p>
+      <div class="swatches">
+        {prints.map((print, i) => (
+          <button aria-pressed={i === 0 ? 'true' : 'false'} aria-label={'Imprimir ' + print.name}>
+            <img src={photo(print)} alt="" />
+          </button>
+        ))}
+      </div>
+    </div>
+    <div class="press-controls">
+      <label for="press">Pasadas de tinta</label>
+      <input id="press" type="range" min="0" max="300" value="248" />
+      <div class="pigments">
+        {inks.map((ink) => (
+          <span>{ink.name}</span>
+        ))}
+      </div>
+      <button id="play" class="action">
+        Completar impresión
+      </button>
+      <a class="try" id="print-link" href={detail(prints[0])}>
+        Ver Limonero ↗
+      </a>
+    </div>
+  </section>
+  <section id="taller">
+    <div>
+      <h2>De la mesa al tubo</h2>
+      <p>
+        En el taller de Cordón, una malla por color guía la tinta sobre papel mate de 250 g. Dejamos
+        secar cada pasada antes de sumar la siguiente.
+      </p>
+      <p>
+        Una vez seco el papel, cortamos los márgenes a mano y enrollamos la lámina para que llegue
+        sin dobleces.
+      </p>
+      <button data-shipping>Envíos y retiros ↗</button>
+    </div>
+    <div class="workshop">
+      <img
+        src="/demos/tinta/taller.webp"
+        alt="Pasada de tinta rosa sobre la malla de serigrafía del taller"
+        loading="lazy"
+        width="1536"
+        height="1024"
+      />
+    </div>
+  </section>
+  <script>
+    import '../../../demos/tinta/workshop';
+  </script>
+</Layout>

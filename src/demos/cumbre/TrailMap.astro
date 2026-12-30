@@ -1,0 +1,117 @@
+---
+import { cabins, cabinPath } from './data';
+interface Props {
+  selected: string;
+}
+const { selected } = Astro.props;
+---
+
+<section class="map">
+  <div>
+    <h2>El predio</h2>
+    <p>Elegí una cabaña en el plano para ver el recorrido desde recepción.</p>
+    <div aria-live="polite">
+      {cabins.map((c) => (
+        <div class="travel" hidden={selected !== c.slug} id={'route-' + c.slug}>
+          <h3>
+            {c.name} <small>{c.distance} m</small>
+          </h3>
+          <p>{c.location}</p>
+          {selected === c.slug ? (
+            <a class="link" href="#reserva">
+              Consultar fechas ↓
+            </a>
+          ) : (
+            <a class="link" href={cabinPath(c)}>
+              Conocer {c.name} ↗
+            </a>
+          )}
+        </div>
+      ))}
+    </div>
+  </div>
+  <div class="chart">
+    <svg viewBox="0 0 600 480" aria-hidden="true">
+      <defs>
+        <path id="contour" d="M160 -100 C160 35 370 47 341 128 S461 187 442 316 S550 357 568 540" />
+        <path
+          id="fir"
+          d="M0 1V-7M-5 -5 0 -14 5 -5ZM-4 -10 0 -18 4 -10Z"
+          stroke="#49725f"
+          fill="#a4b69a"
+          stroke-width="1.1"
+        />
+        <pattern id="water" width="40" height="24" patternUnits="userSpaceOnUse">
+          <path
+            d="M2 2 Q6 5 10 2T18 2 M21 14 q4 3 8 0t8 0"
+            fill="none"
+            stroke="#72a3a0"
+            stroke-width="1.4"
+          />
+        </pattern>
+        <path
+          id="shore"
+          d="M0 23 C196 62 55 119 98 200 S33 277 89 354 S169 309 223 394 S397 426 442 480H0Z"
+        />
+      </defs>
+      <rect width="600" height="480" fill="#e4e7cf" />
+      <g stroke="#698760" stroke-opacity=".32" fill="none">
+        {Array.from({ length: 44 }, (_, i) => (
+          <use href="#contour" x={(i - 28) * 21} />
+        ))}
+      </g>
+      <use href="#shore" fill="#a6cdd0" stroke="#719d91" />
+      <use href="#shore" fill="url(#water)" />
+      <g>
+        {[
+          [154, 98],
+          [210, 170],
+          [359, 132],
+          [243, 272],
+          [510, 349],
+          [404, 393],
+          [151, 214],
+          [425, 65],
+          [348, 96],
+          [558, 215],
+        ].map(([x, y]) => (
+          <g transform={`translate(${x} ${y})`}>
+            {Array.from({ length: 17 }, (_, i) => (
+              <use href="#fir" x={Math.sin(i * 663) * i * 2.6} y={Math.cos(i * 753) * i * 2.5} />
+            ))}
+          </g>
+        ))}
+      </g>
+      <text x="25" y="181" fill="#35615d" font-size="22" font-style="italic">
+        Lago
+      </text>
+      <text x="350" y="433" fill="#183b30" font-size="22" text-anchor="middle">
+        Recepción
+      </text>
+      <circle cx="350" cy="399" r="7" fill="#183b30" />
+      {[
+        'M350 399 Q338 347 267 343 T207 313 Q211 262 120 307',
+        'M350 399 Q338 347 267 343 T246 304 T300 202',
+        'M350 399 Q338 347 267 343 T246 304 Q277 281 353 300 T420 249 T452 198 Q536 203 492 110',
+      ].map((d, i) => (
+        <path
+          d={d}
+          pathLength="1"
+          class:list={['route', { active: selected === cabins[i].slug }]}
+          fill="none"
+          stroke-linecap="round"
+          stroke-width="5"
+        />
+      ))}
+    </svg>
+    {cabins.map((c) => (
+      <button
+        style={`left:${c.x}%;top:${c.y}%`}
+        aria-controls={'route-' + c.slug}
+        aria-pressed={selected === c.slug ? 'true' : 'false'}
+      >
+        {c.name}
+      </button>
+    ))}
+  </div>
+</section>

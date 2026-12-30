@@ -1,0 +1,96 @@
+{
+  "id": "06",
+  "name": "Tinta",
+  "slug": "tinta",
+  "demo": true,
+  "category": {
+    "es": "Tienda de láminas",
+    "en": "Art print shop"
+  },
+  "description": {
+    "es": "Taller gráfico de Montevideo con una mesa de impresión por capas, una tienda de láminas y un simulador de pared.",
+    "en": "A Montevideo print studio with a layered printing table, a print shop and a gallery wall preview."
+  },
+  "tech": [
+    "Astro",
+    "TypeScript",
+    "GSAP"
+  ],
+  "image": "/media/project-tinta.webp",
+  "label": "/demo/tinta/",
+  "role": {
+    "es": "Diseño y desarrollo frontend",
+    "en": "Design and frontend development"
+  },
+  "copy": {
+    "es": {
+      "intro": "Una tienda donde podés imprimir una ilustración paso a paso y probarla en la pared.",
+      "overview": "Tinta es un taller gráfico ficticio de Montevideo. Preparé una colección de seis láminas y diseñé la tienda alrededor de su color y textura.",
+      "challenge": "Una misma ilustración se vende en tres tamaños. La bolsa tiene que distinguir las medidas, sumar unidades y conservar la selección al volver.",
+      "solution": "Cada combinación de lámina y medida ocupa una línea de la bolsa. El total se calcula en pesos uruguayos y la selección se guarda en el navegador.",
+      "features": [
+        {
+          "title": "Colección",
+          "text": "Las seis láminas se despliegan al recorrer la portada. Los filtros reorganizan el catálogo por cocina, fauna y naturaleza."
+        },
+        {
+          "title": "Mesa de impresión",
+          "text": "Tres filtros SVG separan el amarillo, el magenta y el cian. El visitante controla el avance de cada tinta y ve cómo se forma la imagen sobre el papel."
+        },
+        {
+          "title": "Armá tu pared",
+          "text": "Se pueden combinar tres ilustraciones, cambiar el color del marco, mezclar las láminas, deshacer el último cambio y agregar las tres a la bolsa."
+        },
+        {
+          "title": "Detalle de cada obra",
+          "text": "Cada ilustración tiene su propia página con ampliación, tres medidas, precios y un acceso directo al simulador de pared."
+        },
+        {
+          "title": "Compra simulada",
+          "text": "La bolsa permite modificar cantidades y completar un pedido de prueba sin ingresar datos personales."
+        }
+      ]
+    },
+    "en": {
+      "intro": "A shop where you can print an illustration one color at a time and try it on a wall.",
+      "overview": "Tinta is a fictional print studio in Montevideo. I put together a six-print collection and designed the store around its colors and textures.",
+      "challenge": "Each illustration comes in three sizes. The bag needs to distinguish sizes, combine quantities and preserve selections across visits.",
+      "solution": "Every print and size combination has its own line in the bag. Totals use Uruguayan pesos and selections are stored in the browser.",
+      "features": [
+        {
+          "title": "Collection",
+          "text": "Six prints spread out as visitors scroll down the home page. Filters regroup the catalog by kitchen, wildlife and nature."
+        },
+        {
+          "title": "Printing table",
+          "text": "Three SVG filters separate yellow, magenta and cyan. Visitors control each pass and watch the image take shape on paper."
+        },
+        {
+          "title": "Build a gallery wall",
+          "text": "Visitors can arrange three prints, switch frame colors, shuffle the set, undo changes and add all three prints to their bag."
+        },
+        {
+          "title": "Artwork pages",
+          "text": "Each print has its own page with a close-up, three sizes and prices, and a link to try it on the wall."
+        },
+        {
+          "title": "Simulated checkout",
+          "text": "Customers can adjust quantities and try checkout without entering personal data."
+        }
+      ]
+    }
+  },
+  "gallery": [
+    {
+      "src": "/media/project-tinta-detail.webp",
+      "alt": {
+        "es": "Tres láminas sobre un sofá y un selector de ilustraciones",
+        "en": "Three prints above a sofa and an artwork selector"
+      },
+      "caption": {
+        "es": "Composición de una pared",
+        "en": "Wall arrangement"
+      }
+    }
+  ]
+}

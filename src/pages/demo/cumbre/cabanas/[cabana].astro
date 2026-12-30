@@ -1,0 +1,61 @@
+---
+import CumbreLayout from '../../../../demos/cumbre/CumbreLayout.astro';
+import Panorama from '../../../../demos/cumbre/Panorama.astro';
+import TrailMap from '../../../../demos/cumbre/TrailMap.astro';
+import Stay from '../../../../demos/cumbre/Stay.astro';
+import { cabins, root } from '../../../../demos/cumbre/data';
+
+export function getStaticPaths() {
+  return cabins.map((cabin) => ({ params: { cabana: cabin.slug }, props: { cabin } }));
+}
+const { cabin } = Astro.props;
+---
+
+<CumbreLayout title={'Cabaña ' + cabin.name}>
+  <section class="hero detail" id="inicio">
+    <div class="landscapes">
+      <img
+        class="scenery current"
+        src={`/demos/cumbre/${cabin.photo}.webp`}
+        alt=""
+        fetchpriority="high"
+      />
+    </div>
+    <div class="intro">
+      <p>
+        Hasta {cabin.guests} personas · {cabin.area} m²
+      </p>
+      <h1>
+        <span>
+          <b>Cabaña {cabin.name}</b>
+        </span>
+      </h1>
+      <a class="link" href="#reserva">
+        USD {cabin.price} por noche <span>↓</span>
+      </a>
+    </div>
+  </section>
+  <section class="description">
+    <div>
+      <h2>{cabin.headline}</h2>
+      <p>{cabin.story}</p>
+    </div>
+    <dl>
+      <dt>Distribución</dt>
+      <dd>{cabin.rooms}</dd>
+      <dt>Equipamiento</dt>
+      <dd>{cabin.feature}</dd>
+      <dt>Incluido en la tarifa</dt>
+      <dd>Desayuno, ropa de cama, calefacción y estacionamiento.</dd>
+    </dl>
+  </section>
+  {cabin.slug === 'lago' && <Panorama />}
+  <TrailMap selected={cabin.slug} />
+  <section class="reservation" data-stay={cabin.slug}>
+    <h2>Tu estadía en {cabin.name}</h2>
+    <p>
+      Podés sumar <a href={root + 'experiencias/'}>experiencias</a> antes de confirmar.
+    </p>
+    <Stay detail />
+  </section>
+</CumbreLayout>

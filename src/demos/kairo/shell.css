@@ -1,0 +1,371 @@
+@font-face {
+  font-family: Anton;
+  font-display: swap;
+  src: url('/demos/kairo/anton.woff2') format('woff2');
+}
+:root {
+  --sun: #ffda0d;
+  --ink: #111411;
+  --paper: #f7f7f0;
+  --grey: #e7e7df;
+  --lane: clamp(20px, 4.5vw, 110px);
+  --display: Anton, Impact, sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+p,
+figure,
+fieldset {
+  margin: 0;
+}
+body {
+  background: var(--paper);
+  font:
+    500 16px/1.4 'DM Sans Variable',
+    sans-serif;
+  color: var(--ink);
+  letter-spacing: -0.025em;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+img {
+  display: block;
+  width: 100%;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+button,
+select {
+  cursor: pointer;
+}
+button,
+fieldset {
+  padding: 0;
+  background: none;
+  border: 0;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+button,
+a {
+  touch-action: manipulation;
+}
+:focus-visible {
+  outline: 3px solid #526ffc;
+  outline-offset: 4px;
+}
+[hidden] {
+  display: none !important;
+}
+h1,
+h2,
+.logo,
+.signature {
+  font: 400 clamp(54px, 6vw, 130px)/1 var(--display);
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+}
+header,
+footer {
+  padding: 0 var(--lane);
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 2;
+  height: clamp(76px, 10svh, 108px);
+  font-size: 15px;
+  font-weight: 700;
+}
+.logo {
+  font-size: 32px;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  transform: skew(-9deg);
+}
+.logo svg {
+  width: 1.5em;
+  transform: skew(9deg);
+}
+header nav {
+  display: flex;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  gap: clamp(20px, 4vw, 72px);
+  white-space: nowrap;
+}
+nav a {
+  padding-block: 9px;
+  position: relative;
+}
+nav a::before {
+  content: '';
+  height: 2px;
+  position: absolute;
+  inset: auto 0 6px;
+  background: currentColor;
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 0.3s;
+}
+nav a:hover::before,
+nav a[aria-current]::before {
+  transform: scaleX(1);
+}
+.bag {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding-inline: 6px;
+}
+#count {
+  background: var(--ink);
+  color: var(--sun);
+  min-width: 22px;
+  padding: 3px 5px;
+  border-radius: 50%;
+  font-size: 12px;
+  line-height: 16px;
+}
+footer {
+  background: var(--sun);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 32px;
+  padding-block: 70px 32px;
+}
+.signature {
+  font-size: min(23vw, 34rem);
+  overflow: hidden;
+  padding-inline: 5%;
+}
+.signature a {
+  display: inline-block;
+  transform: skew(-9deg);
+}
+footer nav {
+  display: grid;
+  justify-items: start;
+  font-weight: 700;
+  font-size: clamp(16px, 1.5vw, 30px);
+}
+footer small {
+  font-weight: 600;
+}
+.action {
+  position: relative;
+  isolation: isolate;
+  color: var(--paper);
+  background: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 38px;
+  padding: 17px 25px;
+  border-radius: 6px;
+  overflow: hidden;
+  font-size: 16px;
+  font-weight: 750;
+  transition: color 0.3s;
+}
+.action::after {
+  content: '';
+  width: 22px;
+  height: 16px;
+  background: currentColor;
+  clip-path: polygon(0 45%, 80% 45%, 50% 0, 65% 0, 100% 50%, 65% 100%, 50% 100%, 80% 57%, 0 57%);
+  transition: transform 0.4s;
+}
+.action::before {
+  content: '';
+  background: var(--sun);
+  position: absolute;
+  inset: -1px;
+  transform: translateX(-110%) skewX(-20deg);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: -1;
+}
+.action:hover::before {
+  transform: translateX(0);
+}
+.action:hover {
+  color: var(--ink);
+}
+.action:hover::after {
+  transform: translateX(7px);
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog {
+  margin: 0 0 0 auto;
+  padding: 30px;
+  color: var(--ink);
+  border: none;
+  background: var(--paper);
+  width: min(100%, 500px);
+  max-width: 100%;
+  height: 100%;
+  max-height: 100dvh;
+}
+dialog::backdrop {
+  background: #080a0980;
+}
+.toprow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 700;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+dialog h2 {
+  font-size: 46px;
+}
+dialog .close {
+  font-size: 34px;
+  height: 46px;
+  width: 46px;
+}
+#empty {
+  margin-top: 42px;
+}
+#empty p {
+  margin-bottom: 24px;
+  font-size: 20px;
+}
+#lines {
+  margin: 32px 0;
+  border-top: 1px solid #bdbfb8;
+}
+#lines article {
+  padding-block: 18px;
+  border-bottom: 1px solid #bdbfb8;
+  display: grid;
+  grid-template-columns: 25% 1fr auto;
+  align-items: center;
+  gap: 14px;
+}
+#lines p {
+  font-size: 14px;
+}
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 8px;
+}
+.stepper button {
+  background: var(--grey);
+  width: 32px;
+  height: 32px;
+  font-size: 19px;
+  border-radius: 50%;
+}
+#buy {
+  display: grid;
+  gap: 20px;
+}
+#sum {
+  font-size: 26px;
+}
+#buy small {
+  text-align: center;
+}
+@media (max-width: 720px) {
+  header {
+    font-size: 14px;
+    height: 110px;
+    align-content: center;
+    flex-wrap: wrap;
+    padding-top: 6px;
+  }
+  .logo {
+    font-size: 27px;
+  }
+  header nav {
+    position: static;
+    order: 3;
+    transform: none;
+    justify-content: space-between;
+    width: 100%;
+    gap: 8px;
+  }
+  footer {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding-block: 46px 26px;
+  }
+  .signature {
+    font-size: 32vw;
+  }
+  footer nav {
+    margin: 8px 0 28px;
+    grid-template-columns: 1fr 1.1fr;
+    column-gap: 8px;
+    font-size: 14px;
+  }
+  dialog {
+    padding: 20px;
+  }
+  #lines article {
+    grid-template-columns: 22% 1fr auto;
+    gap: 10px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root) {
+    animation: out 0.45s ease both;
+  }
+  ::view-transition-new(root) {
+    animation: switch 0.45s cubic-bezier(0.8, 0, 0.2, 1) both;
+  }
+  @keyframes out {
+    to {
+      transform: translateX(-12%);
+      opacity: 0.6;
+    }
+  }
+  @keyframes switch {
+    from {
+      clip-path: polygon(125% 0, 125% 0, 100% 100%, 100% 100%);
+    }
+    to {
+      clip-path: polygon(0 0, 125% 0, 100% 100%, -25% 100%);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

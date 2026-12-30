@@ -1,0 +1,137 @@
+---
+import DemoSelect from '../../components/demos/DemoSelect.astro';
+import '@fontsource-variable/dm-sans';
+import './shell.css';
+import { pages } from './catalog';
+interface Props {
+  page: keyof typeof pages;
+  description: string;
+}
+const { page, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es-UY">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="description" content={description} />
+    <link rel="preload" as="font" href="/demos/kairo/anton.woff2" type="font/woff2" crossorigin />
+    <title>{pages[page].title} — Kairo Running</title>
+  </head>
+  <body class:list={['kairo', page]}>
+    <header>
+      <a class="logo" href={pages.home.path} aria-label="Kairo, inicio">
+        <svg aria-hidden="true" width="50" viewBox="0 0 56 35" fill="currentColor">
+          <path d="M19 0h13L18 35H5zm18 0h18L35 16l8 19H28l-7-18zM9 0h6L7 19H0z"></path>
+        </svg>
+        Kairo
+      </a>
+      <nav aria-label="Principal">
+        {Object.entries(pages).map(([key, value]) => (
+          <a href={value.path} aria-current={key === page ? 'page' : undefined}>
+            {value.title}
+          </a>
+        ))}
+      </nav>
+      <button class="bag" aria-haspopup="dialog" aria-label="Ver bolsa">
+        <svg
+          viewBox="0 0 26 26"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          width="23"
+          aria-hidden="true"
+        >
+          <path d="M4 8h18l2 15H2zM8 11V7a5 5 0 0 1 10 0v4" />
+        </svg>
+        <span id="count">0</span>
+      </button>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer>
+      <div class="signature">
+        <a href={pages.home.path} aria-label="Kairo, inicio">
+          Kairo
+        </a>
+      </div>
+      <nav aria-label="Pie de página">
+        {Object.values(pages).map(({ path, title }) => (
+          <a href={path}>{title}</a>
+        ))}
+        <a href="/proyectos/kairo/">Volver al proyecto ↗</a>
+      </nav>
+      <small>Kairo Running · Montevideo, UY</small>
+      <small>Marca ficticia y compras simuladas.</small>
+    </footer>
+    <dialog id="cart" aria-labelledby="cart-heading">
+      <div class="toprow">
+        <h2 id="cart-heading">Tu bolsa</h2>
+        <button class="close" aria-label="Cerrar" autofocus>
+          ×
+        </button>
+      </div>
+      <div id="empty">
+        <p aria-live="polite">Todavía no elegiste tu par.</p>
+        <a class="action" href={pages.shop.path}>
+          Diseñá tu par
+        </a>
+      </div>
+      <div id="lines"></div>
+      <template id="bag-item">
+        <article>
+          <img alt="" />
+          <div>
+            <h3>Rastro 01</h3>
+            <p></p>
+            <div class="stepper">
+              <button type="button">−</button>
+              <span></span>
+              <button type="button">+</button>
+            </div>
+          </div>
+          <strong></strong>
+        </article>
+      </template>
+      <form id="buy" hidden>
+        <DemoSelect
+          id="delivery"
+          label="Entrega"
+          brand="kairo"
+          options={[
+            { value: '0', label: 'Retiro en tienda · Gratis' },
+            { value: '290', label: 'Envío a domicilio · $ 290' },
+          ]}
+        />
+        <div class="toprow">
+          Total en UYU <b id="sum" aria-live="polite"></b>
+        </div>
+        <button class="action">Simular compra</button>
+        <small>Esta demo no realiza envíos ni cobros.</small>
+      </form>
+    </dialog>
+    <script>
+      import './bag';
+      import { gsap } from 'gsap';
+      import { ScrollTrigger } from 'gsap/ScrollTrigger';
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+        gsap.from('.signature a', {
+          xPercent: -45,
+          opacity: 0,
+          skewX: -32,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: 'footer',
+            start: 'top bottom',
+            end: 'bottom bottom',
+            scrub: 0.45,
+          },
+        });
+      });
+    </script>
+  </body>
+</html>

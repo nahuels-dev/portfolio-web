@@ -1,0 +1,68 @@
+---
+import Layout from '../../../../demos/tinta/Layout.astro';
+import {
+  prints,
+  sizes,
+  money,
+  photo,
+  wallUrl,
+  collection,
+  detail,
+} from '../../../../demos/tinta/data';
+export function getStaticPaths() {
+  return prints.map((print, index) => ({ params: { id: print.id }, props: { print, index } }));
+}
+const { print, index } = Astro.props;
+const match = prints.find((item) => item.id !== print.id && item.category === print.category)!;
+---
+
+<Layout title={print.name}>
+  <section class="piece" data-index={index}>
+    <div class="viewer" style={`background:${print.paper}`}>
+      <button class="zoom" aria-label="Ampliar ilustración" aria-pressed="false">
+        <img
+          style={`view-transition-name:art-${print.id}`}
+          src={photo(print)}
+          alt={print.alt}
+          width="800"
+          height="1200"
+          fetchpriority="high"
+        />
+        <span aria-hidden="true">+</span>
+      </button>
+    </div>
+    <div class="selection">
+      <a class="back" href={collection}>
+        ← Colección
+      </a>
+      <h1>{print.name}</h1>
+      <p>{print.note}</p>
+      <strong>Elegí el tamaño</strong>
+      <div class="sizes">
+        {sizes.map((s, i) => (
+          <button aria-pressed={i === 0 ? 'true' : 'false'}>
+            {s.label}
+            <span>{money(s.price)}</span>
+          </button>
+        ))}
+      </div>
+      <button class="action" id="purchase">
+        Agregar a la bolsa +
+      </button>
+      <a href={wallUrl + '?lamina=' + print.id} class="try">
+        Probar en mi pared ↗
+      </a>
+      <small>Papel mate de 250 g. Envío incluido en Uruguay. Sin marco.</small>
+    </div>
+  </section>
+  <a class="pair" href={detail(match)} style={`background:${match.paper}`}>
+    <div>
+      <p>Otra lámina de {match.category.toLowerCase()}</p>
+      <h2>{match.name} ↗</h2>
+    </div>
+    <img src={photo(match)} loading="lazy" width="800" height="1200" alt={match.alt} />
+  </a>
+  <script>
+    import '../../../../demos/tinta/piece';
+  </script>
+</Layout>

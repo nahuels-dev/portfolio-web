@@ -29,7 +29,7 @@ const { project: p, lang } = Astro.props;
       src={p.image}
       widths={[320, 480, 720]}
       sizes="(max-width: 700px) 42vw, 30vw"
-      alt={lang === 'es' ? `Captura del proyecto ${p.name}` : `Screenshot of ${p.name}`}
+      alt={lang === 'es' ? `Vista previa de ${p.name}` : `Preview of ${p.name}`}
       loading="lazy"
     />
     <span class="project-card__image-label">{p.label}</span>

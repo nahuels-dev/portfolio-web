@@ -1,0 +1,51 @@
+---
+import { messages } from './messages.mjs';
+import { asset } from './paths.mjs';
+import { rise, zoom } from './motion';
+
+const { brand } = messages;
+---
+
+<section id="about" aria-labelledby="brand-title" tabindex="-1">
+  <div class="brand-story">
+    <h2 id="brand-title">{brand.title}</h2>
+    <div {...rise({ target: 'p', delay: 0.1 })}>
+      <p>{brand.intro}</p>
+      <p>{brand.help}</p>
+    </div>
+  </div>
+  <figure id="showroom" tabindex="-1" {...zoom(1.085)}>
+    <img
+      src={asset('assets/vael-studio.webp')}
+      alt={brand.advisorAlt}
+      width="1672"
+      height="941"
+      loading="lazy"
+    />
+    <figcaption {...rise({ anchor: 'h3', target: 'p span, button', y: 20, delay: 0.12 })}>
+      <div>
+        <h3>VAEL Studio</h3>
+        <p>
+          <span>
+            <svg aria-hidden="true">
+              <use href="#pin" />
+            </svg>
+            Punta Carretas, Montevideo
+          </span>
+          <span>
+            <svg aria-hidden="true">
+              <use href="#clock" />
+            </svg>
+            {brand.hours}
+          </span>
+        </p>
+      </div>
+      <button class="pill white" data-visit="purchase">
+        {brand.visit}{' '}
+        <svg aria-hidden="true">
+          <use href="#diag" />
+        </svg>
+      </button>
+    </figcaption>
+  </figure>
+</section>

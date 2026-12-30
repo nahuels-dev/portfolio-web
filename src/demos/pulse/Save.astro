@@ -1,0 +1,29 @@
+---
+import type { Show } from './program';
+interface Props {
+  show: Show;
+  full?: boolean;
+}
+const { show, full } = Astro.props;
+---
+
+<button
+  class:list={['save', { full }]}
+  data-save={show.id}
+  aria-pressed="false"
+  aria-label={'Guardar a ' + show.name + ' en mi agenda'}
+>
+  <svg
+    viewBox="0 0 24 24"
+    width="22"
+    height="22"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.9"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d="m12 2 3.1 6.5 7 1-5 5.1 1.2 7.1L12 18.3l-6.3 3.4 1.2-7.1-5-5.1 7-1Z" />
+  </svg>
+  {full && <span>Guardar en mi agenda</span>}
+</button>

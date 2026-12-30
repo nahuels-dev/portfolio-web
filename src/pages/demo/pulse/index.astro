@@ -1,0 +1,130 @@
+---
+import Layout from '../../../demos/pulse/Layout.astro';
+import Record from '../../../demos/pulse/Record.astro';
+import Wordmark from '../../../demos/pulse/Wordmark.astro';
+import { base, days, shows } from '../../../demos/pulse/program';
+---
+
+<Layout title="Festival de electrónica en Montevideo">
+  <section class="festival">
+    <canvas id="sculpture" aria-hidden="true"></canvas>
+    <h1 aria-label="Pulse">
+      <Wordmark />
+    </h1>
+    <div class="festival-info">
+      <p>
+        <strong>12 y 13 de febrero 2027</strong>
+        <br />
+        Punta Brava, Montevideo
+      </p>
+      <div class="art-control" role="group" aria-label="Animación de portada">
+        {['Órbita', 'Onda', 'Nudo'].map((name, i) => (
+          <button
+            data-form={i}
+            aria-label={name}
+            title={name}
+            aria-pressed={i === 0 ? 'true' : 'false'}
+          >
+            <svg
+              viewBox="-16 -16 32 32"
+              width="30"
+              height="30"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              aria-hidden="true"
+            >
+              {Array.from({ length: 3 }, (_, j) => (
+                <ellipse
+                  cx={i === 1 ? 6 * j - 6 : 0}
+                  cy="0"
+                  rx={i === 2 ? 5 : 7}
+                  ry={13 - j * (i === 0 ? 2 : 0)}
+                  transform={`rotate(${i === 1 ? 30 : j * (i === 0 ? 32 : 60)})`}
+                />
+              ))}
+            </svg>
+          </button>
+        ))}
+        <button id="pause" aria-label="Pausar animación">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+            <path d="M5 4h5v16H5zM14 4h5v16h-5z" />
+            <path d="M6 3l14 9-14 9z" />
+          </svg>
+        </button>
+      </div>
+      <a class="pill" href={base + 'horarios/'}>
+        Ver horarios
+        <svg
+          width="25"
+          height="25"
+          viewBox="0 0 25 25"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.8"
+          aria-hidden="true"
+        >
+          <path d="M4 21 20 5M5 5h15v15" />
+        </svg>
+      </a>
+    </div>
+  </section>
+  <section id="artistas" class="billing">
+    <h2>Artistas</h2>
+    {days.map((day) => (
+      <section class="lineup">
+        <h3>{day.title}</h3>
+        <div class="sleeves">
+          {shows
+            .filter((show) => show.day === day)
+            .map((show) => (
+              <a href={show.href}>
+                <Record show={show} />
+                <b>{show.name}</b>
+                <span>{show.style}</span>
+              </a>
+            ))}
+        </div>
+      </section>
+    ))}
+    <a class="pill" href={base + 'horarios/'}>
+      Armar mi agenda
+    </a>
+  </section>
+</Layout>
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { startVisual } from '../../../demos/pulse/visual';
+  startVisual();
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    gsap.from('.festival .wordmark path', {
+      scaleY: 0,
+      rotation: 9,
+      yPercent: 20,
+      transformOrigin: '50% 100%',
+      stagger: 0.075,
+      duration: 0.78,
+      ease: 'back.out(1.45)',
+    });
+    gsap.to('.festival h1', {
+      scale: 1.45,
+      yPercent: 70,
+      ease: 'none',
+      scrollTrigger: { trigger: '.festival', start: 'top top', end: 'bottom top', scrub: 0.45 },
+    });
+    document.querySelectorAll('.sleeves').forEach((row) => {
+      gsap.from(row.querySelectorAll('.record'), {
+        rotation: -140,
+        xPercent: -65,
+        scale: 0.4,
+        opacity: 0,
+        stagger: 0.07,
+        ease: 'power3.out',
+        duration: 1.15,
+        scrollTrigger: { trigger: row, start: 'top 92%', once: true },
+      });
+    });
+  });
+</script>

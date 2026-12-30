@@ -1,0 +1,94 @@
+---
+import { asset, modelUrl } from './paths.mjs';
+import { comparisonData } from './specifications.mjs';
+import { rise } from './motion';
+import { cars } from './cars.mjs';
+import { messages, format } from './messages.mjs';
+
+interface Props {
+  car: (typeof cars)[number];
+}
+
+const { car } = Astro.props;
+const { comparison, hero } = messages;
+const rival = cars.find((model) => model.id !== car.id)!;
+const rows = comparisonData(car, rival);
+---
+
+<section id="compare" class="block" aria-labelledby="compare-title" tabindex="-1">
+  <div class="compare-heading" {...rise({ target: 'label', y: 0, delay: 0.12 })}>
+    <h2 id="compare-title">{comparison.heading}</h2>
+    <label>
+      <span>
+        {comparison.onlyDifferences} <span id="difference-count"></span>
+      </span>
+      <input type="checkbox" role="switch" id="differences" />
+    </label>
+  </div>
+  <div id="table">
+    <div class="compare-photos">
+      {[car, rival].map((model) => (
+        <a href={modelUrl(model)} aria-label={format(hero.modelLink, model)}>
+          <img alt="" src={asset('assets/' + model.id + '.webp')} loading="lazy" />
+          <span class="circle white">
+            <svg aria-hidden="true">
+              <use href="#diag" />
+            </svg>
+          </span>
+        </a>
+      ))}
+    </div>
+    <table aria-labelledby="compare-title">
+      <thead>
+        <tr>
+          <th id="first-car" scope="col" aria-label={car.name}>
+            <label class="sr-only" for="compare-left">
+              {comparison.first}
+            </label>
+            <select hidden id="compare-left">
+              <option value={car.id}>{car.name}</option>
+            </select>
+          </th>
+          <th scope="col" aria-label={comparison.feature}>
+            <button
+              id="swap"
+              class="circle"
+              type="button"
+              aria-label={comparison.swap}
+              title={comparison.swap}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 8h18l-4-4M21 16H3l4 4" />
+              </svg>
+            </button>
+          </th>
+          <th id="second-car" scope="col" aria-label={rival.name}>
+            <label class="sr-only" for="compare-right">
+              {comparison.second}
+            </label>
+            <select hidden id="compare-right">
+              <option value={rival.id}>{rival.name}</option>
+            </select>
+          </th>
+        </tr>
+      </thead>
+      <tbody {...rise({ target: 'tr', y: 18, stagger: 0.045, delay: 0.16 })}>
+        {rows.map(([label, a, b], index) => (
+          <tr class:list={{ equal: a === b }}>
+            <td headers={'first-car spec-' + index}>
+              <span>{a}</span>
+            </td>
+            <th scope="row" id={'spec-' + index}>
+              {label}
+            </th>
+            <td headers={'second-car spec-' + index}>
+              <span>{b}</span>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="sr-only" role="status"></p>
+  </div>
+  <p class="caption">{comparison.disclaimer}</p>
+</section>

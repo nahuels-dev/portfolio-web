@@ -1,0 +1,106 @@
+---
+import Layout from '../../../demos/forma/Layout.astro';
+import Arrow from '../../../demos/forma/Arrow.astro';
+import { base, image, works, path, area } from '../../../demos/forma/works';
+---
+
+<Layout dark>
+  <section class="edition" aria-label="Obras destacadas" aria-roledescription="carrusel">
+    <div class="plates">
+      {works.map((w, i) => (
+        <div class="plate" aria-hidden={i !== 0}>
+          <img src={image(w.id)} alt={w.outside} fetchpriority={i === 0 ? 'high' : 'low'} />
+        </div>
+      ))}
+    </div>
+    <div class="edition-info">
+      <div aria-live="polite">
+        <p class="location">
+          {works[0].place} &nbsp; / &nbsp; {works[0].year}
+        </p>
+        <h1>
+          <a href={path(works[0])}>
+            <span>{works[0].name}</span>
+            <Arrow />
+          </a>
+        </h1>
+      </div>
+      <div class="frames">
+        <div class="media-nav">
+          <button class="playback" aria-label="Pausar presentación">
+            <span></span>
+          </button>
+          <span id="sequence">01</span>
+          <div class="timeline">
+            <i></i>
+          </div>
+          <span>03</span>
+          <button class="step" aria-label="Obra anterior">
+            <Arrow />
+          </button>
+          <button class="step" aria-label="Obra siguiente">
+            <Arrow />
+          </button>
+        </div>
+        <div class="strip">
+          {works.map((w, i) => (
+            <button data-frame aria-label={w.name} aria-pressed={i === 0}>
+              <img src={image(w.id + '-sm')} alt="" />
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="archive" id="obras">
+    <div class="archive-head">
+      <h2>Obras</h2>
+      <div role="group" aria-label="Vista de obras">
+        <button aria-pressed="true" data-mode="images">
+          Galería
+        </button>
+        <button aria-pressed="false" data-mode="list">
+          Índice
+        </button>
+      </div>
+    </div>
+    <div class="prints">
+      {works.map((w) => (
+        <a href={path(w)} class="print">
+          <div>
+            <img
+              src={image(w.id + '-int')}
+              width="620"
+              height="620"
+              alt={w.inside}
+              loading="lazy"
+            />
+            <img src={image(w.id)} loading="lazy" alt={w.outside} />
+          </div>
+          <h3>
+            {w.name} <Arrow />
+          </h3>
+          <span>{w.place}</span>
+          <span>
+            {area(w)} m² &nbsp; / &nbsp; {w.year}
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <a class="about-link" href={base + 'estudio/'}>
+    <div class="expose">
+      <img src={image('estudio')} loading="lazy" alt="Maqueta del estudio en madera" />
+    </div>
+    <div>
+      <h2>El estudio</h2>
+      <p>Desde Montevideo, diseñamos casas y espacios de trabajo en la costa uruguaya.</p>
+      <span>
+        Sobre Forma <Arrow />
+      </span>
+    </div>
+  </a>
+  <script>
+    import '../../../demos/forma/home';
+  </script>
+</Layout>

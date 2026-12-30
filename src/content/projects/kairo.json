@@ -1,0 +1,80 @@
+{
+  "id": "09",
+  "name": "Kairo",
+  "slug": "kairo",
+  "demo": true,
+  "category": {
+    "es": "Calzado de competición",
+    "en": "Performance running shoes"
+  },
+  "description": {
+    "es": "Lanzamiento de una zapatilla de ruta con personalización de producto y cálculo de ritmo.",
+    "en": "A road racing shoe launch with a product configurator and a race pace calculator."
+  },
+  "tech": [
+    "Astro",
+    "TypeScript",
+    "GSAP"
+  ],
+  "image": "/media/project-kairo.webp",
+  "label": "/demo/kairo/",
+  "role": {
+    "es": "Dirección de arte, diseño y desarrollo frontend",
+    "en": "Art direction, design and frontend development"
+  },
+  "copy": {
+    "es": {
+      "intro": "Una campaña de running que acompaña al corredor desde la elección del calzado hasta su objetivo de carrera.",
+      "overview": "Para Kairo, una marca ficticia de Montevideo, diseñé la presentación de las Rastro 01, una tienda y una herramienta para planificar carreras en asfalto.",
+      "challenge": "La campaña tenía que transmitir velocidad y, a la vez, dejar que cada persona examinara la trama del tejido, eligiera un talle y comparara tiempos con calma.",
+      "solution": "La portada sigue el desplazamiento para mostrar la construcción del modelo. El configurador y la calculadora tienen sus propias páginas, con controles directos y una bolsa compartida.",
+      "features": [
+        {
+          "title": "Del tejido al asfalto",
+          "text": "Una secuencia controlada por el scroll gira el calzado y señala los materiales de la malla, la espuma y la suela."
+        },
+        {
+          "title": "Un par a medida",
+          "text": "Tres colores, once talles y una lupa para recorrer la textura del modelo. La bolsa conserva los pares elegidos en el navegador y simula la compra en pesos uruguayos."
+        },
+        {
+          "title": "Plan de carrera",
+          "text": "La calculadora convierte un tiempo objetivo en ritmo por kilómetro y genera una tabla de parciales para imprimir."
+        }
+      ]
+    },
+    "en": {
+      "intro": "A running campaign that takes runners from choosing their shoes to planning their race.",
+      "overview": "For Kairo, a fictional Montevideo brand, I designed the Rastro 01 launch, an online shop and a pace tool for road races.",
+      "challenge": "The launch needed to convey speed while giving runners time to examine the weave, choose a size and compare finish times.",
+      "solution": "The home page reveals the construction of the shoe as the visitor scrolls. The configurator and pace calculator each have a dedicated page with direct controls and a shared shopping bag.",
+      "features": [
+        {
+          "title": "From mesh to asphalt",
+          "text": "A scroll sequence rotates the shoe to highlight the mesh, foam and outsole."
+        },
+        {
+          "title": "A personal fit",
+          "text": "Runners can inspect the texture up close and choose among three colors and eleven sizes. The shopping bag saves these choices in the browser and simulates checkout in Uruguayan pesos."
+        },
+        {
+          "title": "Race plan",
+          "text": "The calculator converts a target finish time into pace per kilometer and generates a printable split table."
+        }
+      ]
+    }
+  },
+  "gallery": [
+    {
+      "src": "/media/project-kairo-detail.webp",
+      "alt": {
+        "es": "Tres zapatillas Rastro 01 en blanco, azul y amarillo",
+        "en": "Three Rastro 01 running shoes in white, blue and yellow"
+      },
+      "caption": {
+        "es": "Rastro 01 en Niebla, Cobalto y Sol",
+        "en": "Rastro 01 in Niebla, Cobalto and Sol"
+      }
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+---
+import Hero from '../../../demos/vael/Hero.astro';
+import Brand from '../../../demos/vael/Brand.astro';
+import Story from '../../../demos/vael/Story.astro';
+import Details from '../../../demos/vael/Details.astro';
+import Comparison from '../../../demos/vael/Comparison.astro';
+import Service from '../../../demos/vael/Service.astro';
+import Symbols from '../../../demos/vael/Symbols.astro';
+import DemoNotice from '../../../demos/vael/DemoNotice.astro';
+import Footer from '../../../demos/vael/Footer.astro';
+import Booking from '../../../demos/vael/Booking.astro';
+import { cars } from '../../../demos/vael/cars.mjs';
+import { asset, home } from '../../../demos/vael/paths.mjs';
+import { messages, format } from '../../../demos/vael/messages.mjs';
+import '../../../demos/vael/vael.css';
+
+export function getStaticPaths() {
+  return [
+    { params: { model: undefined }, props: { car: cars[0] } },
+    ...cars.map((car) => ({ params: { model: car.slug }, props: { car } })),
+  ];
+}
+const { car } = Astro.props;
+const { model } = Astro.params;
+const { project } = messages;
+---
+
+<!doctype html>
+<html lang="es-UY">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <meta name="description" content={model ? car.description : project.description} />
+    <title>{model ? format(project.modelTitle, car) : project.title}</title>
+    <link rel="icon" type="image/svg+xml" href={asset('favicon.svg')} />
+    <link rel="apple-touch-icon" href={asset('apple-touch-icon.png')} />
+    <link rel="license" href={home + 'licenses.txt'} />
+    <link rel="preload" href={asset('assets/' + car.id + '.webp')} as="image" />
+    <link rel="preload" href={asset('assets/dm.woff2')} as="font" type="font/woff2" crossorigin />
+  </head>
+  <body data-page={model ?? 'lineup'}>
+    <Symbols />
+    <DemoNotice />
+    <main>
+      <Hero car={car} detail={!!model} />
+      <div class="hero-cover">
+        {model ? <Story car={car} /> : <Brand />}
+        <Details car={car} detail={!!model} />
+      </div>
+      <Comparison car={car} />
+      {model && <Brand />}
+      <Service />
+    </main>
+    <Footer />
+    <Booking />
+    <script>
+      import '../../../demos/vael/client/app.js';
+    </script>
+  </body>
+</html>

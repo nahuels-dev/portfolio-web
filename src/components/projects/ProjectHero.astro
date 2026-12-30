@@ -37,6 +37,11 @@ const home = lang === 'es' ? '/' : '/en/';
       <p class="project-hero__intro">{copy.intro}</p>
     </div>
     <div class="project-hero__actions">
+      {project.demo && (
+        <Button href={`/demo/${project.slug}/`} variant="primary">
+          {t.demo}
+        </Button>
+      )}
       {project.href && (
         <Button href={project.href} variant="primary" external>
           {t.visit}
@@ -45,14 +50,14 @@ const home = lang === 'es' ? '/' : '/en/';
       {project.repository && (
         <Button
           href={project.repository}
-          variant={project.href ? 'secondary' : 'primary'}
+          variant={project.href || project.demo ? 'secondary' : 'primary'}
           external
           icon="code"
         >
           {t.repository}
         </Button>
       )}
-      {!project.href && !project.repository && (
+      {!project.demo && !project.href && !project.repository && (
         <Button href="#contexto" variant="primary">
           {t.explore}
         </Button>

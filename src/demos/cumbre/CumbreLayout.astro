@@ -1,0 +1,117 @@
+---
+import DemoLayout from '../../layouts/DemoLayout.astro';
+import { cabins, root, cabinPath } from './data';
+import '@fontsource/dm-serif-display';
+import './cumbre.css';
+
+interface Props {
+  title?: string;
+}
+const { title } = Astro.props;
+const links = [
+  { href: root + '#cabanas', text: 'Las cabañas' },
+  { href: root + '#refugio', text: 'El refugio' },
+  { href: root + 'experiencias/', text: 'Experiencias' },
+];
+---
+
+<DemoLayout slug="cumbre" title={title}>
+  <header>
+    <a class="logo" href={root} aria-label="Cumbre, inicio">
+      <svg
+        viewBox="0 0 62 44"
+        width="54"
+        stroke="currentColor"
+        fill="none"
+        stroke-width="2"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M2 36 25 4l20 28M13 36l12-17 13 19m-7-25 8-7 21 30m-24-15 4-4 13 19M1 42q12-7 29-2t30-1" />
+      </svg>
+      Cumbre
+    </a>
+    <button class="menu" aria-expanded="false" aria-controls="navigation" aria-label="Menú">
+      <span></span>
+      <span></span>
+    </button>
+    <nav id="navigation" aria-label="Principal">
+      {links.map((link) => (
+        <a href={link.href} aria-current={Astro.url.pathname === link.href ? 'page' : undefined}>
+          {link.text}
+        </a>
+      ))}
+    </nav>
+    <a href="#reserva" class="outline">
+      Reservar
+    </a>
+  </header>
+  <main>
+    <slot />
+  </main>
+  <footer>
+    <svg class="alpine" viewBox="0 0 1200 176" aria-hidden="true">
+      <circle class="sun" cx="768" cy="79" r="61" fill="#efb579" />
+      <path
+        class="summits"
+        fill="#8aa595"
+        d="M0 72 68 59 88 67 124 47 178 71 221 64 273 99 354 54 390 66 459 19 498 66 515 59 544 82 628 60 679 88 733 98 819 81 895 64 972 16 993 41 1012 32 1073 65 1200 38V177H0Z"
+      />
+      <path
+        fill="#456d5d"
+        d="M0 90 96 78 186 109 354 75 497 124 612 91 706 124 840 98 1020 67 1200 95V177H0Z"
+      />
+      <path fill="#183b30" d="M0 89Q201 94 405 134T802 139L1042 99 1200 103V178H0Z" />
+      <defs>
+        <path id="pine" d="M-11 5 -5 -7 -9 -6 -4 -17 -7 -16 0 -40 7 -16 4 -17 9 -6 5 -7 11 5Z" />
+      </defs>
+      <g fill="#183b30">
+        {Array.from({ length: 190 }, (_, i) => {
+          const x = i * 6.4;
+          const y =
+            x < 405
+              ? 91 + 43 * (x / 405) ** 2
+              : x < 802
+                ? 139 + 8 * Math.sin((x - 405) / 130)
+                : Math.max(102, 139 - (x - 802) / 6.5);
+          const h = 8 + 25 * Math.pow(Math.sin(i * 17.72), 4);
+          return (
+            <use
+              href="#pine"
+              transform={`translate(${Math.round(x)} ${Math.round(y)}) scale(${(h / 40).toFixed(2)})`}
+            />
+          );
+        })}
+      </g>
+    </svg>
+    <div class="foot-grid">
+      <div>
+        <a class="wordmark" href={root}>
+          Cumbre
+        </a>
+        <p>Bariloche, Patagonia argentina</p>
+      </div>
+      <nav aria-label="Cabañas">
+        {cabins.map((c) => (
+          <a href={cabinPath(c)}>Cabaña {c.name}</a>
+        ))}
+      </nav>
+      <nav aria-label="Estadía">
+        <a href={root + 'experiencias/'}>Experiencias</a>
+        <a href="#reserva">Reservar</a>
+        <a href="#inicio">Volver arriba ↑</a>
+      </nav>
+      <p>
+        Entrada de 15 a 21 h<br />
+        Salida hasta las 11 h
+      </p>
+    </div>
+    <div class="credits">
+      <a href="/proyectos/cumbre/">← Volver al proyecto Cumbre</a>
+      <small>Demo de Nahuel Silva. El alojamiento es ficticio y las reservas son simuladas.</small>
+    </div>
+  </footer>
+  <script>
+    import './main';
+  </script>
+</DemoLayout>

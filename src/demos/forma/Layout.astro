@@ -1,0 +1,95 @@
+---
+import DemoLayout from '../../layouts/DemoLayout.astro';
+import Mark from './Mark.astro';
+import Arrow from './Arrow.astro';
+import { base, works, path } from './works';
+import './forma.css';
+interface Props {
+  title?: string;
+  dark?: boolean;
+}
+---
+
+<DemoLayout slug="forma" title={Astro.props.title}>
+  <header class:list={{ 'on-photo': Astro.props.dark }}>
+    <a href={base} aria-label="Forma, inicio" class="signature">
+      <Mark />
+      Forma
+    </a>
+    <nav aria-label="Principal">
+      <a href={base + '#obras'}>Obras</a>
+      <a href={base + 'estudio/'}>Estudio</a>
+    </nav>
+    <a href={base + 'estudio/#consulta'} class="inquire">
+      Contacto <Arrow />
+    </a>
+  </header>
+  <main>
+    <slot />
+  </main>
+  <footer>
+    <div class="foot-links">
+      <a href={base + 'estudio/#consulta'}>
+        Proyectemos juntos <Arrow />
+      </a>
+      <nav aria-label="Archivo">
+        {works.map((w) => (
+          <a href={path(w)}>{w.name}</a>
+        ))}
+      </nav>
+      <nav aria-label="Estudio">
+        <a href={base}>Inicio</a>
+        <a href={base + 'estudio/'}>Estudio</a>
+        <a href="/proyectos/forma/">Volver al portfolio</a>
+      </nav>
+    </div>
+    <a href={base} class="signature" aria-label="Forma, inicio">
+      <Mark />
+      Forma
+    </a>
+    <div class="credits">
+      <span>Montevideo, Uruguay</span>
+      <span>Estudio ficticio de arquitectura · Demo</span>
+    </div>
+  </footer>
+  <script>
+    import { gsap } from 'gsap';
+    import { ScrollTrigger } from 'gsap/ScrollTrigger';
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.from('header > *', {
+        clearProps: 'transform,opacity',
+        y: -25,
+        opacity: 0,
+        duration: 0.85,
+        stagger: 0.09,
+        ease: 'expo.out',
+      });
+      const footer = document.querySelector('footer')!;
+      gsap.from('footer .signature', {
+        scale: 1.17,
+        yPercent: 54,
+        scrollTrigger: { trigger: footer, start: 'top bottom', end: 'bottom bottom', scrub: 0.6 },
+        ease: 'none',
+      });
+      gsap.from('footer svg path', {
+        xPercent: -100,
+        opacity: 0,
+        duration: 0.9,
+        stagger: 0.11,
+        ease: 'expo.out',
+        scrollTrigger: { trigger: footer, start: 'top 80%' },
+      });
+      for (const el of document.querySelectorAll('.expose')) {
+        gsap.from(el, {
+          clipPath: 'inset(20% 14% 20% 14%)',
+          scrollTrigger: { trigger: el, start: 'top bottom', end: 'top 14%', scrub: 0.48 },
+        });
+        gsap.from(el.querySelector('img'), {
+          scale: 1.32,
+          scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom center', scrub: 0.5 },
+        });
+      }
+    });
+  </script>
+</DemoLayout>

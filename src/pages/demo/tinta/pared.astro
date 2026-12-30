@@ -1,0 +1,49 @@
+---
+import Layout from '../../../demos/tinta/Layout.astro';
+import Room from '../../../demos/tinta/Room.astro';
+import { prints, sizes, photo, money } from '../../../demos/tinta/data';
+---
+
+<Layout title="Armá tu pared" tone="sun">
+  <section id="pared">
+    <div class="wall-preview">
+      <Room />
+      <div class="wall-toolbar">
+        <button id="shuffle">Mezclar ↝</button>
+        <button id="undo" disabled>
+          Deshacer ↶
+        </button>
+      </div>
+    </div>
+    <div class="builder">
+      <h1>Armá tu pared</h1>
+      <p>Tocá un cuadro y elegí otra ilustración. Cada lámina mide 40 × 60 cm.</p>
+      <strong aria-live="polite" class="slot-title"></strong>
+      <div class="swatches">
+        {prints.map((p, i) => (
+          <button aria-label={'Probar ' + p.name} aria-pressed={i === 0 ? 'true' : 'false'}>
+            <img src={photo(p)} alt="" />
+          </button>
+        ))}
+      </div>
+      <div class="frame-color">
+        <strong>Marco</strong>
+        {['Negro', 'Roble', 'Blanco'].map((color, i) => (
+          <button
+            aria-pressed={i === 0 ? 'true' : 'false'}
+            data-color={['#1a1916', '#ad7950', '#fffef9'][i]}
+          >
+            {color}
+          </button>
+        ))}
+      </div>
+      <button class="action" id="bundle">
+        Sumar las tres · {money(sizes[2].price * 3)}
+      </button>
+      <small>Los marcos son de muestra. Las láminas se envían sin marco.</small>
+    </div>
+  </section>
+  <script>
+    import '../../../demos/tinta/wall';
+  </script>
+</Layout>

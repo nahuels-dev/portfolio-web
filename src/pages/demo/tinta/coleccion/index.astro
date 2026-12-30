@@ -1,0 +1,47 @@
+---
+import Layout from '../../../../demos/tinta/Layout.astro';
+import { prints, sizes, photo, detail, money } from '../../../../demos/tinta/data';
+const categories = ['Todas', ...new Set(prints.map((p) => p.category))];
+---
+
+<Layout title="Colección">
+  <section id="tienda">
+    <div class="catalog">
+      <h1>
+        Láminas
+        <sup id="matches" aria-live="polite">
+          ({prints.length})
+        </sup>
+      </h1>
+      <div class="filters" role="group" aria-label="Filtrar por tema">
+        {categories.map((category, i) => (
+          <button aria-pressed={i === 0 ? 'true' : 'false'}>{category}</button>
+        ))}
+      </div>
+    </div>
+    <div class="prints">
+      {prints.map((p) => (
+        <a class="print" href={detail(p)}>
+          <div class="paper" style={`background:${p.paper}`}>
+            <img
+              src={photo(p)}
+              alt={p.alt}
+              width="800"
+              height="1200"
+              style={`view-transition-name:art-${p.id}`}
+            />
+          </div>
+          <div class="caption">
+            <strong>{p.name}</strong>Desde {money(sizes[0].price)}{' '}
+            <span class="add" aria-hidden="true">
+              ↗
+            </span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+  <script>
+    import '../../../../demos/tinta/collection';
+  </script>
+</Layout>

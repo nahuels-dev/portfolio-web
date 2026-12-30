@@ -1,0 +1,83 @@
+---
+import Layout from '../../../demos/pulse/Layout.astro';
+import Record from '../../../demos/pulse/Record.astro';
+import Save from '../../../demos/pulse/Save.astro';
+import { base, days, shows, stages, time } from '../../../demos/pulse/program';
+---
+
+<Layout title="Horarios">
+  <section class="planner">
+    <h1>Horarios</h1>
+    <div class="schedule-tools">
+      <div class="day-pick" role="group" aria-label="Elegí una fecha">
+        {days.map((day, i) => (
+          <button data-day={day.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+            {day.title}
+          </button>
+        ))}
+      </div>
+      <p>
+        Marcá tus favoritos para guardarlos en <a href={base + 'agenda/'}>mi agenda</a>.
+      </p>
+    </div>
+    {days.map((day, i) => (
+      <section class="timetable" data-schedule={day.id} aria-label={day.title} hidden={i !== 0}>
+        {stages.map((stage, idx) => (
+          <h2 style={`grid-column:${idx + 2}`}>{stage}</h2>
+        ))}
+        {Array.from({ length: 7 }, (_, i) => (
+          <span class="hour" aria-hidden="true" style={`grid-row:${2 + i * 2}`}>
+            {time((18 + i) * 60)}
+          </span>
+        ))}
+        {shows
+          .filter((show) => show.day === day)
+          .map((show) => (
+            <article
+              class="slot"
+              style={`--paper:${show.paper};grid-column:${stages.indexOf(show.stage) + 2};grid-row:${2 + (show.start - 1080) / 30} / span 3`}
+            >
+              <a href={show.href}>
+                <Record show={show} />
+                <div>
+                  <span>{show.period}</span>
+                  <h3>{show.name}</h3>
+                  <p>{show.style}</p>
+                </div>
+              </a>
+              <Save show={show} />
+            </article>
+          ))}
+      </section>
+    ))}
+    <p class="tz">Febrero de 2027, hora de Montevideo (UTC−3)</p>
+    <a class="pill" href={base + 'agenda/'}>
+      Ver mi agenda
+    </a>
+  </section>
+</Layout>
+<script>
+  const controls = document.querySelectorAll<HTMLButtonElement>('[data-day]');
+  const schedules = document.querySelectorAll<HTMLElement>('[data-schedule]');
+  function selectDay(id: string) {
+    for (const control of controls)
+      control.setAttribute('aria-pressed', String(control.dataset.day === id));
+    for (const schedule of schedules) schedule.hidden = schedule.dataset.schedule !== id;
+  }
+  function fromURL() {
+    const id = new URL(location.href).searchParams.get('dia');
+    selectDay(
+      Array.from(controls).find((b) => b.dataset.day === id)?.dataset.day ??
+        controls[0].dataset.day!,
+    );
+  }
+  for (const button of controls)
+    button.onclick = () => {
+      const id = button.dataset.day!;
+      if (button.getAttribute('aria-pressed') === 'true') return;
+      history.pushState(null, '', '?dia=' + id);
+      selectDay(id);
+    };
+  fromURL();
+  window.addEventListener('popstate', fromURL);
+</script>

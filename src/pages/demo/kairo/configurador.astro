@@ -1,0 +1,198 @@
+---
+import Shell from '../../../demos/kairo/Shell.astro';
+import { colors, pairPrice, money, pages, sizes } from '../../../demos/kairo/catalog';
+import '../../../demos/kairo/shop.css';
+---
+
+<Shell page="shop" description="Elegí el color y talle de tus Rastro 01 de Kairo Running.">
+  <div class="builder">
+    <button class="photo" aria-label="Ampliar foto de Rastro 01" aria-pressed="false">
+      <span class="swatch-name" aria-hidden="true">
+        {colors[0].name}
+      </span>
+      <span class="image-stack">
+        {colors.map((color, i) => (
+          <img
+            class:list={{ front: i === 0 }}
+            src={color.src}
+            alt={'Rastro 01 · ' + color.name}
+            aria-hidden={i !== 0}
+          />
+        ))}
+      </span>
+      <span class="zoom-label">Ampliar +</span>
+    </button>
+    <form class="custom">
+      <h1>Rastro 01</h1>
+      <div class="toprow">
+        <p>Unisex · Asfalto</p>
+        <strong>{money(pairPrice)} UYU</strong>
+      </div>
+      <fieldset class="swatches">
+        <legend>
+          Color · <span>{colors[0].name}</span>
+        </legend>
+        <div>
+          {colors.map((color, i) => (
+            <label>
+              <input
+                type="radio"
+                value={i}
+                name="color"
+                checked={i === 0}
+                aria-label={color.name}
+              />
+              <img src={color.src} alt="" />
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <fieldset class="sizes">
+        <legend>Talle europeo</legend>
+        <div>
+          {sizes.map((size) => (
+            <label>
+              <input type="radio" name="size" value={size} aria-label={'Talle ' + size} required />
+              <span>{size}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <label class="unit">
+        <input type="checkbox" /> Ver medidas en cm
+      </label>
+      <button class="action">Sumar a la bolsa</button>
+      <a href={pages.home.path + '#detalles'}>Cómo está hecha</a>
+    </form>
+  </div>
+  <script>
+    import { gsap } from 'gsap';
+    import { add } from '../../../demos/kairo/bag';
+    import { colors, sizes } from '../../../demos/kairo/catalog';
+    const form = document.querySelector<HTMLFormElement>('.custom')!;
+    const photo = document.querySelector<HTMLButtonElement>('.photo')!;
+    const swatch = photo.querySelector<HTMLElement>('.swatch-name')!;
+    const key = form.querySelector('.swatches legend span')!;
+    const images = photo.querySelectorAll<HTMLImageElement>('img');
+    const zoom = photo.querySelector<HTMLElement>('.image-stack')!;
+    const unit = form.querySelector<HTMLInputElement>('.unit input')!;
+    const sizesUI = form.querySelectorAll('.sizes span');
+    const animate = matchMedia('(prefers-reduced-motion:no-preference)');
+    let active = 0;
+    function change(index: number) {
+      if (index === active) return;
+      const color = colors[index];
+      swatch.textContent = key.textContent = color.name;
+      photo.style.setProperty('--accent', color.hex);
+      const old = images[active];
+      active = index;
+      const front = images[index];
+      images.forEach((img, i) => {
+        img.classList.toggle('front', i === index);
+        img.setAttribute('aria-hidden', String(i !== index));
+      });
+      if (animate.matches) {
+        gsap.killTweensOf(images);
+        gsap.set(images, { clearProps: 'opacity,clipPath' });
+        gsap.fromTo(
+          front,
+          { clipPath: 'polygon(0 0,0 0,-25% 100%,0 100%)' },
+          {
+            clipPath: 'polygon(0 0,125% 0,100% 100%,0 100%)',
+            duration: 0.65,
+            ease: 'power3.inOut',
+            clearProps: 'clipPath',
+          },
+        );
+        gsap.fromTo(old, { opacity: 1 }, { opacity: 0, duration: 0.1, delay: 0.56 });
+        gsap.fromTo(
+          swatch,
+          { opacity: 0, xPercent: -34 },
+          { opacity: 1, xPercent: 0, duration: 0.65, ease: 'power3.out', overwrite: true },
+        );
+      }
+    }
+    function sync() {
+      change(Number(new FormData(form).get('color')));
+      form.querySelector('.sizes legend')!.textContent = unit.checked
+        ? 'Largo del pie en cm'
+        : 'Talle europeo';
+      sizesUI.forEach((label, i) => {
+        label.textContent = unit.checked
+          ? (22.5 + i * 0.65).toLocaleString('es-UY', { maximumFractionDigits: 1 })
+          : String(sizes[i]);
+        label
+          .parentElement!.querySelector('input')!
+          .setAttribute(
+            'aria-label',
+            unit.checked ? label.textContent + ' cm, talle ' + sizes[i] : 'Talle ' + sizes[i],
+          );
+      });
+    }
+    form.onchange = sync;
+    window.addEventListener('pageshow', sync);
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      const values = new FormData(form);
+      add(Number(values.get('color')), Number(values.get('size')));
+    };
+    function toggleZoom(open: boolean) {
+      photo.setAttribute('aria-pressed', String(open));
+      photo.setAttribute('aria-label', (open ? 'Reducir' : 'Ampliar') + ' foto de Rastro 01');
+      photo.querySelector('.zoom-label')!.textContent = open ? 'Reducir −' : 'Ampliar +';
+      gsap.to(zoom, {
+        xPercent: 0,
+        x: 0,
+        y: 0,
+        scale: open ? 1.85 : 1,
+        rotation: open ? 0 : -12,
+        duration: animate.matches ? 0.6 : 0,
+        ease: 'power3.out',
+        overwrite: true,
+      });
+    }
+    let panning = false;
+    let startX = 0;
+    photo.onpointerdown = (event) => {
+      panning = false;
+      startX = event.clientX;
+    };
+    photo.onclick = (e) => {
+      if (e.detail && panning) return;
+      toggleZoom(photo.getAttribute('aria-pressed') !== 'true');
+    };
+    photo.onkeydown = (e) => {
+      if (e.key === 'Escape') toggleZoom(false);
+      if (photo.getAttribute('aria-pressed') !== 'true') return;
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        gsap.to(zoom, {
+          x: photo.clientWidth * (e.key === 'ArrowLeft' ? 0.35 : -0.35),
+          duration: animate.matches ? 0.4 : 0,
+          overwrite: 'auto',
+        });
+      }
+    };
+    photo.onpointermove = (e) => {
+      if (photo.getAttribute('aria-pressed') !== 'true') return;
+      if (e.pointerType === 'touch') {
+        if (Math.abs(e.clientX - startX) < 8) return;
+        panning = true;
+      }
+      const box = photo.getBoundingClientRect();
+      const x = (box.width / 2 + box.left - e.clientX) * 0.8;
+      const y = (box.height / 2 + box.top - e.clientY) * 0.35;
+      gsap.to(zoom, {
+        x,
+        y,
+        ease: 'power2.out',
+        duration: animate.matches ? 0.4 : 0,
+        overwrite: 'auto',
+      });
+    };
+    if (animate.matches) {
+      gsap.from(swatch, { xPercent: -60, duration: 0.95, ease: 'power4.out' });
+      gsap.from(zoom, { xPercent: -105, rotation: -32, duration: 1, ease: 'power4.out' });
+    }
+  </script>
+</Shell>

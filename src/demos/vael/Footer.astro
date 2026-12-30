@@ -1,0 +1,51 @@
+---
+import { messages } from './messages.mjs';
+import Logo from './Logo.astro';
+import { cars } from './cars.mjs';
+import { modelUrl, projectUrl } from './paths.mjs';
+import { rise } from './motion';
+
+const { navigation, project } = messages;
+---
+
+<footer>
+  <div class="footer-main" {...rise({ target: ':scope > *' })}>
+    <a href="#home">
+      <Logo />
+    </a>
+    <div>
+      <h3>{navigation.models}</h3>
+      {cars.map((car) => (
+        <a href={modelUrl(car)}>{car.name}</a>
+      ))}
+    </div>
+    <div>
+      <h3>VAEL Uruguay</h3>
+      <a href="#about">{navigation.about}</a>
+      <a href="#showroom">VAEL Studio</a>
+      <a href="#compare">{navigation.compareModels}</a>
+      <a href="#service">{navigation.service}</a>
+    </div>
+    <div>
+      <h3>{navigation.contact}</h3>
+      <button class="drive">{navigation.testDrive}</button>
+      <button data-visit="purchase">{navigation.inquire}</button>
+      <button data-visit="tradeIn">{navigation.tradeIn}</button>
+      <button data-visit="workshop">{navigation.bookService}</button>
+    </div>
+  </div>
+  <div class="footer-end" {...rise({ target: ':scope > *', y: 16 })}>
+    <div>
+      <span>
+        <a href={projectUrl}>{project.back}</a> · {project.disclaimer}
+      </span>
+      <p>{navigation.disclaimer}</p>
+    </div>
+    <a href="#home" class="link">
+      {navigation.backToTop}{' '}
+      <svg class="up">
+        <use href="#arrow" />
+      </svg>
+    </a>
+  </div>
+</footer>

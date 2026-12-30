@@ -1,0 +1,88 @@
+{
+  "id": "05",
+  "name": "Cumbre",
+  "slug": "cumbre",
+  "demo": true,
+  "category": {
+    "es": "Alojamiento turístico",
+    "en": "Travel and hospitality"
+  },
+  "description": {
+    "es": "Demo de cabañas en Bariloche con búsqueda por fecha y capacidad.",
+    "en": "A cabin booking demo for Bariloche with date and guest filters."
+  },
+  "tech": [
+    "Astro",
+    "TypeScript",
+    "GSAP"
+  ],
+  "image": "/media/project-cumbre.webp",
+  "label": "/demo/cumbre/",
+  "role": {
+    "es": "Diseño y desarrollo frontend",
+    "en": "Design and frontend development"
+  },
+  "copy": {
+    "es": {
+      "intro": "Tres cabañas en la Patagonia y una búsqueda para elegir dónde quedarse.",
+      "overview": "Cumbre es un complejo ficticio de Bariloche. El sitio presenta los alojamientos desde la perspectiva de quien organiza una escapada en pareja o en grupo.",
+      "challenge": "Mostrar el paisaje y, al mismo tiempo, darle al visitante una respuesta concreta sobre el costo de toda la estadía.",
+      "solution": "El buscador calcula el precio de cada alojamiento para el grupo. Las fechas y las actividades elegidas se conservan al pasar de una página a otra en la misma pestaña.",
+      "features": [
+        {
+          "title": "Plano del predio",
+          "text": "Cada cabaña tiene una página con su distribución, equipamiento y un plano interactivo que traza el camino desde recepción."
+        },
+        {
+          "title": "Una estadía a medida",
+          "text": "El recorrido animado permite explorar el refugio y sumar una caminata o una salida en kayak. El total incluye las actividades de todo el grupo."
+        },
+        {
+          "title": "Precio por estadía",
+          "text": "Cada resultado muestra la tarifa por noche y el importe total en dólares."
+        },
+        {
+          "title": "Reserva simulada",
+          "text": "Antes de confirmar se pueden revisar fechas, huéspedes e importe. La demo no procesa pagos."
+        }
+      ]
+    },
+    "en": {
+      "intro": "Three cabins in Patagonia and a search tool for choosing where to stay.",
+      "overview": "Cumbre is a fictional lodge in Bariloche. The site presents each cabin from the perspective of a couple or group planning a trip.",
+      "challenge": "Show the landscape while giving visitors a clear answer about the cost of their entire stay.",
+      "solution": "The search tool calculates each cabin’s price for the group. Dates and selected activities carry over between pages in the same tab.",
+      "features": [
+        {
+          "title": "Lodge map",
+          "text": "Each cabin has a page with sleeping arrangements, amenities and an interactive map that traces the route from reception."
+        },
+        {
+          "title": "A custom stay",
+          "text": "Explore the cabin and add a hike or kayak trip. The total includes activities for the whole group."
+        },
+        {
+          "title": "Trip pricing",
+          "text": "Each result shows the nightly rate and the full price in US dollars."
+        },
+        {
+          "title": "Booking simulation",
+          "text": "Visitors review dates, guests and cost before confirming. The demo processes no payments."
+        }
+      ]
+    }
+  },
+  "gallery": [
+    {
+      "src": "/media/project-cumbre-detail.webp",
+      "alt": {
+        "es": "Interior de la cabaña Lago con un punto de información",
+        "en": "Lago cabin with an interactive point of interest"
+      },
+      "caption": {
+        "es": "Detalles del refugio",
+        "en": "Inside the cabin"
+      }
+    }
+  ]
+}

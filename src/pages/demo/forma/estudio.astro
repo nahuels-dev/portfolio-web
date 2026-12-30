@@ -1,0 +1,292 @@
+---
+import DemoSelect from '../../../components/demos/DemoSelect.astro';
+import Layout from '../../../demos/forma/Layout.astro';
+import { works, image, path } from '../../../demos/forma/works';
+import Arrow from '../../../demos/forma/Arrow.astro';
+---
+
+<Layout title="Estudio">
+  <section class="studio">
+    <div>
+      <h1>El estudio</h1>
+      <p>
+        Proyectamos a escala de maqueta. Un corte en la madera basta para saber a qué hora entra el
+        sol o qué se ve desde una silla.
+      </p>
+      <a href="#consulta">
+        Iniciar una consulta <Arrow />
+      </a>
+    </div>
+    <div class="model">
+      <img alt="Arquitecta ajustando los árboles en una maqueta de madera" src={image('estudio')} />
+    </div>
+  </section>
+  <section class="research">
+    <h2>Materia y lugar</h2>
+    <div class="panels">
+      {works.map((w) => (
+        <a href={path(w)}>
+          <img src={image(w.id)} alt={w.outside} loading="lazy" />
+          <div>
+            <span>{w.material}</span>
+            <h3>{w.line}</h3>
+            <span>
+              {w.name}
+              <Arrow />
+            </span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+  <section id="consulta">
+    <div>
+      <h2>Tu proyecto</h2>
+      <p>
+        Prepará una primera idea para conversar con el estudio. Podés descargarla y volver a
+        editarla durante esta visita.
+      </p>
+      <small>Es una simulación. Los datos quedan en tu navegador.</small>
+    </div>
+    <form>
+      <DemoSelect
+        id="space"
+        label="Tipo de espacio"
+        brand="forma"
+        options={['Vivienda permanente', 'Casa de temporada', 'Espacio de trabajo'].map(
+          (label) => ({ value: label, label }),
+        )}
+      />
+      <label>
+        Superficie estimada <output for="size">120 m²</output>
+        <input type="range" id="size" name="size" min="35" max="500" step="5" value="120" />
+      </label>
+      <DemoSelect
+        id="land"
+        label="Ubicación"
+        brand="forma"
+        options={['Entorno urbano', 'Costa', 'Campo'].map((label) => ({ value: label, label }))}
+      />
+      <DemoSelect
+        id="reference"
+        label="Obra de referencia"
+        brand="forma"
+        options={works.map((w) => ({ value: w.name, label: w.name + ' · ' + w.material }))}
+      />
+      <label>
+        ¿Qué necesitás del espacio?
+        <textarea
+          name="note"
+          maxlength="1000"
+          rows="3"
+          placeholder="Un patio a la sombra para comer afuera…"
+        ></textarea>
+      </label>
+      <button type="submit">
+        Descargar mi resumen <Arrow />
+      </button>
+    </form>
+  </section>
+</Layout>
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    gsap.from('.model', { clipPath: 'inset(45% 50%)', duration: 1.45, ease: 'expo.out' });
+    gsap.from('.studio > div:first-child > *', {
+      opacity: 0,
+      y: 46,
+      duration: 1,
+      stagger: 0.14,
+      ease: 'power3.out',
+    });
+    for (const panel of document.querySelectorAll('.panels a')) {
+      gsap.from(panel.querySelector('img'), {
+        scale: 1.28,
+        ease: 'none',
+        scrollTrigger: { trigger: panel, start: 'top bottom', end: 'bottom top', scrub: true },
+      });
+      gsap.from(panel.querySelector('div'), {
+        opacity: 0,
+        x: -60,
+        duration: 1,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: panel, start: 'top 70%' },
+      });
+    }
+  });
+  const form = document.querySelector('form')!;
+  const size = document.querySelector<HTMLInputElement>('#size')!;
+  const key = 'forma-resumen';
+  const fields = form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(
+    'input,select,textarea',
+  );
+  const update = () => {
+    document.querySelector('output')!.value = size.value + ' m²';
+  };
+  try {
+    const saved = new URLSearchParams(sessionStorage.getItem(key) ?? '');
+    for (const field of fields) {
+      const value = saved.get(field.name);
+      if (value !== null) field.value = value;
+    }
+  } catch {}
+  update();
+  form.oninput = () => {
+    update();
+    try {
+      const params = new URLSearchParams();
+      for (const field of fields) params.set(field.name, field.value);
+      sessionStorage.setItem(key, params.toString());
+    } catch {}
+  };
+  form.onsubmit = (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const lines = [
+      'Forma · Primera consulta',
+      '',
+      data.get('space'),
+      data.get('size') + ' m²',
+      data.get('land'),
+      'Obra de referencia — ' + data.get('reference'),
+      '',
+      data.get('note'),
+      '',
+      'Demo de arquitectura · No se envió ninguna consulta.',
+    ];
+    const download = document.createElement('a');
+    download.href = URL.createObjectURL(
+      new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' }),
+    );
+    download.download = 'forma-proyecto.txt';
+    download.click();
+    setTimeout(() => URL.revokeObjectURL(download.href), 1500);
+  };
+</script>
+<style>
+  .studio,
+  #consulta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 6vw;
+    padding: 4vw var(--gutter) 9vw;
+  }
+  .model img {
+    width: 100%;
+  }
+  .studio p,
+  #consulta p {
+    font-size: clamp(24px, 2.5vw, 56px);
+    letter-spacing: -0.044em;
+    line-height: 1.18;
+    margin: 1em 0 1.6em;
+  }
+  .studio a,
+  form > button,
+  .panels span {
+    display: flex;
+    gap: 1em;
+    width: fit-content;
+    align-items: center;
+  }
+  .studio a,
+  .panels span:last-child {
+    padding: 0.4em 0;
+    border-bottom: 1px solid;
+  }
+  .studio a :global(svg) {
+    transform: rotate(135deg);
+  }
+  .research h2 {
+    padding: 2vw var(--gutter) 5vw;
+  }
+  .panels a {
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: end;
+    color: white;
+    background: black;
+    isolation: isolate;
+    min-height: 80svh;
+    padding: 7vw var(--gutter);
+    overflow: hidden;
+  }
+  .panels img,
+  .panels a:after {
+    position: absolute;
+    inset: 0;
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+  }
+  .panels a:after {
+    content: '';
+    background: linear-gradient(transparent 20%, #081009bb);
+    z-index: -1;
+  }
+  .panels h3 {
+    font-size: clamp(54px, 6vw, 140px);
+    max-width: 14ch;
+    line-height: 1.02;
+    margin: 0.35em 0 0.6em;
+  }
+  #consulta {
+    padding-block: 9vw;
+    align-items: start;
+    background: #dce0d3;
+  }
+  #consulta > div {
+    position: sticky;
+    top: 4vw;
+  }
+  label {
+    display: block;
+    margin-bottom: 1.55em;
+  }
+  input,
+  textarea {
+    font: inherit;
+    color: inherit;
+    display: block;
+    width: 100%;
+    padding: 12px 0;
+    background: none;
+    border: none;
+    border-radius: 0;
+    border-bottom: 1px solid;
+    margin-top: 0.4em;
+    accent-color: var(--ink);
+  }
+  textarea {
+    resize: vertical;
+  }
+  output {
+    float: right;
+  }
+  form > button {
+    padding: 1em 1.4em;
+    border-radius: 50px;
+    background: var(--ink);
+    color: white;
+  }
+  @media (max-width: 760px) {
+    .studio,
+    #consulta {
+      grid-template-columns: 1fr;
+      padding-block: 12vw;
+      gap: 10vw;
+    }
+    #consulta > div {
+      position: static;
+    }
+    .panels a {
+      min-height: 70svh;
+      padding-bottom: 12vw;
+    }
+  }
+</style>

@@ -1,0 +1,111 @@
+{
+  "id": "04",
+  "slug": "vael",
+  "name": "VAEL",
+  "demo": true,
+  "category": {
+    "es": "Showroom de autos eléctricos",
+    "en": "Electric car showroom"
+  },
+  "description": {
+    "es": "Cuatro eléctricos para explorar en 360°, comparar y probar en un showroom virtual.",
+    "en": "Explore four electric cars in 360°, compare models and book a simulated test drive in a virtual showroom."
+  },
+  "tech": [
+    "Astro",
+    "GSAP",
+    "Canvas",
+    "WebGL"
+  ],
+  "image": "/media/project-vael.webp",
+  "label": "/demo/vael/",
+  "role": {
+    "es": "Diseño y desarrollo frontend",
+    "en": "Design and frontend development"
+  },
+  "copy": {
+    "es": {
+      "intro": "Un showroom virtual para recorrer los cuatro eléctricos de VAEL desde afuera y desde el asiento del conductor.",
+      "overview": "VAEL es una marca ficticia. Cada auto tiene un paisaje propio, una ficha técnica y un recorrido interactivo.",
+      "challenge": "El visitante tiene que poder girar un auto, entrar en la cabina y consultar sus prestaciones desde una pantalla táctil o con el teclado. Cargar todas las vistas al entrar demoraría la primera imagen.",
+      "solution": "Cada modelo tiene una URL propia. Astro muestra su ficha y el visor carga las imágenes de la carrocería y la cabina a medida que el visitante se acerca a la sección.",
+      "features": [
+        {
+          "title": "Exterior e interior",
+          "text": "El visor combina una secuencia de giro y una panorámica interior con puntos interactivos para conocer los materiales, las plazas y el baúl."
+        },
+        {
+          "title": "Comparación entre modelos",
+          "text": "La tabla reúne doce características. Se pueden intercambiar los vehículos y dejar a la vista solo las diferencias."
+        },
+        {
+          "title": "Prueba de manejo",
+          "text": "La agenda simula una visita al salón de Montevideo. También se puede ensayar una consulta de posventa o una tasación."
+        },
+        {
+          "title": "Simulador de garantía",
+          "text": "Al variar el kilometraje anual, dos indicadores estiman por separado la duración de la cobertura del vehículo y de la batería."
+        }
+      ]
+    },
+    "en": {
+      "intro": "Explore four VAEL electric vehicles from the outside and from the driver’s seat.",
+      "overview": "VAEL is a fictional automotive brand. Each vehicle has its own landscape, specifications and interactive tour.",
+      "challenge": "Visitors need to rotate the car, enter the cabin and read specifications with a touch screen or keyboard. Loading every view on arrival would delay the opening image.",
+      "solution": "Each model has its own URL. Astro renders its specifications and the viewer loads exterior and cabin imagery as the visitor approaches the section.",
+      "features": [
+        {
+          "title": "Exterior and interior",
+          "text": "A rotation sequence and a panoramic cabin view include interactive points for exploring materials, seats and cargo space."
+        },
+        {
+          "title": "Model comparison",
+          "text": "Visitors can swap cars and hide matching rows across twelve specifications."
+        },
+        {
+          "title": "Test drive",
+          "text": "Simulate a visit to the Montevideo showroom, a service appointment or a trade-in consultation."
+        },
+        {
+          "title": "Warranty calculator",
+          "text": "Adjust the annual mileage to estimate how long the vehicle and battery warranties would each last."
+        }
+      ]
+    }
+  },
+  "gallery": [
+    {
+      "src": "/media/project-vael-exterior.webp",
+      "alt": {
+        "es": "Visor de la carrocería de VAEL",
+        "en": "VAEL bodywork viewer"
+      },
+      "caption": {
+        "es": "Recorrido exterior en 360°",
+        "en": "360° exterior tour"
+      }
+    },
+    {
+      "src": "/media/project-vael-interior.webp",
+      "alt": {
+        "es": "Tablero y asientos de VAEL",
+        "en": "VAEL dashboard and seats"
+      },
+      "caption": {
+        "es": "Panorámica del interior",
+        "en": "Cabin panorama"
+      }
+    },
+    {
+      "src": "/media/project-vael-estudio.webp",
+      "alt": {
+        "es": "Salón de VAEL en Montevideo",
+        "en": "VAEL showroom in Montevideo"
+      },
+      "caption": {
+        "es": "VAEL Studio",
+        "en": "VAEL Studio"
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "legacyAnchors": {
+    "#inicio": "#home",
+    "#nosotros": "#about",
+    "#visitanos": "#showroom",
+    "#comparar": "#compare",
+    "#detalles": "#details",
+    "#posventa": "#service",
+    "#diseno": "#design"
+  },
+  "legacyModelParameter": "modelo",
+  "servicePhoto": "vael-taller.webp",
+  "gallery": {
+    "cover": "cover.webp",
+    "hero": "hero.webp",
+    "model": "modelo.webp",
+    "design": "diseno.webp",
+    "exterior": "exterior.webp",
+    "interior": "interior.webp",
+    "studio": "estudio.webp",
+    "service": "posventa.webp"
+  },
+  "reviews": {
+    "comparison": "comparativa-360",
+    "rotation": "giros-360",
+    "reflections": "reflejos-360"
+  }
+}

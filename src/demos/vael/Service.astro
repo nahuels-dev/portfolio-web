@@ -1,0 +1,155 @@
+---
+import { messages } from './messages.mjs';
+import { asset } from './paths.mjs';
+import { rise } from './motion';
+import urls from './public-urls.json';
+
+const { service } = messages;
+const plans = [
+  { name: service.vehicle, years: 5, distance: 100000 },
+  { name: service.battery, years: 8, distance: 160000 },
+];
+---
+
+<section id="service" class="block" aria-labelledby="service-title" tabindex="-1">
+  <div class="service-photo" {...rise({ y: 40 })}>
+    <img
+      src={asset('assets/' + urls.servicePhoto)}
+      loading="lazy"
+      alt={service.technicianAlt}
+      width="1402"
+      height="1122"
+    />
+  </div>
+  <div
+    class="service-info"
+    {...rise({ target: ':scope > p, .coverage, .visits', y: 22, stagger: 0.11 })}
+  >
+    <h2 id="service-title">{service.title}</h2>
+    <p>{service.intro}</p>
+    <div class="coverage">
+      <h3>{service.coverage}</h3>
+      <label for="annual-distance">
+        {service.yearly}{' '}
+        <output for="annual-distance" id="distance-total">
+          15.000 km
+        </output>
+      </label>
+      <input type="range" id="annual-distance" min="5000" max="60000" step="1000" value="15000" />
+      <div aria-live="polite">
+        {plans.map((plan) => (
+          <div data-years={plan.years} data-limit={plan.distance} class="gauge">
+            <span>{plan.name}</span>
+            <strong>{plan.years} años</strong>
+            <div>
+              <i style={`transform:scaleX(${plan.years / 8})`}></i>
+            </div>
+          </div>
+        ))}
+      </div>
+      <small>{service.warrantyDetails}</small>
+    </div>
+    <div class="visits">
+      <button class="link" data-visit="workshop">
+        {service.visit}{' '}
+        <svg aria-hidden="true">
+          <use href="#diag" />
+        </svg>
+      </button>
+      <button class="link" data-visit="charging">
+        {service.installation}{' '}
+        <svg aria-hidden="true">
+          <use href="#diag" />
+        </svg>
+      </button>
+      <button class="link" data-visit="video">
+        {service.video}{' '}
+        <svg aria-hidden="true">
+          <use href="#diag" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</section>
+<style>
+  .coverage {
+    padding: clamp(20px, 2vw, 36px);
+    border-radius: 20px;
+    background: var(--fog);
+  }
+  .coverage h3 {
+    font-size: clamp(22px, 2.1vw, 36px);
+    font-weight: 530;
+    letter-spacing: -0.04em;
+  }
+  .coverage label,
+  .gauge {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: clamp(15px, 1.1vw, 19px);
+    margin-top: 18px;
+  }
+  .coverage output,
+  .gauge strong {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  input {
+    cursor: pointer;
+    accent-color: var(--ink);
+    width: 100%;
+    margin: 8px 0 0;
+  }
+  .gauge div {
+    flex: 1 0 100%;
+    background: var(--line);
+    border-radius: 4px;
+  }
+  .gauge i {
+    display: block;
+    background: #426e80;
+    height: 6px;
+    border-radius: 4px;
+    transform-origin: left;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .gauge i {
+      transition: transform 0.25s ease-out;
+    }
+  }
+  small {
+    display: block;
+    margin-top: 20px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  .visits {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    margin-top: 14px;
+  }
+  .service-info .visits .link {
+    margin-top: 0;
+    font-size: clamp(15px, 1.1vw, 19px);
+  }
+</style>
+<script>
+  const distance = document.querySelector<HTMLInputElement>('#annual-distance')!;
+  const format = new Intl.NumberFormat('es-UY', { maximumFractionDigits: 1 });
+  function estimate() {
+    const yearly = distance.valueAsNumber;
+    const label = format.format(yearly) + ' km';
+    document.querySelector('#distance-total')!.textContent = label;
+    distance.setAttribute('aria-valuetext', label);
+    for (const gauge of document.querySelectorAll<HTMLElement>('.gauge')) {
+      const years = Math.min(Number(gauge.dataset.years), Number(gauge.dataset.limit) / yearly);
+      gauge.querySelector('strong')!.textContent = format.format(years) + ' años';
+      gauge.querySelector('i')!.style.transform = 'scaleX(' + years / 8 + ')';
+    }
+  }
+  estimate();
+  distance.addEventListener('input', estimate);
+</script>

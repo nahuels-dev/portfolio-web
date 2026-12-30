@@ -1,0 +1,81 @@
+{
+  "id": "08",
+  "slug": "pulse",
+  "name": "Pulse",
+  "demo": true,
+  "category": {
+    "es": "Festival de música electrónica",
+    "en": "Electronic music festival"
+  },
+  "description": {
+    "es": "Un festival ficticio en Montevideo con arte generativo, horarios por escenario y agenda personal.",
+    "en": "A fictional Montevideo festival with generative artwork, stage timetables and a personal schedule."
+  },
+  "tech": [
+    "Astro",
+    "TypeScript",
+    "WebGL",
+    "GSAP"
+  ],
+  "image": "/media/project-pulse.webp",
+  "label": "/demo/pulse/",
+  "role": {
+    "es": "Diseño y desarrollo frontend",
+    "en": "Design and frontend development"
+  },
+  "copy": {
+    "es": {
+      "intro": "Un afiche que reacciona al movimiento del público y una grilla para armar el recorrido entre dos escenarios.",
+      "overview": "Pulse imagina dos noches de electrónica al borde del Río de la Plata. Cada uno de los doce artistas tiene una gráfica propia que lo acompaña desde la portada hasta la agenda.",
+      "challenge": "En dos escenarios puede haber música al mismo tiempo. Al elegir los shows, el público necesita ver las coincidencias y decidir dónde estar.",
+      "solution": "La grilla usa una escala horaria común. La agenda avisa si dos sets se superponen y permite quitar cualquiera de ellos antes de descargar el calendario.",
+      "features": [
+        {
+          "title": "Afiche en movimiento",
+          "text": "Tres esculturas generadas en tiempo real responden al puntero. Los controles permiten cambiar de forma y pausar el movimiento."
+        },
+        {
+          "title": "Doce artistas",
+          "text": "Cada ficha combina una ilustración geométrica con el origen del artista, la historia del show y el horario de su presentación."
+        },
+        {
+          "title": "Agenda personal",
+          "text": "La selección se guarda en el navegador y se puede descargar en formato iCalendar."
+        }
+      ]
+    },
+    "en": {
+      "intro": "A poster that responds to movement and a timetable to plan a route between two stages.",
+      "overview": "Pulse imagines two nights of electronic music along the Río de la Plata. Each of the twelve artists has a distinct graphic that follows them from the home page to the personal schedule.",
+      "challenge": "Two stages can host performances at the same time. Visitors need to spot clashes as they choose which acts to see.",
+      "solution": "Both stages share one timeline. The planner flags overlapping sets and lets visitors remove either one before downloading their calendar.",
+      "features": [
+        {
+          "title": "Moving poster",
+          "text": "Three sculptures rendered in real time respond to pointer movement. Visitors can switch shapes and pause the animation."
+        },
+        {
+          "title": "Twelve artists",
+          "text": "Each artist page pairs geometric artwork with a hometown, the story behind the set and a performance time."
+        },
+        {
+          "title": "Personal schedule",
+          "text": "The browser saves selected acts locally and lets visitors download an iCalendar file."
+        }
+      ]
+    }
+  },
+  "gallery": [
+    {
+      "src": "/media/project-pulse-detail.webp",
+      "alt": {
+        "es": "Seis discos de colores con motivos geométricos superpuestos sobre un fondo amarillo",
+        "en": "Six overlapping colorful discs with geometric motifs on a yellow background"
+      },
+      "caption": {
+        "es": "Identidades gráficas de los artistas del viernes",
+        "en": "Visual identities for Friday’s lineup"
+      }
+    }
+  ]
+}

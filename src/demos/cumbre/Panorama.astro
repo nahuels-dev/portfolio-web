@@ -1,0 +1,25 @@
+<section id="refugio" aria-label="Interior de la cabaña Lago">
+  <div class="panorama">
+    <img
+      loading="lazy"
+      src="/demos/cumbre/sala.webp"
+      alt="Interior de madera, sillón y hogar frente al lago"
+    />
+    <h2>Dentro de Lago</h2>
+    {[
+      [22, 63, 'El living', 'Mantas de lana y una biblioteca con guías de los senderos cercanos.'],
+      [55, 40, 'El ventanal', 'Doble vidrio de piso a techo frente a la cordillera.'],
+      [83, 59, 'El hogar', 'Estufa a leña y una cesta de troncos lista para la primera noche.'],
+    ].map(([left, top, label, copy]) => (
+      <div class="pin" style={`left:${left}%;top:${top}%`}>
+        <button aria-label={String(label)} aria-expanded="false">
+          +
+        </button>
+        <div hidden>
+          <strong>{label}</strong>
+          <p>{copy}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

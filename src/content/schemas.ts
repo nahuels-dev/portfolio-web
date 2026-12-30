@@ -25,6 +25,7 @@ export const projectSchema = z.object({
   description: localized(text),
   tech: z.array(text).min(1),
   image: mediaAsset,
+  demo: z.boolean().optional(),
   href: optionalUrl,
   repository: optionalUrl,
   label: text,

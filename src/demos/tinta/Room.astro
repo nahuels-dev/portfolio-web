@@ -1,0 +1,30 @@
+---
+import { prints, photo } from './data';
+interface Props {
+  preview?: boolean;
+}
+const { preview = false } = Astro.props;
+---
+
+<div class="room">
+  <img
+    src="/demos/tinta/pared.webp"
+    alt="Living con un sofá ocre"
+    width="1448"
+    height="1086"
+    loading={preview ? 'lazy' : 'eager'}
+  />
+  <div class="frames">
+    {['izquierdo', 'central', 'derecho'].map((place, i) =>
+      preview ? (
+        <span>
+          <img src={photo(prints[i])} alt={prints[i].name} />
+        </span>
+      ) : (
+        <button aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`Cuadro ${place}`}>
+          <img src={photo(prints[i])} alt={prints[i].name} />
+        </button>
+      ),
+    )}
+  </div>
+</div>

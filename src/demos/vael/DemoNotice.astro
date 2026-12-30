@@ -1,0 +1,28 @@
+---
+import { messages } from './messages.mjs';
+const { demoNotice, booking } = messages;
+---
+
+<dialog
+  id="demo-notice"
+  data-lenis-prevent
+  aria-labelledby="demo-title"
+  aria-describedby="demo-description"
+>
+  <button class="circle close" aria-label={booking.close}>
+    <svg aria-hidden="true">
+      <use href="#close" />
+    </svg>
+  </button>
+  <span>{demoNotice.studio}</span>
+  <h2 id="demo-title" tabindex="-1" autofocus>
+    {demoNotice.title}
+  </h2>
+  <p id="demo-description">{demoNotice.description}</p>
+  <button class="pill dark close">
+    {demoNotice.enter}{' '}
+    <svg aria-hidden="true">
+      <use href="#arrow" />
+    </svg>
+  </button>
+</dialog>

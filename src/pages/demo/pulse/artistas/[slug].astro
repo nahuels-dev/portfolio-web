@@ -1,0 +1,39 @@
+---
+import Layout from '../../../../demos/pulse/Layout.astro';
+import Record from '../../../../demos/pulse/Record.astro';
+import Save from '../../../../demos/pulse/Save.astro';
+import { base, shows } from '../../../../demos/pulse/program';
+export function getStaticPaths() {
+  return shows.map((show, index) => ({
+    params: { slug: show.id },
+    props: { show, next: shows[(index + 1) % shows.length] },
+  }));
+}
+const { show, next } = Astro.props;
+---
+
+<Layout title={show.name}>
+  <article class="solo" style={`--paper:${show.paper}`}>
+    <Record show={show} />
+    <div class="liner">
+      <a href={base + '#artistas'}>← Artistas</a>
+      <h1>{show.name}</h1>
+      <p class="origin">
+        {show.style} · {show.origin}
+      </p>
+      <p>{show.story}</p>
+      <a class="set" href={base + 'horarios/?dia=' + show.day.id}>
+        <strong>{show.day.title} de febrero</strong>
+        <span>
+          {show.period} · Escenario {show.stage}
+        </span>
+      </a>
+      <Save show={show} full />
+    </div>
+  </article>
+  <a class="next" href={next.href}>
+    <span>Próximo artista</span>
+    <strong>{next.name} ↗</strong>
+    <Record show={next} />
+  </a>
+</Layout>

@@ -1,0 +1,72 @@
+---
+import { asset, modelUrl } from './paths.mjs';
+import { specRows } from './specifications.mjs';
+import { cars } from './cars.mjs';
+import { messages, format } from './messages.mjs';
+import { rise } from './motion';
+import Viewer from './Viewer.astro';
+
+interface Props {
+  car: (typeof cars)[number];
+  detail: boolean;
+}
+
+const { car, detail } = Astro.props;
+const { navigation, hero, story } = messages;
+const primary = modelUrl(car);
+---
+
+<section id="details" class="block">
+  {detail ? (
+    <Viewer car={car} />
+  ) : (
+    <a id="model-preview" class="photo-link" href={primary + '#exterior'} {...rise({ y: 42 })}>
+      <img
+        src={asset('assets/' + car.id + '-rear.webp')}
+        loading="lazy"
+        alt={format(hero.previewAlt, car)}
+      />
+      <span class="pill white">
+        {story.tour}{' '}
+        <svg>
+          <use href="#spin" />
+        </svg>
+      </span>
+    </a>
+  )}
+  <div class="info" {...rise({ y: 48, duration: 0.9, start: 'top 93%' })}>
+    <h2 class="name">{car.name}</h2>
+    <p id="description">{car.description}</p>
+    <dl id="specs">
+      {specRows(car, detail).map(([label, value]) => (
+        <div>
+          <dt>{label}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
+    <div class="actions">
+      <button class="pill dark drive">
+        {navigation.testDrive}
+        <svg>
+          <use href="#diag" />
+        </svg>
+      </button>
+      {detail ? (
+        <a href="#compare" class="link">
+          {navigation.compare}{' '}
+          <svg class="down">
+            <use href="#arrow" />
+          </svg>
+        </a>
+      ) : (
+        <a class="link model-link" href={primary}>
+          {navigation.fullSpecs}{' '}
+          <svg>
+            <use href="#diag" />
+          </svg>
+        </a>
+      )}
+    </div>
+  </div>
+</section>

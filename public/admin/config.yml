@@ -223,6 +223,10 @@ collections:
         label: Imagen principal
         widget: image
         choose_url: false
+      - name: demo
+        label: Demo local
+        widget: boolean
+        required: false
       - name: href
         label: Sitio web
         widget: string

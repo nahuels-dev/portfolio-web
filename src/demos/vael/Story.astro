@@ -1,0 +1,88 @@
+---
+import { asset } from './paths.mjs';
+import { rise, zoom } from './motion';
+import { cars } from './cars.mjs';
+import { messages, format } from './messages.mjs';
+
+interface Props {
+  car: (typeof cars)[number];
+}
+
+const { car } = Astro.props;
+const { story } = messages;
+---
+
+<section class="story" id="design">
+  <div class="story-heading">
+    <h2>{car.tagline}</h2>
+    <div {...rise({ target: ':scope > *' })}>
+      <p>{car.description}</p>
+      <a href="#exterior" class="link">
+        {story.tour}{' '}
+        <svg>
+          <use href="#spin" />
+        </svg>
+      </a>
+    </div>
+  </div>
+  <figure class="panorama" {...zoom(1.105, 'bottom 75%', 0.5)}>
+    <img
+      src={asset('assets/' + car.id + '-rear.webp')}
+      loading="lazy"
+      alt={format(story.rearAlt, car)}
+    />
+    <figcaption>
+      <span>{car.color}</span>
+      <button class="link" data-open="rear">
+        {story.details}{' '}
+        <svg class="down">
+          <use href="#arrow" />
+        </svg>
+      </button>
+    </figcaption>
+  </figure>
+  <div
+    class="diptych"
+    {...rise({
+      target: 'article',
+      y: 40,
+      stagger: 0.14,
+      duration: 0.9,
+      ease: 'power1.out',
+      start: 'top 92%',
+    })}
+  >
+    <article>
+      <a class="photo-link" href="#interior" aria-label={format(story.exploreInterior, car)}>
+        <img
+          src={asset('assets/' + car.id + '-dash.webp')}
+          loading="lazy"
+          alt={format(story.interiorAlt, car)}
+        />
+        <span class="circle white">
+          <svg>
+            <use href="#plus" />
+          </svg>
+        </span>
+      </a>
+      <h3>{car.cabinTitle}</h3>
+      <p>{car.cabinCopy}</p>
+    </article>
+    <article>
+      <button class="photo-link" data-open="cargo" aria-label={format(story.exploreTrunk, car)}>
+        <img
+          src={asset('assets/' + car.id + '-cargo.webp')}
+          loading="lazy"
+          alt={format(story.trunkAlt, car)}
+        />
+        <span class="circle white">
+          <svg>
+            <use href="#plus" />
+          </svg>
+        </span>
+      </button>
+      <h3>{format(story.trunkSize, car)}</h3>
+      <p>{car.cargoCopy}</p>
+    </article>
+  </div>
+</section>

@@ -1,0 +1,56 @@
+---
+import { messages } from './messages.mjs';
+const { booking, topics } = messages;
+---
+
+<dialog data-lenis-prevent id="booking" aria-labelledby="booking-title">
+  <button class="circle close" aria-label={booking.close}>
+    <svg>
+      <use href="#close" />
+    </svg>
+  </button>
+  <h2 id="booking-title">{booking.testDrive}</h2>
+  <p class="caption">{booking.demo}</p>
+  <form id="booking-form">
+    <div class="field field-wide">
+      <label for="book-model">{booking.model}</label>
+      <select hidden id="book-model" name="model"></select>
+    </div>
+    <div class="field field-wide" hidden>
+      <label for="visit-topic">{booking.topic}</label>
+      <select hidden id="visit-topic" name="topic" disabled>
+        <option value="purchase">{topics.purchase}</option>
+        <option value="tradeIn">{topics.tradeIn}</option>
+        <option value="charging">{topics.charging}</option>
+        <option value="workshop">{topics.workshop}</option>
+        <option value="video">{topics.video}</option>
+      </select>
+      <p id="visit-description" aria-live="polite" class="caption"></p>
+    </div>
+    <div class="field">
+      <label for="date">{booking.day}</label>
+      <select hidden id="date" name="date" data-icon="calendar"></select>
+    </div>
+    <div class="field">
+      <label for="hour">{booking.time}</label>
+      <select hidden id="hour" name="hour" data-icon="clock">
+        <option>10:00</option>
+        <option>12:00</option>
+        <option>14:00</option>
+        <option>16:00</option>
+        <option>17:00</option>
+      </select>
+    </div>
+    <p id="appointment-place"></p>
+    <button type="submit" class="pill dark">
+      {booking.submit}{' '}
+      <svg>
+        <use href="#arrow" />
+      </svg>
+    </button>
+  </form>
+  <div id="result" hidden>
+    <p></p>
+    <button class="pill dark close">{booking.done}</button>
+  </div>
+</dialog>

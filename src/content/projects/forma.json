@@ -1,0 +1,15 @@
+{
+ "id":"07","slug":"forma","name":"Forma","demo":true,
+ "category":{"es":"Estudio de arquitectura","en":"Architecture practice"},
+ "description":{"es":"Tres obras en Uruguay para recorrer desde la fachada hasta la planta.","en":"Three buildings in Uruguay, from the street view to the floor plan."},
+ "tech":["Astro","GSAP","SVG"],
+ "image":"/media/project-forma.webp","label":"/demo/forma/",
+ "role":{"es":"Dirección de arte y desarrollo frontend","en":"Art direction and frontend development"},
+ "copy":{
+ "es":{"intro":"Un archivo de arquitectura para entender cómo se vive en cada obra.","overview":"El estudio ficticio Forma trabaja en la costa uruguaya. La selección reúne dos viviendas de veraneo y un taller de cerámica en Montevideo.","challenge":"La foto de una fachada cuenta poco sobre la vida en el interior. Quería que un visitante sin formación técnica pudiera interpretar una planta y ubicar cada ambiente.","solution":"Cada proyecto combina fotografías con un plano dibujado a escala relativa. Los ambientes se iluminan al elegirlos y muestran su superficie y una decisión de diseño.",
+ "features":[{"title":"Dos formas de buscar","text":"El archivo alterna entre una galería de fotos y un índice compacto. Las mismas piezas se desplazan a sus nuevas posiciones."},{"title":"Planos navegables","text":"Se puede recorrer cada obra por sectores, consultar las medidas y pasar a la siguiente obra."},{"title":"Primera consulta","text":"Un formulario permite armar y descargar un resumen del proyecto sin compartir datos personales."}]},
+ "en":{"intro":"An architecture archive that shows how each space is used.","overview":"Forma is a fictional architecture practice on the Uruguayan coast. Its collection includes two holiday homes and a ceramics workshop in Montevideo.","challenge":"A façade tells visitors little about the rooms behind it. I wanted people with no technical training to be able to read a floor plan and locate each space.","solution":"Every project pairs photographs with a proportional floor plan. Selecting a room highlights its footprint, reveals its area and explains a design choice.",
+ "features":[{"title":"Two ways to browse","text":"The archive switches between a photo gallery and a compact index. Each piece moves to its new position."},{"title":"Interactive plans","text":"Visitors can explore each zone, check dimensions and move to the next building."},{"title":"First consultation","text":"Visitors can prepare and download a project brief without sharing personal data."}]}
+ },
+ "gallery":[{"src":"/media/project-forma-detail.webp","alt":{"es":"Plano de Casa Loma con un ambiente seleccionado","en":"Casa Loma’s floor plan with a selected room"},"caption":{"es":"Distribución de Casa Loma","en":"Casa Loma floor plan"}}]
+}

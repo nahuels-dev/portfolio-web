@@ -1,0 +1,111 @@
+---
+import Shell from '../../../demos/kairo/Shell.astro';
+import { pages } from '../../../demos/kairo/catalog';
+import '../../../demos/kairo/pace.css';
+const options = [
+  { name: '5K', km: 5 },
+  { name: '10K', km: 10 },
+  { name: 'Media', km: 21.0975 },
+  { name: 'Maratón', km: 42.195 },
+];
+---
+
+<Shell
+  page="pace"
+  description="Armá tu plan de carrera. Calculá el ritmo por kilómetro y los parciales para 5K, 10K, media maratón o maratón."
+>
+  <section class="pacer">
+    <div class="settings">
+      <h1>Tu ritmo</h1>
+      <p>
+        Elegí la distancia y el tiempo que querés hacer. Te mostramos a qué ritmo pasar por cada
+        marca.
+      </p>
+      <fieldset>
+        <legend>Distancia</legend>
+        <div>
+          {options.map(({ name, km }, i) => (
+            <label>
+              <input name="race" type="radio" value={km} checked={i === 1} />
+              <span>{name}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <div class="target">
+        <label for="seconds">Objetivo</label> <output for="seconds" id="duration"></output>
+      </div>
+      <input
+        id="seconds"
+        type="range"
+        aria-label="Tiempo objetivo"
+        min="1500"
+        max="5400"
+        step="15"
+        value="3000"
+      />
+      <a class="action" href="#parciales">
+        Ver parciales
+      </a>
+    </div>
+    <div class="dial">
+      <svg viewBox="0 0 400 400" aria-hidden="true" class="face">
+        {Array.from({ length: 120 }, (_, i) => (
+          <path
+            d={i % 5 === 0 ? 'M200 12v23' : 'M200 12v12'}
+            transform={'rotate(' + i * 3 + ' 200 200)'}
+            stroke="currentColor"
+            stroke-width={i % 5 === 0 ? 4 : 2}
+          />
+        ))}
+        <circle
+          id="arc"
+          cx="200"
+          cy="200"
+          r="180"
+          transform="rotate(-90 200 200)"
+          pathLength="1"
+          fill="none"
+          stroke="var(--ink)"
+          stroke-width="23"
+          stroke-dasharray="1"
+          stroke-dashoffset=".4"
+        />
+        <path id="needle" d="M188 48h24l-12-14z" fill="var(--ink)" />
+      </svg>
+      <div class="reading" aria-live="polite">
+        <span>Ritmo medio</span>
+        <strong id="speed">5:00</strong>
+        <span>min/km</span>
+      </div>
+    </div>
+  </section>
+  <section class="summary" id="parciales">
+    <div>
+      <h2>Parciales</h2>
+      <p id="average"></p>
+      <button class="action" id="print">
+        Imprimir plan
+      </button>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Kilómetro</th>
+          <th scope="col">Tiempo acumulado</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+  <section class="pair">
+    <h2>Rastro 01</h2>
+    <img src="/demos/kairo/sol.webp" alt="Rastro 01 Sol" />
+    <a class="action" href={pages.shop.path}>
+      {pages.shop.title}
+    </a>
+  </section>
+  <script>
+    import '../../../demos/kairo/pace';
+  </script>
+</Shell>

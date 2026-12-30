@@ -1,0 +1,105 @@
+---
+import Shell from '../../../demos/kairo/Shell.astro';
+import { pages, colors } from '../../../demos/kairo/catalog';
+import '../../../demos/kairo/launch.css';
+const details = [
+  {
+    title: 'Malla',
+    label: 'Aire',
+    text: 'La trama abierta deja entrar aire por el empeine y se cierra sobre el talón para sujetar el pie.',
+  },
+  {
+    title: 'Espuma',
+    label: 'Impulso',
+    text: 'Un bloque de espuma de doble densidad absorbe el apoyo. La curva de la punta acompaña el despegue.',
+  },
+  {
+    title: 'Suela',
+    label: 'Agarre',
+    text: 'Dos zonas de caucho bajo la punta y el talón cubren los puntos de mayor desgaste en asfalto.',
+  },
+];
+---
+
+<Shell
+  page="home"
+  description="Rastro 01, el calzado de ruta de Kairo Running. Explorá los materiales, diseñá tu par y calculá tu ritmo de carrera."
+>
+  <section class="hero">
+    <div class="exposure">
+      <img
+        src="/demos/kairo/runner.webp"
+        alt="Corredora de Kairo en pleno sprint"
+        fetchpriority="high"
+      />
+    </div>
+    <div class="intro">
+      <h1 aria-label="Rastro 01">
+        <span aria-hidden="true">Rastro</span> <span aria-hidden="true">01</span>
+      </h1>
+      <p>Calzado de competición para asfalto.</p>
+      <a class="action" href={pages.shop.path}>
+        {pages.shop.title}
+      </a>
+    </div>
+    <a href="#detalles" class="down">
+      <img src={colors[0].src} alt="" />
+      <span>Explorá el modelo</span>
+      <svg width="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path d="M12 2v19M4 13l8 8 8-8" />
+      </svg>
+    </a>
+  </section>
+  <section class="story" id="detalles" aria-label="Construcción del calzado">
+    <div class="stage">
+      <div class="stripes" aria-hidden="true"></div>
+      <div class="labels" aria-hidden="true">
+        {details.map((item) => (
+          <span>{item.label}</span>
+        ))}
+      </div>
+      <div class="trainer">
+        <img src={colors[0].src} alt="Perfil de la Rastro 01 en amarillo" />
+        {details.map((_, i) => (
+          <span class={'mark p' + i} aria-hidden="true"></span>
+        ))}
+      </div>
+      <div class="parts">
+        {details.map((item) => (
+          <article>
+            <h2>{item.title}</h2>
+            <p>{item.text}</p>
+          </article>
+        ))}
+      </div>
+      <a href={pages.shop.path} class="action">
+        {pages.shop.title}
+      </a>
+      <div class="progress"></div>
+    </div>
+  </section>
+  <section class="clock">
+    <div class="tape" aria-hidden="true">
+      {[0, 1, 2, 3, 4, 5].map(() => (
+        <i></i>
+      ))}
+    </div>
+    <div class="clock-copy">
+      <h2>
+        Tu próximo
+        <br />
+        10K
+      </h2>
+      <p>¿A qué ritmo necesitás correr para cruzar la meta en cincuenta minutos?</p>
+      <a class="action" href={pages.pace.path}>
+        Calculá tu ritmo
+      </a>
+    </div>
+    <div class="watch" aria-hidden="true">
+      50:00
+    </div>
+  </section>
+  <script>
+    import '../../../demos/kairo/launch';
+  </script>
+</Shell>

@@ -1,0 +1,71 @@
+---
+import DemoLayout from '../../layouts/DemoLayout.astro';
+import Wordmark from './Wordmark.astro';
+import { base } from './program';
+import '@fontsource-variable/archivo';
+import './pulse.css';
+interface Props {
+  title?: string;
+}
+const home = Astro.url.pathname.replace(/\/$/, '') + '/' === base;
+const links = [
+  [base + '#artistas', 'Artistas'],
+  [base + 'horarios/', 'Horarios'],
+  [base + 'agenda/', 'Mi agenda'],
+];
+---
+
+<DemoLayout slug="pulse" title={Astro.props.title}>
+  <header class:list={['pulse-head', { overlay: home }]}>
+    <a href={base} aria-label="Pulse, inicio" class="brand">
+      <svg viewBox="0 0 62 50" fill="currentColor" aria-hidden="true">
+        {Array.from({ length: 5 }, (_, i) => (
+          <ellipse
+            cx={9 + i * 11}
+            cy={25 + Math.sin(i * 1.55) * 7}
+            rx="8"
+            ry={14 + (i % 2) * 3}
+            transform={`skewX(-12) translate(5 0)`}
+          />
+        ))}
+      </svg>
+      <span>{home ? 'Festival de electrónica' : 'Pulse'}</span>
+    </a>
+    <nav aria-label="Festival">
+      {links.map(([href, name], i) => (
+        <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>
+          {name}
+          {i === 2 && <span data-count>0</span>}
+        </a>
+      ))}
+    </nav>
+  </header>
+  <main>
+    <slot />
+  </main>
+  <div role="status" class="feedback" aria-live="polite"></div>
+  <footer class="pulse-foot">
+    <div class="outro">
+      <p>
+        12 y 13 de febrero de 2027
+        <br />
+        Punta Brava, Montevideo
+      </p>
+      <nav aria-label="Al pie">
+        {links.map(([href, name]) => (
+          <a href={href}>{name}</a>
+        ))}
+      </nav>
+    </div>
+    <a href={base} class="endmark" aria-label="Inicio de Pulse">
+      <Wordmark />
+    </a>
+    <div class="credits">
+      <span>Demo de un festival ficticio</span>
+      <a href="/proyectos/pulse/">Volver al portfolio de Nahuel Silva</a>
+    </div>
+  </footer>
+  <script>
+    import './agenda';
+  </script>
+</DemoLayout>
