@@ -155,7 +155,13 @@ export function initHoverGlitch(): () => void {
     'focusin',
     (event) => {
       const target = host(event.target);
-      if (target?.matches(':focus-visible') && target !== active) play(target, 'focus');
+      if (
+        target &&
+        target !== active &&
+        event.target instanceof Element &&
+        event.target.matches(':focus-visible')
+      )
+        play(target, 'focus');
     },
     { signal },
   );
